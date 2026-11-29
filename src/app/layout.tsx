@@ -12,6 +12,14 @@ const martian = localFont({
   declarations: [{ prop: "font-stretch", value: "75% 112.5%" }],
 });
 
+const bricolage = localFont({
+  src: [
+    { path: "../fonts/bricolage-grotesque-latin-var.woff2", weight: "200 800", style: "normal" },
+  ],
+  variable: "--font-bricolage",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   metadataBase: new URL(identity.siteUrl),
   title: fr.meta.title,
@@ -72,7 +80,11 @@ const bootScript = `(function(){try{var d=document.documentElement;d.classList.a
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={martian.variable} suppressHydrationWarning>
+    <html
+      lang="fr"
+      className={`${martian.variable} ${bricolage.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>

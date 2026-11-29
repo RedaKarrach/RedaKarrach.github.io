@@ -40,17 +40,11 @@ export function Nav(): JSX.Element {
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8"
         aria-label="Main"
       >
-        <a
-          href="#top"
-          className="wide flex items-center gap-3 text-sm font-extrabold tracking-tight"
-        >
-          <span className="border-line-strong bg-wine-deep text-gold grid size-9 place-items-center rounded-lg border">
-            RK
-          </span>
-          <span className="hidden sm:inline">reda@casa:~$</span>
+        <a href="#top" className="wide text-ivory hover:text-gold text-xl transition">
+          Reda Karrach<span className="text-gold">.</span>
         </a>
 
-        <ul className="cond hidden items-center gap-1 text-[13px] md:flex">
+        <ul className="hidden items-center gap-1 text-[15px] font-medium md:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a

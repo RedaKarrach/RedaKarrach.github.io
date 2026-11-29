@@ -191,7 +191,7 @@ export function Terminal(): JSX.Element {
         </div>
         <div
           ref={scrollRef}
-          className="term-scroll h-[320px] overflow-y-auto p-5 text-[13px] leading-6 md:h-[360px] md:p-7 md:text-sm"
+          className="term-scroll h-[320px] overflow-y-auto p-5 font-mono text-[13px] leading-6 md:h-[360px] md:p-7 md:text-sm"
           onClick={() => inputRef.current?.focus()}
           role="log"
           aria-live="polite"
@@ -250,7 +250,7 @@ export function Terminal(): JSX.Element {
               key={s}
               type="button"
               onClick={() => submit(s)}
-              className="cond border-line text-soft hover:border-gold hover:text-gold rounded-full border px-3 py-1.5 text-xs transition"
+              className="text-soft hover:text-gold px-1 font-mono text-[13px] underline-offset-4 transition hover:underline"
             >
               {s}
             </button>
