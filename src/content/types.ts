@@ -5,12 +5,17 @@ export type L = Record<Lang, string>;
 
 export type ProjectId = "soc-lab" | "recontool";
 
+/** Where a detection comes from: a lab project or the detforge rule set. */
+export type CoverageSource = ProjectId | "detforge";
+
 export type Tactic =
   | "Execution"
   | "Persistence"
   | "Privilege Escalation"
+  | "Defense Evasion"
   | "Credential Access"
   | "Discovery"
+  | "Lateral Movement"
   | "Collection"
   | "Impact";
 
@@ -19,8 +24,8 @@ export interface AttackTechnique {
   id: string;
   name: string;
   tactics: Tactic[];
-  /** Which project detects or validates it. */
-  project: ProjectId;
+  /** Which project or rule set detects or validates it. */
+  project: CoverageSource;
   /** How the technique was exercised: validated end to end, or detected by a rule. */
   evidence: L;
 }

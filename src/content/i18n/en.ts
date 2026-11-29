@@ -2,9 +2,9 @@ import type { Dict } from "./fr";
 
 export const en: Dict = {
   meta: {
-    title: "Mohamed Reda Karrach · Cybersecurity, SOC / Blue Team",
+    title: "Mohamed Reda Karrach · Detection engineering, cloud security, pentesting",
     description:
-      "Portfolio of Mohamed Reda Karrach, cybersecurity engineering student in Casablanca: intrusion detection, incident response, penetration testing and software development. Looking for a final-year internship (PFE) from early 2027.",
+      "Portfolio of Mohamed Reda Karrach, cybersecurity engineering student in Casablanca: detection engineering, cloud security and penetration testing, with open-source tools. Looking for a final-year internship (PFE) from early 2027.",
   },
   a11y: {
     skip: "Skip to content",

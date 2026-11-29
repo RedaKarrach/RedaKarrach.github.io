@@ -5,14 +5,16 @@ export const tactics: Tactic[] = [
   "Execution",
   "Persistence",
   "Privilege Escalation",
+  "Defense Evasion",
   "Credential Access",
   "Discovery",
+  "Lateral Movement",
   "Collection",
   "Impact",
 ];
 
 /**
- * Only techniques that a project detects or validates. Nothing aspirational:
+ * Only techniques that a project or a detforge rule detects or validates. Nothing aspirational:
  * roadmap items (T1046 for the SOC lab, T1059, T1071, T1021) are not listed here.
  */
 export const techniques: AttackTechnique[] = [
@@ -74,6 +76,126 @@ export const techniques: AttackTechnique[] = [
     evidence: {
       fr: "SYN floods (200 SYN ou plus vers un port en 10 s) détectés et source bloquée.",
       en: "SYN floods (200+ SYNs to one port in 10 s) detected and source blocked.",
+    },
+  },
+  {
+    id: "T1059.001",
+    name: "Command and Scripting Interpreter: PowerShell",
+    tactics: ["Execution"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « PowerShell Encoded Command Execution », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "PowerShell Encoded Command Execution", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1569.002",
+    name: "System Services: Service Execution",
+    tactics: ["Execution"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « PsExec Service Installation », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "PsExec Service Installation", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1053.005",
+    name: "Scheduled Task/Job: Scheduled Task",
+    tactics: ["Execution", "Persistence", "Privilege Escalation"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Scheduled Task Created to Run From a User-Writable Path », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Scheduled Task Created to Run From a User-Writable Path", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1547.001",
+    name: "Boot or Logon Autostart Execution: Registry Run Keys",
+    tactics: ["Persistence", "Privilege Escalation"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Run Key Pointing at a User-Writable Path », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Run Key Pointing at a User-Writable Path", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1548.002",
+    name: "Abuse Elevation Control Mechanism: Bypass UAC",
+    tactics: ["Privilege Escalation", "Defense Evasion"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « UAC Bypass via fodhelper Registry Hijack », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "UAC Bypass via fodhelper Registry Hijack", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1070.001",
+    name: "Indicator Removal: Clear Windows Event Logs",
+    tactics: ["Defense Evasion"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Windows Event Log Cleared With wevtutil », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Windows Event Log Cleared With wevtutil", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1218.010",
+    name: "System Binary Proxy Execution: Regsvr32",
+    tactics: ["Defense Evasion"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Regsvr32 Loading a Remote Scriptlet », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Regsvr32 Loading a Remote Scriptlet", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1003.001",
+    name: "OS Credential Dumping: LSASS Memory",
+    tactics: ["Credential Access"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « LSASS Memory Access From an Unexpected Process », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "LSASS Memory Access From an Unexpected Process", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1069.002",
+    name: "Permission Groups Discovery: Domain Groups",
+    tactics: ["Discovery"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Domain Account and Group Discovery With net », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Domain Account and Group Discovery With net", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1087.002",
+    name: "Account Discovery: Domain Account",
+    tactics: ["Discovery"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Domain Account and Group Discovery With net », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Domain Account and Group Discovery With net", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1021.002",
+    name: "Remote Services: SMB/Windows Admin Shares",
+    tactics: ["Lateral Movement"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « PsExec Service Installation », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "PsExec Service Installation", tested against matching events, near misses and a benign baseline.',
+    },
+  },
+  {
+    id: "T1490",
+    name: "Inhibit System Recovery",
+    tactics: ["Impact"],
+    project: "detforge",
+    evidence: {
+      fr: "Règle Sigma « Volume Shadow Copies Deleted », testée sur des événements positifs, des quasi-faux positifs et une base bénigne.",
+      en: 'Sigma rule "Volume Shadow Copies Deleted", tested against matching events, near misses and a benign baseline.',
     },
   },
 ];
