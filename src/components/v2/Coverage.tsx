@@ -94,7 +94,7 @@ export function Coverage(): JSX.Element {
                           active(t) ? "opacity-100" : "opacity-15"
                         } ${selected.id === t.id ? "ring-gold ring-offset-coal ring-2 ring-offset-2" : "hover:-translate-y-0.5"}`}
                       >
-                        <span className="block text-[11px] font-bold">{t.id}</span>
+                        <span className="block font-mono text-[11px] font-bold">{t.id}</span>
                         <span className="cond mt-0.5 block truncate text-[9.5px] opacity-80">
                           {t.name.split(": ").pop()}
                         </span>

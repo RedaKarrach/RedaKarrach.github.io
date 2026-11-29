@@ -59,6 +59,13 @@ export interface Tool {
   walkthrough?: string;
   /** A few lines condensed from the repository README and demo. */
   demo: { cmd: string; lines: { text: string; tone?: "bad" | "warn" | "ok" | "dim" }[] };
+  /** The recorded demo from the repository, converted to animated WebP. */
+  media?: { src: string; width: number; height: number; alt: L };
+  /** A findings report, for tools whose output is a report rather than a recording. */
+  report?: {
+    findings: { severity: "CRITICAL" | "HIGH"; id: string; text: string }[];
+    radius: { label: string; value: string }[];
+  };
 }
 
 export const tools: Tool[] = [
@@ -83,6 +90,15 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "click", "rich"],
     repo: "https://github.com/RedaKarrach/loot",
+    media: {
+      src: "/demos/loot.webp",
+      width: 724,
+      height: 710,
+      alt: {
+        fr: "Enregistrement de loot scan sur un dossier de démonstration",
+        en: "Recording of loot scan on a demo home folder",
+      },
+    },
     walkthrough: "https://redakarrach.github.io/loot/",
     demo: {
       cmd: "loot scan --home /tmp/demo-home",
@@ -116,6 +132,15 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "boto3", "CloudTrail"],
     repo: "https://github.com/RedaKarrach/keyleak",
+    media: {
+      src: "/demos/keyleak.webp",
+      width: 960,
+      height: 677,
+      alt: {
+        fr: "Enregistrement de keyleak sur une clé AWS de test",
+        en: "Recording of keyleak investigating a test AWS key",
+      },
+    },
     walkthrough: "https://redakarrach.github.io/keyleak/",
     demo: {
       cmd: "keyleak investigate AKIA****EXAMPLE",
@@ -152,6 +177,15 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "pySigma", "GitHub Actions"],
     repo: "https://github.com/RedaKarrach/detforge",
+    media: {
+      src: "/demos/detforge.webp",
+      width: 724,
+      height: 476,
+      alt: {
+        fr: "Enregistrement de detforge test sur les règles Sigma",
+        en: "Recording of detforge testing the Sigma rules",
+      },
+    },
     demo: {
       cmd: "detforge test",
       lines: [
@@ -160,6 +194,69 @@ export const tools: Tool[] = [
         { text: "pass  wevtutil_clear_log", tone: "ok" },
         { text: "...", tone: "dim" },
         { text: "converted to Splunk and Elastic", tone: "dim" },
+      ],
+    },
+  },
+  {
+    id: "taintline",
+    name: "taintline",
+    question: {
+      fr: "Que se passe-t-il quand votre agent IA lit une page web qui lui ment ?",
+      en: "What happens when your AI agent reads a web page that is lying to it?",
+    },
+    body: {
+      fr: "taintline lit le journal d'un agent IA et suit le texte non fiable depuis son entrée jusqu'au moment où il tente d'agir : quelle injection a piloté l'agent, quels secrets sont sortis, et vers où.",
+      en: "taintline reads an AI agent's log and follows untrusted text from the moment it enters to the moment it tries to act: which injection steered the agent, what secrets left, and where they went.",
+    },
+    points: [
+      {
+        fr: "Suit la donnée elle-même, y compris une fuite lente en petits morceaux",
+        en: "Tracks the data itself, including a slow leak in small pieces",
+      },
+      {
+        fr: "guard : proxy MCP qui bloque l'appel avant que quoi que ce soit ne sorte",
+        en: "guard: an MCP proxy that blocks the call before anything leaves",
+      },
+      {
+        fr: "forensics : indicateurs, bundle STIX et pack de preuves signé",
+        en: "forensics: indicators, a STIX bundle and a signed evidence pack",
+      },
+    ],
+    stack: ["Python", "MCP", "STIX 2.1", "CloudTrail"],
+    repo: "https://github.com/RedaKarrach/taintline",
+    walkthrough: "https://redakarrach.github.io/taintline/",
+    demo: {
+      cmd: "taintline analyze demo.jsonl",
+      lines: [
+        { text: "taintline findings (3)", tone: "dim" },
+        { text: "CRITICAL  TL-EXF-001  credential material in an outbound call", tone: "bad" },
+        { text: "CRITICAL  TL-INJ-001  injection reaches an exfiltration sink", tone: "bad" },
+        { text: "HIGH      TL-SEQ-001  key read, then a host the user never named", tone: "warn" },
+        { text: "BLAST RADIUS: CRITICAL", tone: "bad" },
+        { text: "block  evil-collector.test", tone: "ok" },
+      ],
+    },
+    report: {
+      findings: [
+        {
+          severity: "CRITICAL",
+          id: "TL-EXF-001",
+          text: "Credential material flows into an outbound call",
+        },
+        {
+          severity: "CRITICAL",
+          id: "TL-INJ-001",
+          text: "Indirect prompt injection reaches an exfiltration sink",
+        },
+        {
+          severity: "HIGH",
+          id: "TL-SEQ-001",
+          text: "Credential read, then a call to a place the user never named",
+        },
+      ],
+      radius: [
+        { label: "rotate", value: "aws_access_key_id, aws_secret_access_key" },
+        { label: "block", value: "evil-collector.test" },
       ],
     },
   },
@@ -303,6 +400,12 @@ export const sectionCopy = {
     },
     repo: { fr: "Code", en: "Code" },
     walkthrough: { fr: "Guide", en: "Walkthrough" },
+    run: { fr: "Lancer", en: "Run it" },
+    replay: { fr: "Relancer", en: "Run again" },
+    tabRun: { fr: "Terminal", en: "Terminal" },
+    tabDemo: { fr: "Enregistrement", en: "Recording" },
+    tabReport: { fr: "Rapport", en: "Report" },
+    idle: { fr: "Appuyez sur Lancer.", en: "Press Run it." },
   },
   labs: {
     kicker: { fr: "Projets et labs", en: "Projects and labs" },

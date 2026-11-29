@@ -5,11 +5,14 @@ import { identity } from "@/content/identity";
 import { focus, hero } from "@/content/site";
 import { useApp } from "@/lib/providers";
 import { Globe } from "./Globe";
-import { Scramble } from "./Scramble";
+import { LetterRise } from "./LetterRise";
 
 const CLOCK_MS = 1000;
-const NAME_LINES = ["MOHAMED", "REDA", "KARRACH"] as const;
-const LINE_STAGGER = 5;
+const NAME_LINES = ["Mohamed", "Reda", "Karrach"] as const;
+/** First-letter index of each line, so the three lines rise as one sequence. */
+const NAME_OFFSETS = NAME_LINES.map((_, i) =>
+  NAME_LINES.slice(0, i).reduce((sum, l) => sum + l.length, 0),
+);
 
 const casablancaTime = (): string =>
   new Intl.DateTimeFormat("en-GB", {
@@ -38,25 +41,24 @@ export function Hero(): JSX.Element {
       className="relative mx-auto grid min-h-dvh max-w-7xl items-center gap-10 px-5 pt-28 pb-16 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-6"
     >
       <div className="relative z-10">
-        <p className="reveal border-line bg-coal/70 text-soft inline-flex items-center gap-3 rounded-full border px-4 py-2 text-xs">
-          <span className="pulse bg-ok size-2 rounded-full" aria-hidden="true" />
+        <p className="reveal cond text-gold text-xs tracking-[0.12em] uppercase">
           {tl(hero.status)}
         </p>
 
-        <h1 className="wide mt-8 text-[clamp(3rem,9vw,7.2rem)] leading-[0.9] font-extrabold tracking-[-0.04em]">
+        <h1 className="wide mt-6 text-[clamp(3.4rem,8.4vw,7.2rem)] leading-[0.88] whitespace-nowrap">
           <span className="sr-only">{identity.name}</span>
           {NAME_LINES.map((line, i) => (
             <span
               key={line}
               className={`block ${i === NAME_LINES.length - 1 ? "text-gold" : "text-ivory"}`}
             >
-              <Scramble text={line} delay={i * LINE_STAGGER} />
+              <LetterRise text={line} offset={NAME_OFFSETS[i]} />
             </span>
           ))}
         </h1>
 
-        <p className="reveal d1 cond text-gold mt-8 text-base md:text-lg">{tl(focus)}</p>
-        <p className="reveal d2 text-soft mt-4 max-w-xl">{tl(hero.line)}</p>
+        <p className="reveal d1 text-gold mt-8 text-xl font-semibold md:text-2xl">{tl(focus)}</p>
+        <p className="reveal d2 text-soft mt-4 max-w-xl text-lg">{tl(hero.line)}</p>
 
         <div className="reveal d3 mt-10 flex flex-wrap items-center gap-3">
           <a

@@ -19,7 +19,7 @@ export function SectionHead({ index, kicker, title, sub, id }: Props): JSX.Eleme
       </p>
       <h2
         id={id}
-        className="reveal d1 wide mt-5 max-w-4xl text-[clamp(2rem,5vw,3.6rem)] leading-[1.02] font-extrabold tracking-[-0.035em]"
+        className="reveal d1 wide mt-5 max-w-4xl text-[clamp(2.4rem,6vw,4.6rem)] leading-[0.98]"
       >
         {title}
       </h2>

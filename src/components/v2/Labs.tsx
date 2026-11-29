@@ -57,8 +57,7 @@ function LabCard({ lab, index }: { readonly lab: Lab; readonly index: number }):
       <div className="cond flex flex-wrap items-center gap-3 text-xs">
         <span className="text-gold tracking-[0.18em] uppercase">{tl(lab.tag)}</span>
         {lab.status && (
-          <span className="border-line text-ok inline-flex items-center gap-2 rounded-full border px-2.5 py-1">
-            <span className="pulse bg-ok size-1.5 rounded-full" aria-hidden="true" />
+          <span className="border-gold/50 text-ivory rounded-full border px-2.5 py-1">
             {tl(lab.status)}
           </span>
         )}
@@ -66,8 +65,8 @@ function LabCard({ lab, index }: { readonly lab: Lab; readonly index: number }):
       <h3 className="wide text-ivory mt-4 text-3xl font-extrabold tracking-[-0.04em] md:text-4xl">
         {lab.title}
       </h3>
-      <p className="cond text-soft mt-4 max-w-2xl text-sm md:text-[15px]">{tl(lab.body)}</p>
-      <ul className="cond text-ivory mt-5 space-y-2 text-sm">
+      <p className="text-soft mt-4 max-w-2xl">{tl(lab.body)}</p>
+      <ul className="text-ivory mt-5 space-y-2 text-[15px]">
         {lab.facts.map((f) => (
           <li key={f.en} className="flex gap-3">
             <span className="text-gold" aria-hidden="true">

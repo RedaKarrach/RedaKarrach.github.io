@@ -15,11 +15,12 @@
   --color-rose: #df8691;
   --color-gold: #d8bb8b;
   --color-ivory: #f4ece0;
-  --color-soft: #c4b8ab;
-  --color-dim: #8f7c7e;
+  --color-soft: #efe3d4;
+  --color-dim: #cdb8a6;
   --color-ok: #9fd4a8;
   --font-mono: var(--font-martian), ui-monospace, "SFMono-Regular", Menlo, monospace;
-  --font-sans: var(--font-martian), ui-monospace, monospace;
+  --font-sans: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
@@ -40,10 +41,9 @@ html {
 }
 
 body {
-  font-family: var(--font-mono);
-  font-stretch: 87.5%;
-  font-size: 15px;
-  line-height: 1.65;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background:
@@ -74,11 +74,17 @@ body::after {
   border-radius: 4px;
 }
 
+/* Display: Bricolage Grotesque, heavy and tight. */
 .wide {
-  font-stretch: 112.5%;
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.045em;
 }
+/* Labels, chips, terminal text: Martian Mono, condensed. */
 .cond {
+  font-family: var(--font-mono);
   font-stretch: 75%;
+  letter-spacing: 0;
 }
 
 /* Dot grid used behind sections. */
@@ -129,26 +135,6 @@ body::after {
 }
 @keyframes blink {
   50% {
-    opacity: 0;
-  }
-}
-
-/* Status dot pulse. */
-.pulse {
-  position: relative;
-}
-.pulse::after {
-  content: "";
-  position: absolute;
-  inset: -4px;
-  border-radius: 999px;
-  border: 1px solid var(--color-ok);
-  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes ping {
-  75%,
-  100% {
-    transform: scale(2.2);
     opacity: 0;
   }
 }
@@ -253,4 +239,52 @@ body::after {
 .outline-text {
   color: transparent;
   -webkit-text-stroke: 1px rgb(216 187 139 / 0.5);
+}
+
+/* Name: each letter rises out of a blur, one after another, then stays live on hover. */
+.letter {
+  display: inline-block;
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.35s ease;
+}
+.js .letter {
+  opacity: 0;
+  transform: translateY(0.6em) rotate(8deg) scale(0.9);
+  filter: blur(12px);
+}
+.js .name-go .letter {
+  animation: letter-in 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation-delay: calc(var(--i, 0) * 55ms + 120ms);
+}
+.js .name-go .letter.is-done {
+  opacity: 1;
+  filter: none;
+  transform: none;
+  animation: none;
+}
+.letter:hover {
+  color: var(--color-rose);
+  transform: translateY(-0.08em) !important;
+}
+@keyframes letter-in {
+  60% {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(-0.06em) rotate(-2deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .letter,
+  .js .name-go .letter {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    animation: none;
+  }
 }
