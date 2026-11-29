@@ -4,9 +4,9 @@
  */
 export const fr = {
   meta: {
-    title: "Mohamed Reda Karrach · Cybersécurité SOC / Blue Team",
+    title: "Mohamed Reda Karrach · Détection, sécurité cloud, pentest",
     description:
-      "Portfolio de Mohamed Reda Karrach, étudiant ingénieur en cybersécurité à Casablanca : détection d'intrusions, réponse aux incidents, tests d'intrusion et développement logiciel. À la recherche d'un stage de fin d'études (PFE) à partir de début 2027.",
+      "Portfolio de Mohamed Reda Karrach, étudiant ingénieur en cybersécurité à Casablanca : ingénierie de détection, sécurité cloud et tests d'intrusion, avec des outils open source. À la recherche d'un stage PFE à partir de début 2027.",
   },
   a11y: {
     skip: "Aller au contenu",
