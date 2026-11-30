@@ -32,9 +32,11 @@ export function Contact(): JSX.Element {
     <section
       aria-labelledby="contact-title"
       id="contact"
+      data-spy="contact"
       className="border-line relative overflow-hidden border-t"
     >
       <div className="dots absolute inset-0 opacity-60" aria-hidden="true" />
+      <div className="aurora aurora-wine aurora-contact" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-5 py-28 md:px-8 md:py-40">
         <p className="reveal text-gold font-semibold">{tl(c.kicker)}</p>
         <h2

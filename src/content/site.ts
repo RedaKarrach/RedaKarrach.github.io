@@ -22,6 +22,11 @@ export const hero = {
   cta: { fr: "Voir mon travail", en: "See my work" },
   cv: { fr: "CV (PDF)", en: "CV (PDF)" },
   hint: { fr: "Faites tourner le globe", en: "Drag the globe" },
+  orbitAria: { fr: "Mes outils", en: "My tools" },
+  portraitAlt: {
+    fr: "Portrait de Mohamed Reda Karrach",
+    en: "Portrait of Mohamed Reda Karrach",
+  },
   localTime: { fr: "Heure à Casablanca", en: "Time in Casablanca" },
   globeAria: {
     fr: "Globe en points, avec des arcs qui partent de Casablanca vers des villes du monde.",
@@ -33,6 +38,17 @@ export const hero = {
 export const bootCopy = {
   skip: { fr: "Une touche ou un clic pour passer", en: "Any key or click to skip" },
   tap: { fr: "Touchez l'écran pour passer", en: "Tap to skip" },
+};
+
+/** Labels of the numbers under the hero. The numbers themselves are counted from the data. */
+export const factsCopy = {
+  aria: { fr: "En chiffres", en: "In numbers" },
+  tools: { fr: "outils open source", en: "open-source tools" },
+  labs: { fr: "labs et projets", en: "labs and projects" },
+  techniques: {
+    fr: "techniques ATT&CK détectées ou validées",
+    en: "ATT&CK techniques detected or validated",
+  },
 };
 
 export const nav = {
@@ -65,13 +81,29 @@ export interface Tool {
   walkthrough?: string;
   /** A few lines condensed from the repository README and demo. */
   demo: { cmd: string; lines: { text: string; tone?: "bad" | "warn" | "ok" | "dim" }[] };
-  /** The recorded demo from the repository, converted to animated WebP. */
-  media?: { src: string; width: number; height: number; alt: L };
-  /** A findings report, for tools whose output is a report rather than a recording. */
-  report?: {
-    findings: { severity: "CRITICAL" | "HIGH"; id: string; text: string }[];
-    radius: { label: string; value: string }[];
-  };
+  /** What the tool really produces: recordings and reports, in display order. */
+  media: ToolShot[];
+  /** Another tool of mine that picks up where this one stops. */
+  companion?: { id: string; note: L };
+}
+
+/**
+ * One piece of real output. Recordings come from each repository's own demo
+ * script; reports are the files the tool wrote on its simulated incident.
+ */
+export interface ToolShot {
+  kind: "recording" | "report" | "dashboard";
+  src: string;
+  /** Still frame shown to visitors who ask for reduced motion. */
+  still?: string;
+  width: number;
+  height: number;
+  alt: L;
+  caption: L;
+  /** A full-page capture, scrolled inside a fixed frame. */
+  tall?: boolean;
+  /** Where the complete, live version can be opened. */
+  href?: string;
 }
 
 export const tools: Tool[] = [
@@ -96,15 +128,23 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "click", "rich"],
     repo: "https://github.com/RedaKarrach/loot",
-    media: {
-      src: "/demos/loot.webp",
-      width: 724,
-      height: 710,
-      alt: {
-        fr: "Enregistrement de loot scan sur un dossier de démonstration",
-        en: "Recording of loot scan on a demo home folder",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/loot.webp",
+        still: "/demos/loot-still.webp",
+        width: 724,
+        height: 710,
+        alt: {
+          fr: "Enregistrement de loot scan sur un dossier de démonstration",
+          en: "Recording of loot scan on a demo home folder",
+        },
+        caption: {
+          fr: "loot scan sur un dossier piégé pour la démo : la note, puis ce qu'un infostealer emporterait.",
+          en: "loot scan on a folder planted for the demo: the grade, then what an infostealer would leave with.",
+        },
       },
-    },
+    ],
     walkthrough: "https://redakarrach.github.io/loot/",
     demo: {
       cmd: "loot scan --home /tmp/demo-home",
@@ -138,13 +178,43 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "boto3", "CloudTrail"],
     repo: "https://github.com/RedaKarrach/keyleak",
-    media: {
-      src: "/demos/keyleak.webp",
-      width: 960,
-      height: 677,
-      alt: {
-        fr: "Enregistrement de keyleak sur une clé AWS de test",
-        en: "Recording of keyleak investigating a test AWS key",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/keyleak.webp",
+        still: "/demos/keyleak-still.webp",
+        width: 960,
+        height: 677,
+        alt: {
+          fr: "Enregistrement de keyleak sur une clé AWS de test",
+          en: "Recording of keyleak investigating a test AWS key",
+        },
+        caption: {
+          fr: "investigate trouve l'utilisateur et la clé créés par l'attaquant, sweep liste ce qui tourne encore, contain désactive la clé.",
+          en: "investigate finds the user and key the attacker created, sweep lists what is still running, contain switches the key off.",
+        },
+      },
+      {
+        kind: "report",
+        src: "/demos/keyleak-report.webp",
+        width: 960,
+        height: 3323,
+        tall: true,
+        alt: {
+          fr: "Rapport d'incident HTML écrit par keyleak report",
+          en: "HTML incident report written by keyleak report",
+        },
+        caption: {
+          fr: "Le rapport HTML de keyleak report : verdict, pivots, chronologie, ressources encore actives et message prêt pour le support AWS.",
+          en: "The HTML file keyleak report writes: verdict, pivots, timeline, resources still running and a ready AWS Support message.",
+        },
+      },
+    ],
+    companion: {
+      id: "trailhound",
+      note: {
+        fr: "keyleak contient, TrailHound mesure l'étendue : une fois la clé désactivée, TrailHound suit toute la piste de l'attaquant.",
+        en: "keyleak contains, TrailHound scopes: once the key is off, TrailHound follows the attacker's whole trail.",
       },
     },
     walkthrough: "https://redakarrach.github.io/keyleak/",
@@ -158,6 +228,76 @@ export const tools: Tool[] = [
         { text: "contain       refuses to run without --confirm", tone: "ok" },
       ],
     },
+  },
+  {
+    id: "trailhound",
+    name: "TrailHound",
+    question: {
+      fr: "La clé est désactivée. Qu'a fait l'attaquant avec, et que faut-il révoquer d'autre ?",
+      en: "The key is off. What did the attacker do with it, and what else must be revoked?",
+    },
+    body: {
+      fr: "TrailHound enquête dans les logs AWS CloudTrail. À partir de l'identifiant d'une clé fuitée (jamais le secret), il suit chaque appel d'API, les rôles endossés, les clés et les utilisateurs créés, puis écrit un rapport HTML unique.",
+      en: "TrailHound investigates AWS CloudTrail logs. From a leaked key ID (never the secret), it follows every API call, the roles assumed, the keys and users created, then writes one HTML report.",
+    },
+    points: [
+      {
+        fr: "Règles de détection mappées sur MITRE ATT&CK, règles Sigma acceptées",
+        en: "Detection rules mapped to MITRE ATT&CK, Sigma rules accepted",
+      },
+      {
+        fr: "Hors ligne sur des fichiers de logs, ou en lecture seule sur AWS",
+        en: "Offline on log files, or read-only against AWS",
+      },
+      {
+        fr: "Liste de révocation avec la commande AWS CLI de chaque élément",
+        en: "Revoke list with the AWS CLI command for each item",
+      },
+    ],
+    stack: ["Python", "DuckDB", "Sigma", "STIX 2.1"],
+    repo: "https://github.com/RedaKarrach/trailhound",
+    walkthrough: "https://redakarrach.github.io/trailhound/",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/trailhound.gif",
+        still: "/demos/trailhound-still.webp",
+        width: 1200,
+        height: 900,
+        alt: {
+          fr: "Enregistrement de trailhound simulate puis trailhound investigate",
+          en: "Recording of trailhound simulate, then trailhound investigate",
+        },
+        caption: {
+          fr: "simulate écrit une semaine de logs avec trois attaques cachées, investigate remonte la piste, les trouvailles et la liste de révocation.",
+          en: "simulate writes a week of logs with three hidden attacks, investigate prints the trail, the findings and the revoke list.",
+        },
+      },
+      {
+        kind: "report",
+        src: "/demos/trailhound-report.webp",
+        still: "/demos/trailhound-report-still.webp",
+        width: 880,
+        height: 523,
+        href: "https://redakarrach.github.io/trailhound/report.html",
+        alt: {
+          fr: "Parcours du rapport HTML de TrailHound sur l'incident simulé",
+          en: "Tour of TrailHound's HTML report on the simulated incident",
+        },
+        caption: {
+          fr: "Le rapport, section par section : résumé, kill chain, chronologie, graphe d'attaque et liste de révocation. L'exemple complet est en ligne.",
+          en: "The report, section by section: summary, kill chain, timeline, attack graph and revoke list. The complete sample is online.",
+        },
+      },
+    ],
+    companion: {
+      id: "keyleak",
+      note: {
+        fr: "keyleak fait la première réponse et désactive la clé, TrailHound reprend ensuite ses pistes pour l'analyse complète.",
+        en: "keyleak is the first response and switches the key off, then TrailHound picks up its leads for the full forensics.",
+      },
+    },
+    demo: { cmd: "trailhound investigate --access-key AKIAIOSFODNN7EXAMPLE", lines: [] },
   },
   {
     id: "detforge",
@@ -183,15 +323,23 @@ export const tools: Tool[] = [
     ],
     stack: ["Python", "pySigma", "GitHub Actions"],
     repo: "https://github.com/RedaKarrach/detforge",
-    media: {
-      src: "/demos/detforge.webp",
-      width: 724,
-      height: 476,
-      alt: {
-        fr: "Enregistrement de detforge test sur les règles Sigma",
-        en: "Recording of detforge testing the Sigma rules",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/detforge.webp",
+        still: "/demos/detforge-still.webp",
+        width: 724,
+        height: 476,
+        alt: {
+          fr: "Enregistrement de detforge test sur les règles Sigma",
+          en: "Recording of detforge testing the Sigma rules",
+        },
+        caption: {
+          fr: "detforge test : deux règles passent, une règle simplifiée échoue sur ses quasi-faux positifs, le correctif repasse.",
+          en: "detforge test: two rules pass, a simplified rule fails against its near-miss events, the fix passes again.",
+        },
       },
-    },
+    ],
     demo: {
       cmd: "detforge test",
       lines: [
@@ -231,6 +379,53 @@ export const tools: Tool[] = [
     stack: ["Python", "MCP", "STIX 2.1", "CloudTrail"],
     repo: "https://github.com/RedaKarrach/taintline",
     walkthrough: "https://redakarrach.github.io/taintline/",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/taintline.webp",
+        still: "/demos/taintline-still.webp",
+        width: 876,
+        height: 458,
+        alt: {
+          fr: "Enregistrement de taintline simulate, analyze puis guard replay",
+          en: "Recording of taintline simulate, analyze, then guard replay",
+        },
+        caption: {
+          fr: "Une page web détourne un agent simulé : analyze nomme l'injection et ce qui est sorti, guard replay montre où l'appel aurait été bloqué.",
+          en: "A web page hijacks a simulated agent: analyze names the injection and what left, guard replay shows where the call would have been blocked.",
+        },
+      },
+      {
+        kind: "dashboard",
+        src: "/demos/taintline-dashboard.webp",
+        still: "/demos/taintline-dashboard-still.webp",
+        width: 1000,
+        height: 719,
+        alt: {
+          fr: "Tableau de bord d'investigation de taintline, onglet par onglet",
+          en: "taintline's investigation dashboard, tab by tab",
+        },
+        caption: {
+          fr: "Le tableau de bord écrit par analyze --dashboard : vue d'ensemble, chronologie, trouvailles, graphe d'attaque, indicateurs et garde.",
+          en: "The dashboard analyze --dashboard writes: overview, timeline, findings, attack graph, indicators and guard.",
+        },
+      },
+      {
+        kind: "report",
+        src: "/demos/taintline-report.webp",
+        width: 960,
+        height: 1318,
+        tall: true,
+        alt: {
+          fr: "Rapport forensique HTML de taintline",
+          en: "taintline's HTML forensic report",
+        },
+        caption: {
+          fr: "Le rapport forensique : chaque trouvaille avec sa chaîne de preuves et ses correspondances MITRE ATLAS, ATT&CK et OWASP.",
+          en: "The forensic report: every finding with its evidence chain and its MITRE ATLAS, ATT&CK and OWASP mappings.",
+        },
+      },
+    ],
     demo: {
       cmd: "taintline analyze demo.jsonl",
       lines: [
@@ -240,29 +435,6 @@ export const tools: Tool[] = [
         { text: "HIGH      TL-SEQ-001  key read, then a host the user never named", tone: "warn" },
         { text: "BLAST RADIUS: CRITICAL", tone: "bad" },
         { text: "block  evil-collector.test", tone: "ok" },
-      ],
-    },
-    report: {
-      findings: [
-        {
-          severity: "CRITICAL",
-          id: "TL-EXF-001",
-          text: "Credential material flows into an outbound call",
-        },
-        {
-          severity: "CRITICAL",
-          id: "TL-INJ-001",
-          text: "Indirect prompt injection reaches an exfiltration sink",
-        },
-        {
-          severity: "HIGH",
-          id: "TL-SEQ-001",
-          text: "Credential read, then a call to a place the user never named",
-        },
-      ],
-      radius: [
-        { label: "rotate", value: "aws_access_key_id, aws_secret_access_key" },
-        { label: "block", value: "evil-collector.test" },
       ],
     },
   },
@@ -278,8 +450,8 @@ export interface Lab {
   stack: string[];
   repo?: string;
   extra?: { label: L; href: string };
-  /** Image under /public/screenshots/<dir>/; its size comes from screenshots.json. */
-  shot?: { dir: string; file: string; alt: L };
+  /** Images under /public/screenshots/<dir>/, in story order; sizes come from screenshots.json. */
+  shots?: { dir: string; file: string; alt: L }[];
 }
 
 export const labs: Lab[] = [
@@ -351,14 +523,36 @@ export const labs: Lab[] = [
     ],
     stack: ["Wazuh", "Shuffle", "TheHive", "Cortex"],
     repo: "https://github.com/RedaKarrach/distributed-soc-lab",
-    shot: {
-      dir: "soc-lab",
-      file: "11-thehive-case-t1053",
-      alt: {
-        fr: "Cas TheHive créé automatiquement pour T1053.003",
-        en: "TheHive case created automatically for T1053.003",
+    shots: [
+      {
+        dir: "soc-lab",
+        file: "01-wazuh-overview",
+        alt: { fr: "Vue d'ensemble Wazuh", en: "Wazuh overview" },
       },
-    },
+      {
+        dir: "soc-lab",
+        file: "04-shuffle-playbook-overview",
+        alt: { fr: "Vue d'ensemble du playbook Shuffle", en: "Shuffle playbook overview" },
+      },
+      {
+        dir: "soc-lab",
+        file: "08-shuffle-execution-t1543",
+        alt: { fr: "Exécution du playbook pour T1543", en: "Playbook execution for T1543" },
+      },
+      {
+        dir: "soc-lab",
+        file: "14-cortex-urlhaus-report",
+        alt: { fr: "Rapport Cortex URLhaus", en: "Cortex URLhaus report" },
+      },
+      {
+        dir: "soc-lab",
+        file: "11-thehive-case-t1053",
+        alt: {
+          fr: "Cas TheHive créé automatiquement pour T1053.003",
+          en: "TheHive case created automatically for T1053.003",
+        },
+      },
+    ],
   },
   {
     id: "recontool",
@@ -403,18 +597,24 @@ export const sectionCopy = {
     kicker: { fr: "Outils open source", en: "Open-source tools" },
     title: { fr: "Une question, un outil.", en: "One question, one tool." },
     sub: {
-      fr: "Des outils en ligne de commande, en lecture seule par défaut, livrés avec des tests et un guide.",
-      en: "Command-line tools, read-only by default, shipped with tests and a walkthrough.",
+      fr: "Cinq outils en ligne de commande, en lecture seule par défaut, livrés avec leurs tests.",
+      en: "Five command-line tools, read-only by default, shipped with their tests.",
     },
     repo: { fr: "Code", en: "Code" },
     walkthrough: { fr: "Guide", en: "Walkthrough" },
-    run: { fr: "Lancer", en: "Run it" },
-    replay: { fr: "Relancer", en: "Run again" },
-    tabRun: { fr: "Terminal", en: "Terminal" },
-    tabDemo: { fr: "Enregistrement", en: "Recording" },
-    tabReport: { fr: "Rapport", en: "Report" },
-    idle: { fr: "Appuyez sur Lancer.", en: "Press Run it." },
-    stage: { fr: "Terminal de démonstration des outils", en: "Tool demo terminal" },
+    kinds: {
+      recording: { fr: "Enregistrement", en: "Recording" },
+      report: { fr: "Rapport", en: "Report" },
+      dashboard: { fr: "Tableau de bord", en: "Dashboard" },
+    },
+    simulated: {
+      fr: "Tout ce qui suit est une vraie sortie des outils, sur des données simulées : chaque valeur affichée est fictive.",
+      en: "Everything below is real output from the tools, on simulated data: every value shown is fake.",
+    },
+    full: { fr: "Rapport complet", en: "Full report" },
+    enlarge: { fr: "Agrandir", en: "Enlarge" },
+    close: { fr: "Fermer", en: "Close" },
+    companion: { fr: "Complémentaire de", en: "Works with" },
     sessions: { fr: "Aller à un outil", en: "Jump to a tool" },
   },
   labs: {
@@ -422,6 +622,8 @@ export const sectionCopy = {
     title: { fr: "Construit, cassé, documenté.", en: "Built, broken, documented." },
     repo: { fr: "Dépôt", en: "Repository" },
     matrix: { fr: "techniques dans la matrice", en: "techniques in the matrix" },
+    previous: { fr: "Capture précédente", en: "Previous screenshot" },
+    next: { fr: "Capture suivante", en: "Next screenshot" },
   },
   path: {
     kicker: { fr: "Parcours", en: "Path" },

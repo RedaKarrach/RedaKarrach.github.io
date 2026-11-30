@@ -8,18 +8,47 @@ import { useApp } from "@/lib/providers";
 
 const SCROLLED_AT = 24;
 const LINKS = [
-  { href: "#tools", key: "work" },
-  { href: "#labs", key: "labs" },
-  { href: "#coverage", key: "coverage" },
-  { href: "#path", key: "path" },
-  { href: "#contact", key: "contact" },
+  { href: "#tools", key: "work", spy: "tools" },
+  { href: "#labs", key: "labs", spy: "labs" },
+  { href: "#coverage", key: "coverage", spy: "coverage" },
+  { href: "#path", key: "path", spy: "path" },
+  { href: "#contact", key: "contact", spy: "contact" },
 ] as const;
 const LANGS: readonly Lang[] = ["fr", "en"];
+/** The part of the page crossing this band of the viewport is the current one. */
+const SPY_BAND = "-40% 0px -55% 0px";
+
+/**
+ * Which `data-spy` region is under the reading line. Labs and coverage sit side
+ * by side on wide screens, so the first match in menu order wins.
+ */
+function useCurrentSection(): string | null {
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const name = entry.target instanceof HTMLElement ? entry.target.dataset.spy : undefined;
+          if (!name) return;
+          if (entry.isIntersecting) visible.add(name);
+          else visible.delete(name);
+        });
+        setCurrent(LINKS.find((l) => visible.has(l.spy))?.spy ?? null);
+      },
+      { rootMargin: SPY_BAND },
+    );
+    document.querySelectorAll("[data-spy]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+  return current;
+}
 
 export function Nav(): JSX.Element {
   const { tl, lang, setLang, t } = useApp();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const current = useCurrentSection();
 
   useEffect(() => {
     const onScroll = (): void => setScrolled(window.scrollY > SCROLLED_AT);
@@ -36,11 +65,13 @@ export function Nav(): JSX.Element {
           : "border-b border-transparent"
       }`}
     >
+      {/* Reading progress, drawn by the browser from the scroll position. */}
+      <div className="scroll-progress bg-gold" aria-hidden="true" />
       <nav
         className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 md:px-8"
         aria-label="Main"
       >
-        <a href="#top" className="wide text-ivory hover:text-gold text-xl transition">
+        <a href="#top" className="wide text-ivory hover:text-gold py-2 text-xl transition">
           Reda Karrach<span className="text-gold">.</span>
         </a>
 
@@ -49,7 +80,10 @@ export function Nav(): JSX.Element {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-ivory hover:text-gold px-3 py-2 underline-offset-8 transition hover:underline"
+                aria-current={current === l.spy ? "true" : undefined}
+                className={`nav-link px-3 py-2 transition ${
+                  current === l.spy ? "text-gold is-current" : "text-ivory hover:text-gold"
+                }`}
               >
                 {tl(nav[l.key])}
               </a>
@@ -75,7 +109,7 @@ export function Nav(): JSX.Element {
           </div>
           <a
             href={identity.cvPath}
-            className="bg-ivory text-ink hover:bg-gold hidden rounded-md px-4 py-2 text-sm font-bold transition sm:inline-flex"
+            className="lift bg-ivory text-ink hover:bg-gold hidden rounded-md px-4 py-2 text-sm font-bold sm:inline-flex"
           >
             CV
           </a>
@@ -95,7 +129,11 @@ export function Nav(): JSX.Element {
         <ul id="mobile-menu" className="border-line border-t px-5 py-3 font-semibold md:hidden">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)} className="text-ivory block py-3">
+              <a
+                href={l.href}
+                onClick={() => setOpen(false)}
+                className={`block py-3 ${current === l.spy ? "text-gold" : "text-ivory"}`}
+              >
                 {tl(nav[l.key])}
               </a>
             </li>

@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-const REVEAL_SELECTOR = ".reveal, .type-block";
+const REVEAL_SELECTOR = ".reveal, .rise, .type-block";
 const ROOT_MARGIN = "0px 0px -12% 0px";
 
 /**

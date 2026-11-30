@@ -13,6 +13,7 @@ export function Path(): JSX.Element {
     <section
       aria-labelledby="path-title"
       id="path"
+      data-spy="path"
       className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28"
     >
       <SectionHead id="path-title" label={tl(c.kicker)} title={tl(c.title)} />

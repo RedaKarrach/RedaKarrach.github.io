@@ -229,7 +229,7 @@ export function Terminal(): JSX.Element {
               </p>
             ),
           )}
-          <form onSubmit={onSubmit} className="flex items-center text-base md:text-sm">
+          <form onSubmit={onSubmit} className="flex items-center text-base lg:text-sm">
             <Prompt />
             <label htmlFor="term-input" className="sr-only">
               {tl(terminal.inputLabel)}
@@ -255,7 +255,7 @@ export function Terminal(): JSX.Element {
               key={s}
               type="button"
               onClick={() => submit(s)}
-              className="text-ivory hover:text-gold -mx-1 px-1 py-2 font-mono text-[13px] underline-offset-4 transition hover:underline md:py-1"
+              className="text-ivory hover:text-gold -mx-1 px-1 py-2 font-mono text-[13px] underline-offset-4 transition hover:underline lg:py-1"
             >
               {s}
             </button>
