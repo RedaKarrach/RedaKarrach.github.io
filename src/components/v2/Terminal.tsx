@@ -4,8 +4,10 @@ import { useEffect, useRef, useState, type FormEvent, type JSX } from "react";
 import { identity } from "@/content/identity";
 import { focus, labs, terminal, tools } from "@/content/site";
 import type { L, Lang } from "@/content/types";
+import { BOOT_REPLAY_EVENT } from "@/lib/boot";
 import { useApp } from "@/lib/providers";
 import { SectionHead } from "./SectionHead";
+import { Prompt, TermWindow } from "./TermWindow";
 
 type Tone = "cmd" | "out" | "gold" | "dim" | "rose" | "ok";
 
@@ -21,7 +23,16 @@ const pick = (l: L, lang: Lang): string => l[lang];
 const TOOL_COL = 10;
 const PROJECT_COL = 20;
 
-const SUGGESTIONS = ["whoami", "focus", "tools", "projects", "stack", "contact", "cv"] as const;
+const SUGGESTIONS = [
+  "whoami",
+  "focus",
+  "tools",
+  "projects",
+  "stack",
+  "contact",
+  "cv",
+  "boot",
+] as const;
 
 const STACK = [
   "offense   Burp Suite · Nmap · Hydra · Kali · OWASP Top 10",
@@ -39,6 +50,7 @@ const HELP: Record<Lang, readonly string[]> = {
     "stack      les outils que j'utilise",
     "contact    comment me joindre",
     "cv         ouvrir mon CV",
+    "boot       rejouer l'intro",
     "clear      effacer l'écran",
   ],
   en: [
@@ -49,6 +61,7 @@ const HELP: Record<Lang, readonly string[]> = {
     "stack      what I work with",
     "contact    how to reach me",
     "cv         open my CV",
+    "boot       replay the intro",
     "clear      clear the screen",
   ],
 };
@@ -73,7 +86,7 @@ const run = (raw: string, lang: Lang): readonly Line[] | "clear" => {
     tools: () =>
       tools.flatMap((t) => [
         out(`${t.name.padEnd(TOOL_COL)} ${pick(t.question, lang)}`, "out"),
-        out(`           ${t.repo}`, "dim", t.repo),
+        out(t.repo, "dim", t.repo),
       ]),
     projects: () => labs.map((l) => out(`${l.title.padEnd(PROJECT_COL)} ${pick(l.tag, lang)}`)),
     stack: () => STACK.map((s) => out(s)),
@@ -85,6 +98,20 @@ const run = (raw: string, lang: Lang): readonly Line[] | "clear" => {
     cv: () => {
       window.open(identity.cvPath, "_blank", "noopener");
       return [out(fr ? "Ouverture du CV..." : "Opening the CV...", "ok", identity.cvPath)];
+    },
+    boot: () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return [
+          out(
+            fr
+              ? "Animations réduites sur cet appareil : l'intro reste coupée."
+              : "Reduced motion is on for this device: the intro stays off.",
+            "dim",
+          ),
+        ];
+      }
+      window.dispatchEvent(new Event(BOOT_REPLAY_EVENT));
+      return [out(fr ? "Relance de l'intro..." : "Replaying the intro...", "dim")];
     },
     sudo: () => [
       out(
@@ -120,21 +147,8 @@ const TONE: Record<Tone, string> = {
   gold: "text-gold font-bold",
   dim: "text-dim",
   rose: "text-rose",
-  ok: "text-ok",
+  ok: "text-ivory font-bold",
 };
-
-function Prompt(): JSX.Element {
-  return (
-    <span aria-hidden="true">
-      <span className="text-gold font-bold">reda</span>
-      <span className="text-dim">@</span>
-      <span className="text-gold font-bold">casa</span>
-      <span className="text-dim">:</span>
-      <span className="text-rose">~</span>
-      <span className="text-dim">$ </span>
-    </span>
-  );
-}
 
 export function Terminal(): JSX.Element {
   const { tl, lang } = useApp();
@@ -173,25 +187,14 @@ export function Terminal(): JSX.Element {
     >
       <SectionHead
         id="terminal-title"
-        index="01"
-        kicker={tl(terminal.kicker)}
+        label={tl(terminal.kicker)}
         title={tl(terminal.title)}
         sub={tl(terminal.sub)}
       />
-      <div className="reveal border-line overflow-hidden rounded-2xl border bg-[#0a0607] shadow-[0_40px_120px_-40px_rgba(0,0,0,0.9)]">
-        <div className="border-line bg-coal flex items-center gap-4 border-b px-4 py-3">
-          <span className="flex gap-2" aria-hidden="true">
-            <span className="size-3 rounded-full bg-[#3a2a2e]" />
-            <span className="size-3 rounded-full bg-[#3a2a2e]" />
-            <span className="size-3 rounded-full bg-[#3a2a2e]" />
-          </span>
-          <span className="cond border-line text-ivory rounded-md border bg-[#0a0607] px-3 py-1 text-xs">
-            <span className="text-gold">&gt;_</span> {identity.name}
-          </span>
-        </div>
+      <TermWindow path="~" className="reveal">
         <div
           ref={scrollRef}
-          className="term-scroll h-[320px] overflow-y-auto p-5 font-mono text-[13px] leading-6 md:h-[360px] md:p-7 md:text-sm"
+          className="term-scroll cond-sm h-[340px] overflow-y-auto p-4 font-mono text-[13px] leading-6 md:h-[360px] md:p-7 md:text-sm"
           onClick={() => inputRef.current?.focus()}
           role="log"
           aria-live="polite"
@@ -210,7 +213,7 @@ export function Terminal(): JSX.Element {
                 <span className="text-ivory">{line.text}</span>
               </p>
             ) : (
-              <p key={i} className={`whitespace-pre-wrap ${TONE[line.tone]}`}>
+              <p key={i} className={`break-words whitespace-pre-wrap ${TONE[line.tone]}`}>
                 {line.href ? (
                   <a
                     href={line.href}
@@ -226,7 +229,7 @@ export function Terminal(): JSX.Element {
               </p>
             ),
           )}
-          <form onSubmit={onSubmit} className="flex items-center">
+          <form onSubmit={onSubmit} className="flex items-center text-base md:text-sm">
             <Prompt />
             <label htmlFor="term-input" className="sr-only">
               {tl(terminal.inputLabel)}
@@ -238,25 +241,27 @@ export function Terminal(): JSX.Element {
               onChange={(e) => setValue(e.target.value)}
               autoComplete="off"
               autoCapitalize="off"
+              autoCorrect="off"
+              enterKeyHint="send"
               spellCheck={false}
               placeholder={tl(terminal.placeholder)}
               className="text-ivory caret-gold placeholder:text-dim ml-2 min-w-0 flex-1 bg-transparent outline-none"
             />
           </form>
         </div>
-        <div className="border-line bg-coal flex flex-wrap gap-2 border-t px-4 py-3">
+        <div className="border-line bg-coal flex flex-wrap gap-x-4 gap-y-1 border-t px-4 py-3">
           {SUGGESTIONS.map((s) => (
             <button
               key={s}
               type="button"
               onClick={() => submit(s)}
-              className="text-soft hover:text-gold px-1 font-mono text-[13px] underline-offset-4 transition hover:underline"
+              className="text-ivory hover:text-gold -mx-1 px-1 py-2 font-mono text-[13px] underline-offset-4 transition hover:underline md:py-1"
             >
               {s}
             </button>
           ))}
         </div>
-      </div>
+      </TermWindow>
     </section>
   );
 }
