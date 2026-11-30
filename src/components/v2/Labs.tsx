@@ -1,12 +1,13 @@
 "use client";
 
-import { useState, type JSX } from "react";
+import { useRef, useState, type JSX } from "react";
 import { techniques } from "@/content/coverage";
 import shots from "@/content/screenshots.json";
 import { labs, sectionCopy, type Lab } from "@/content/site";
 import type { CoverageSource } from "@/content/types";
 import { useApp } from "@/lib/providers";
 import { Coverage, SOURCES, type Filter } from "./Coverage";
+import { useLightbox } from "./Lightbox";
 import { SectionHead } from "./SectionHead";
 
 const SMALL_W = 640;
@@ -17,30 +18,94 @@ const SHOT_SIZES: Record<string, { readonly w: number; readonly h: number }> = s
 const sourceOf = (lab: Lab): CoverageSource | null =>
   SOURCES.find((s) => s === lab.id && techniques.some((t) => t.project === s)) ?? null;
 
-function Shot({ lab }: { readonly lab: Lab }): JSX.Element | null {
+/**
+ * The lab's screenshots as a strip to swipe through, in the order the incident
+ * travels. Each frame opens at full size.
+ */
+function Filmstrip({ lab }: { readonly lab: Lab }): JSX.Element | null {
   const { tl } = useApp();
-  if (!lab.shot) return null;
-  const size = SHOT_SIZES[lab.shot.file];
-  const base = `/screenshots/${lab.shot.dir}/${lab.shot.file}`;
+  const open = useLightbox();
+  const strip = useRef<HTMLUListElement>(null);
+  if (!lab.shots?.length) return null;
+  const total = lab.shots.length;
+  /** Moves one frame left or right; scroll snapping lands it. */
+  const step = (direction: 1 | -1): void => {
+    const el = strip.current;
+    const frame = el?.firstElementChild;
+    if (el && frame) el.scrollBy({ left: direction * frame.getBoundingClientRect().width });
+  };
   return (
-    <picture className="border-line mt-6 block overflow-hidden rounded-md border">
-      <source
-        type="image/avif"
-        srcSet={`${base}-${SMALL_W}.avif ${SMALL_W}w, ${base}-${LARGE_W}.avif ${LARGE_W}w`}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-      />
-      <img
-        src={`${base}-${SMALL_W}.webp`}
-        srcSet={`${base}-${SMALL_W}.webp ${SMALL_W}w, ${base}-${LARGE_W}.webp ${LARGE_W}w`}
-        sizes="(min-width: 1024px) 50vw, 100vw"
-        width={size?.w}
-        height={size?.h}
-        alt={tl(lab.shot.alt)}
-        loading="lazy"
-        decoding="async"
-        className="h-auto w-full"
-      />
-    </picture>
+    <div className="mt-7">
+      <ul ref={strip} className="term-scroll flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3">
+        {lab.shots.map((shot, i) => {
+          const size = SHOT_SIZES[shot.file];
+          const base = `/screenshots/${shot.dir}/${shot.file}`;
+          const alt = tl(shot.alt);
+          return (
+            <li key={shot.file} className="w-[86%] shrink-0 snap-start sm:w-[72%]">
+              <figure>
+                <button
+                  type="button"
+                  onClick={() =>
+                    open({
+                      src: `${base}-${LARGE_W}.webp`,
+                      width: size?.w ?? LARGE_W,
+                      height: size?.h ?? LARGE_W,
+                      alt,
+                    })
+                  }
+                  aria-label={`${tl(sectionCopy.tools.enlarge)}: ${alt}`}
+                  className="border-line-strong block aspect-[2/1] w-full cursor-zoom-in overflow-hidden rounded-md border bg-[#0a0607]"
+                >
+                  <picture>
+                    <source
+                      type="image/avif"
+                      srcSet={`${base}-${SMALL_W}.avif ${SMALL_W}w, ${base}-${LARGE_W}.avif ${LARGE_W}w`}
+                      sizes="(min-width: 1024px) 34vw, 86vw"
+                    />
+                    <img
+                      src={`${base}-${SMALL_W}.webp`}
+                      srcSet={`${base}-${SMALL_W}.webp ${SMALL_W}w, ${base}-${LARGE_W}.webp ${LARGE_W}w`}
+                      sizes="(min-width: 1024px) 34vw, 86vw"
+                      width={size?.w}
+                      height={size?.h}
+                      alt={alt}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
+                  </picture>
+                </button>
+                <figcaption className="text-ivory mt-2 text-[15px]">
+                  <span className="text-gold font-semibold tabular-nums">
+                    {i + 1}/{total}
+                  </span>{" "}
+                  {alt}
+                </figcaption>
+              </figure>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="mt-1 flex gap-2">
+        <button
+          type="button"
+          onClick={() => step(-1)}
+          aria-label={tl(sectionCopy.labs.previous)}
+          className="lift border-line-strong text-ivory hover:border-gold hover:text-gold grid size-10 place-items-center rounded-md border"
+        >
+          <span aria-hidden="true">←</span>
+        </button>
+        <button
+          type="button"
+          onClick={() => step(1)}
+          aria-label={tl(sectionCopy.labs.next)}
+          className="lift border-line-strong text-ivory hover:border-gold hover:text-gold grid size-10 place-items-center rounded-md border"
+        >
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    </div>
   );
 }
 
@@ -89,7 +154,7 @@ function LabRow({
           </li>
         ))}
       </ul>
-      <Shot lab={lab} />
+      <Filmstrip lab={lab} />
       <div className="mt-3 flex max-w-2xl flex-wrap items-baseline justify-between gap-x-6">
         <p className="text-soft py-2 text-[15px]">{lab.stack.join(", ")}</p>
         <div className="flex flex-wrap gap-x-6">
@@ -150,8 +215,8 @@ export function Labs(): JSX.Element {
       className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28"
     >
       <SectionHead id="labs-title" label={tl(c.kicker)} title={tl(c.title)} />
-      <div className="grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16 xl:gap-24">
-        <div className="lg:[@media(min-height:800px)]:pb-48">
+      <div className="grid grid-cols-1 gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,29rem)] lg:gap-16 xl:gap-24">
+        <div data-spy="labs" className="min-w-0 lg:[@media(min-height:800px)]:pb-48">
           {labs.map((lab) => (
             <LabRow
               key={lab.id}

@@ -47,6 +47,7 @@ export function Coverage({ filter, onFilter, lit }: Props): JSX.Element {
   return (
     <div
       id="coverage"
+      data-spy="coverage"
       className="scroll-mt-24 lg:self-start lg:[@media(min-height:800px)]:sticky lg:[@media(min-height:800px)]:top-20"
     >
       <h3 id="coverage-title" className="wide text-ivory text-[1.7rem] leading-tight">
@@ -129,7 +130,7 @@ export function Coverage({ filter, onFilter, lit }: Props): JSX.Element {
             href={`https://attack.mitre.org/techniques/${selected.id.replace(".", "/")}/`}
             target="_blank"
             rel="noreferrer"
-            className="text-ivory hover:text-gold font-semibold underline-offset-4 hover:underline"
+            className="text-ivory hover:text-gold inline-block py-2 font-semibold underline-offset-4 hover:underline"
           >
             MITRE ATT&amp;CK ↗
           </a>
