@@ -41,9 +41,7 @@ export function Hero(): JSX.Element {
       className="relative mx-auto grid min-h-dvh max-w-7xl items-center gap-10 px-5 pt-28 pb-16 md:px-8 lg:grid-cols-[1.05fr_1fr] lg:gap-6"
     >
       <div className="relative z-10">
-        <p className="reveal cond text-gold text-xs tracking-[0.12em] uppercase">
-          {tl(hero.status)}
-        </p>
+        <p className="reveal text-gold font-semibold">{tl(hero.status)}</p>
 
         <h1 className="wide mt-6 text-[clamp(3.4rem,8.4vw,7.2rem)] leading-[0.88] whitespace-nowrap">
           <span className="sr-only">{identity.name}</span>
@@ -63,7 +61,7 @@ export function Hero(): JSX.Element {
         <div className="reveal d3 mt-10 flex flex-wrap items-center gap-3">
           <a
             href="#tools"
-            className="group bg-ivory text-ink hover:bg-gold inline-flex items-center gap-3 rounded-full px-6 py-3 text-sm font-bold transition"
+            className="group bg-ivory text-ink hover:bg-gold inline-flex items-center gap-3 rounded-md px-6 py-3 text-sm font-bold transition"
           >
             {tl(hero.cta)}
             <span aria-hidden="true" className="transition group-hover:translate-x-1">
@@ -72,7 +70,7 @@ export function Hero(): JSX.Element {
           </a>
           <a
             href={identity.cvPath}
-            className="border-line-strong text-ivory hover:border-gold hover:text-gold inline-flex items-center gap-2 rounded-full border px-6 py-3 text-sm transition"
+            className="border-line-strong text-ivory hover:border-gold hover:text-gold inline-flex items-center gap-2 rounded-md border px-6 py-3 text-sm font-semibold transition"
           >
             {tl(hero.cv)}
           </a>
@@ -97,29 +95,20 @@ export function Hero(): JSX.Element {
 
       <div className="reveal d1 relative mx-auto w-full max-w-[640px]">
         <Globe label={tl(hero.globeAria)} />
-        <div className="cond text-dim pointer-events-none absolute top-4 left-2 text-[11px] leading-5">
-          <p className="text-gold">CASABLANCA</p>
-          <p>33.57°N · 7.59°W</p>
+        <div className="pointer-events-none absolute top-4 left-2 text-sm leading-5">
+          <p className="text-gold font-semibold">Casablanca</p>
+          <p className="text-soft tabular-nums">33.57°N · 7.59°W</p>
         </div>
-        <div className="cond text-dim pointer-events-none absolute right-2 bottom-4 text-right text-[11px] leading-5">
-          <p>{tl(hero.localTime)}</p>
-          <p className="text-ivory text-base">
+        <div className="pointer-events-none absolute right-2 bottom-4 text-right text-sm leading-5">
+          <p className="text-soft">{tl(hero.localTime)}</p>
+          <p className="text-ivory text-lg font-semibold">
             <Clock />
           </p>
         </div>
-        <p className="cond text-dim pointer-events-none absolute bottom-4 left-2 text-[11px]">
+        <p className="text-soft pointer-events-none absolute bottom-4 left-2 text-sm">
           ⟲ {tl(hero.hint)}
         </p>
       </div>
-
-      <a
-        href="#terminal"
-        aria-label="Scroll"
-        className="text-dim hover:text-gold absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 text-[10px] tracking-[0.3em] transition lg:flex"
-      >
-        SCROLL
-        <span className="from-gold h-10 w-px bg-gradient-to-b to-transparent" aria-hidden="true" />
-      </a>
     </section>
   );
 }

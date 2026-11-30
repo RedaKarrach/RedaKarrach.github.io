@@ -49,7 +49,7 @@ export function Nav(): JSX.Element {
             <li key={l.href}>
               <a
                 href={l.href}
-                className="text-soft hover:bg-panel hover:text-ivory rounded-full px-3 py-2 transition"
+                className="text-ivory hover:text-gold px-3 py-2 underline-offset-8 transition hover:underline"
               >
                 {tl(nav[l.key])}
               </a>
@@ -57,20 +57,16 @@ export function Nav(): JSX.Element {
           ))}
         </ul>
 
-        <div className="flex items-center gap-2">
-          <div
-            className="cond border-line flex rounded-full border p-0.5 text-[11px]"
-            role="group"
-            aria-label={t.lang.label}
-          >
+        <div className="flex items-center gap-3">
+          <div className="flex text-sm" role="group" aria-label={t.lang.label}>
             {LANGS.map((l) => (
               <button
                 key={l}
                 type="button"
                 onClick={() => setLang(l)}
                 aria-pressed={lang === l}
-                className={`rounded-full px-2.5 py-1 font-bold uppercase transition ${
-                  lang === l ? "bg-gold text-ink" : "text-soft hover:text-ivory"
+                className={`px-2 py-2.5 font-bold uppercase underline-offset-8 transition ${
+                  lang === l ? "text-gold underline" : "text-ivory hover:text-gold"
                 }`}
               >
                 {l}
@@ -79,13 +75,13 @@ export function Nav(): JSX.Element {
           </div>
           <a
             href={identity.cvPath}
-            className="bg-ivory text-ink hover:bg-gold hidden rounded-full px-4 py-2 text-xs font-bold transition sm:inline-flex"
+            className="bg-ivory text-ink hover:bg-gold hidden rounded-md px-4 py-2 text-sm font-bold transition sm:inline-flex"
           >
             CV
           </a>
           <button
             type="button"
-            className="border-line grid size-9 place-items-center rounded-lg border md:hidden"
+            className="border-line-strong grid size-10 place-items-center rounded-md border md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? t.a11y.closeMenu : t.a11y.menu}
@@ -96,7 +92,7 @@ export function Nav(): JSX.Element {
         </div>
       </nav>
       {open && (
-        <ul id="mobile-menu" className="cond border-line border-t px-5 py-3 md:hidden">
+        <ul id="mobile-menu" className="border-line border-t px-5 py-3 font-semibold md:hidden">
           {LINKS.map((l) => (
             <li key={l.href}>
               <a href={l.href} onClick={() => setOpen(false)} className="text-ivory block py-3">

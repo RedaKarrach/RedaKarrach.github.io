@@ -13,7 +13,7 @@ export default function NotFound(): JSX.Element {
       <p className="text-soft mt-3">Cette page n&apos;existe pas · This page does not exist.</p>
       <Link
         href="/"
-        className="bg-ivory text-ink hover:bg-gold mt-8 w-fit rounded-full px-6 py-3 text-sm font-bold"
+        className="bg-ivory text-ink hover:bg-gold mt-8 w-fit rounded-md px-6 py-3 text-sm font-bold"
       >
         cd ~
       </Link>

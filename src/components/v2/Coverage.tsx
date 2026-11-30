@@ -5,17 +5,16 @@ import { tactics, techniques } from "@/content/coverage";
 import { coverageCopy, sectionCopy } from "@/content/site";
 import type { AttackTechnique, CoverageSource } from "@/content/types";
 import { useApp } from "@/lib/providers";
-import { SectionHead } from "./SectionHead";
 
-type Filter = CoverageSource | "all";
+export type Filter = CoverageSource | "all";
 
-const SOURCES: readonly CoverageSource[] = ["detforge", "soc-lab", "recontool"];
+export const SOURCES: readonly CoverageSource[] = ["detforge", "soc-lab", "recontool"];
 
 /** Cell look per source: solid wine for lab-validated, gold outline for rules, dashed for live network. */
 const CELL: Record<CoverageSource, string> = {
   "soc-lab": "border-wine bg-wine text-ivory",
   detforge: "border-gold/60 bg-gold/5 text-gold",
-  recontool: "border-dashed border-ivory/50 bg-ivory/[0.03] text-ivory",
+  recontool: "border-dashed border-ivory/50 text-ivory",
 };
 const SWATCH: Record<CoverageSource, string> = {
   "soc-lab": "border-wine bg-wine",
@@ -27,108 +26,120 @@ const SWATCH: Record<CoverageSource, string> = {
 const byTactic = (list: readonly AttackTechnique[]): Record<string, readonly AttackTechnique[]> =>
   Object.fromEntries(tactics.map((t) => [t, list.filter((x) => x.tactics[0] === t)]));
 
-export function Coverage(): JSX.Element {
+interface Props {
+  readonly filter: Filter;
+  readonly onFilter: (filter: Filter) => void;
+  /** Source lit from outside (a lab row under the pointer); wins over the filter. */
+  readonly lit: CoverageSource | null;
+}
+
+/**
+ * ATT&CK coverage drawn as one row per tactic, so it fits a narrow column and a
+ * phone without sideways scroll. Sits beside the labs and lights up with them.
+ */
+export function Coverage({ filter, onFilter, lit }: Props): JSX.Element {
   const { tl } = useApp();
-  const [filter, setFilter] = useState<Filter>("all");
   const [selected, setSelected] = useState<AttackTechnique>(techniques[0]);
   const grouped = useMemo(() => byTactic(techniques), []);
-  const active = (t: AttackTechnique): boolean => filter === "all" || t.project === filter;
+  const shown: Filter = lit ?? filter;
+  const active = (t: AttackTechnique): boolean => shown === "all" || t.project === shown;
 
   return (
-    <section
-      aria-labelledby="coverage-title"
+    <div
       id="coverage"
-      className="mx-auto max-w-7xl px-5 py-20 md:px-8 md:py-28"
+      className="scroll-mt-24 lg:self-start lg:[@media(min-height:800px)]:sticky lg:[@media(min-height:800px)]:top-20"
     >
-      <SectionHead
-        id="coverage-title"
-        index="04"
-        kicker={tl(coverageCopy.kicker)}
-        title={tl(coverageCopy.title)}
-        sub={tl(coverageCopy.sub)}
-      />
+      <h3 id="coverage-title" className="wide text-ivory text-[1.7rem] leading-tight">
+        {tl(coverageCopy.title)}
+      </h3>
+      <p className="text-soft mt-2 text-[15px]">{tl(coverageCopy.sub)}</p>
 
-      <div className="reveal mb-6 flex flex-wrap gap-2" role="group" aria-label="Filter">
+      <div
+        className="mt-3 flex flex-wrap gap-x-5 text-[13px] lg:grid lg:grid-cols-2"
+        role="group"
+        aria-label={tl(coverageCopy.filter)}
+      >
         {(["all", ...SOURCES] as const).map((f) => (
           <button
             key={f}
             type="button"
             aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
-            className={`cond inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs transition ${
-              filter === f
-                ? "border-gold bg-gold text-ink"
-                : "border-line text-soft hover:border-gold hover:text-gold"
+            onClick={() => onFilter(f)}
+            className={`inline-flex items-center gap-2 py-2 text-left underline-offset-4 transition lg:py-1 ${
+              shown === f
+                ? "text-gold font-semibold underline"
+                : "text-ivory hover:text-gold font-medium"
             }`}
           >
             {f !== "all" && (
-              <span className={`size-2.5 rounded-sm border ${SWATCH[f]}`} aria-hidden="true" />
+              <span className={`size-2.5 rounded-[2px] border ${SWATCH[f]}`} aria-hidden="true" />
             )}
             {f === "all" ? tl(coverageCopy.all) : tl(coverageCopy.sources[f])}
           </button>
         ))}
       </div>
 
-      <div className="reveal grid gap-5 lg:grid-cols-[1fr_320px]">
-        <div className="term-scroll border-line bg-coal/80 overflow-x-auto rounded-2xl border p-4 md:p-6">
-          <div className="grid min-w-[860px] grid-cols-9 gap-2">
-            {tactics.map((tac) => (
-              <div key={tac}>
-                <p
-                  className={`cond mb-3 border-t pt-2 text-center text-[10.5px] leading-tight ${
-                    grouped[tac].length ? "border-gold text-ivory" : "border-line text-dim"
-                  }`}
-                >
-                  {tac}
-                </p>
-                <ul className="space-y-2">
-                  {grouped[tac].map((t) => (
-                    <li key={t.id}>
-                      <button
-                        type="button"
-                        onMouseEnter={() => setSelected(t)}
-                        onFocus={() => setSelected(t)}
-                        onClick={() => setSelected(t)}
-                        aria-pressed={selected.id === t.id}
-                        className={`w-full rounded-lg border px-1.5 py-2 text-center transition ${CELL[t.project]} ${
-                          active(t) ? "opacity-100" : "opacity-15"
-                        } ${selected.id === t.id ? "ring-gold ring-offset-coal ring-2 ring-offset-2" : "hover:-translate-y-0.5"}`}
-                      >
-                        <span className="block font-mono text-[11px] font-bold">{t.id}</span>
-                        <span className="cond mt-0.5 block truncate text-[9.5px] opacity-80">
-                          {t.name.split(": ").pop()}
-                        </span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+      <div className="border-line mt-3 border-t">
+        {tactics.map((tac) => (
+          <div
+            key={tac}
+            className="border-line grid grid-cols-[6.25rem_minmax(0,1fr)] items-start gap-3 border-b py-[3px] sm:grid-cols-[8.5rem_minmax(0,1fr)]"
+          >
+            <p
+              className={`pt-1 text-xs leading-tight ${
+                grouped[tac].length ? "text-ivory font-semibold" : "text-dim"
+              }`}
+            >
+              {tac}
+            </p>
+            <ul className="grid min-h-7 grid-cols-3 gap-2 sm:grid-cols-4 lg:gap-1.5">
+              {grouped[tac].map((t) => (
+                <li key={t.id}>
+                  <button
+                    type="button"
+                    onMouseEnter={() => setSelected(t)}
+                    onFocus={() => setSelected(t)}
+                    onClick={() => setSelected(t)}
+                    aria-pressed={selected.id === t.id}
+                    aria-label={`${t.id} ${t.name}`}
+                    className={`cond w-full rounded-[3px] border px-1 py-2.5 text-center font-mono text-[11px] font-bold transition lg:py-1 ${CELL[t.project]} ${
+                      active(t) ? "" : "opacity-20"
+                    } ${selected.id === t.id ? "ring-gold ring-offset-ink ring-2 ring-offset-2" : ""}`}
+                  >
+                    {t.id}
+                  </button>
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
+        ))}
+      </div>
 
-        <aside className="border-line bg-coal/80 rounded-2xl border p-6" aria-live="polite">
-          <p className="cond text-dim text-[11px] tracking-[0.2em] uppercase">
-            {tl(coverageCopy.sources[selected.project])}
-          </p>
-          <p className="wide text-gold mt-3 text-2xl font-extrabold">{selected.id}</p>
-          <p className="text-ivory mt-2 font-bold">{selected.name}</p>
-          <p className="cond text-dim mt-2 text-xs">{selected.tactics.join(" · ")}</p>
-          <p className="cond text-soft mt-5 text-sm">{tl(selected.evidence)}</p>
+      <div className="mt-3 min-h-[9.25rem]" aria-live="polite">
+        <p className="text-gold text-[13px] font-semibold">
+          {tl(coverageCopy.sources[selected.project])}
+        </p>
+        <p className="mt-1.5 flex flex-wrap items-baseline gap-x-3">
+          <span className="wide text-gold text-2xl">{selected.id}</span>
+          <span className="text-ivory font-bold">{selected.name}</span>
+        </p>
+        <p className="text-soft mt-1 text-sm">
+          {selected.tactics.join(", ")}.{" "}
           <a
             href={`https://attack.mitre.org/techniques/${selected.id.replace(".", "/")}/`}
             target="_blank"
             rel="noreferrer"
-            className="cond text-ivory hover:text-gold mt-6 inline-block text-xs underline-offset-4 hover:underline"
+            className="text-ivory hover:text-gold font-semibold underline-offset-4 hover:underline"
           >
             MITRE ATT&amp;CK ↗
           </a>
-          <p className="cond border-line text-dim mt-8 border-t pt-4 text-[11px]">
-            {techniques.length} techniques · {tl(sectionCopy.tools.kicker)}: detforge · Labs: SOC,
-            ReconTool
-          </p>
-        </aside>
+        </p>
+        <p className="text-ivory mt-2 text-[15px]">{tl(selected.evidence)}</p>
       </div>
-    </section>
+      <p className="border-line text-soft border-t pt-3 text-[13px]">
+        {techniques.length} {tl(coverageCopy.techniques)}. {tl(sectionCopy.tools.kicker)}: detforge.
+        Labs: SOC, ReconTool.
+      </p>
+    </div>
   );
 }

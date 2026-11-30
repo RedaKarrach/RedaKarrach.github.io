@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type JSX } from "react";
+import { onBootDone } from "@/lib/boot";
 
 interface Props {
   readonly text: string;
@@ -23,8 +24,12 @@ export function LetterRise({ text, offset = 0 }: Props): JSX.Element {
       if (e.target instanceof HTMLElement) e.target.classList.add("is-done");
     };
     root.addEventListener("animationend", settle);
-    root.classList.add("name-go");
-    return () => root.removeEventListener("animationend", settle);
+    // The name starts rising as the boot overlay lifts, or at once without it.
+    const cancel = onBootDone(() => root.classList.add("name-go"));
+    return () => {
+      cancel();
+      root.removeEventListener("animationend", settle);
+    };
   }, [offset]);
 
   return (

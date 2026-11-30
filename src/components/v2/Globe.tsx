@@ -244,7 +244,7 @@ export function Globe({ label }: { readonly label: string }): JSX.Element {
       ref={canvasRef}
       role="img"
       aria-label={label}
-      className="aspect-square w-full cursor-grab touch-none select-none active:cursor-grabbing"
+      className="aspect-square w-full cursor-grab touch-pan-y select-none active:cursor-grabbing"
     />
   );
 }

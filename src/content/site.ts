@@ -29,6 +29,12 @@ export const hero = {
   },
 };
 
+/** Hint under the boot sequence. Both languages render; CSS shows the active one. */
+export const bootCopy = {
+  skip: { fr: "Une touche ou un clic pour passer", en: "Any key or click to skip" },
+  tap: { fr: "Touchez l'écran pour passer", en: "Tap to skip" },
+};
+
 export const nav = {
   work: { fr: "Outils", en: "Tools" },
   labs: { fr: "Projets", en: "Projects" },
@@ -387,6 +393,8 @@ export const coverageCopy = {
     recontool: { fr: "Détection réseau en direct", en: "Live network detection" },
   } as Record<string, L>,
   empty: { fr: "Choisissez une technique", en: "Pick a technique" },
+  filter: { fr: "Filtrer par source", en: "Filter by source" },
+  techniques: { fr: "techniques", en: "techniques" },
   all: { fr: "Tout", en: "All" },
 };
 
@@ -406,11 +414,14 @@ export const sectionCopy = {
     tabDemo: { fr: "Enregistrement", en: "Recording" },
     tabReport: { fr: "Rapport", en: "Report" },
     idle: { fr: "Appuyez sur Lancer.", en: "Press Run it." },
+    stage: { fr: "Terminal de démonstration des outils", en: "Tool demo terminal" },
+    sessions: { fr: "Aller à un outil", en: "Jump to a tool" },
   },
   labs: {
     kicker: { fr: "Projets et labs", en: "Projects and labs" },
     title: { fr: "Construit, cassé, documenté.", en: "Built, broken, documented." },
     repo: { fr: "Dépôt", en: "Repository" },
+    matrix: { fr: "techniques dans la matrice", en: "techniques in the matrix" },
   },
   path: {
     kicker: { fr: "Parcours", en: "Path" },
