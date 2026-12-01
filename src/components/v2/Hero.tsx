@@ -26,7 +26,7 @@ const casablancaTime = (): string =>
     second: "2-digit",
   }).format(new Date());
 
-function Clock(): JSX.Element {
+export function Clock(): JSX.Element {
   const [now, setNow] = useState("--:--:--");
   useEffect(() => {
     const tick = (): void => setNow(casablancaTime());
