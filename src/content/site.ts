@@ -623,6 +623,7 @@ export const sectionCopy = {
     repo: { fr: "Dépôt", en: "Repository" },
     matrix: { fr: "techniques dans la matrice", en: "techniques in the matrix" },
     previous: { fr: "Capture précédente", en: "Previous screenshot" },
+    screens: { fr: "Captures du lab", en: "Lab screenshots" },
     next: { fr: "Capture suivante", en: "Next screenshot" },
   },
   path: {
@@ -637,6 +638,13 @@ export const sectionCopy = {
   },
   contact: {
     kicker: { fr: "Contact", en: "Contact" },
+    card: {
+      availability: { fr: "Disponibilité", en: "Availability" },
+      focus: { fr: "Domaines", en: "Focus" },
+      base: { fr: "Basé à", en: "Based in" },
+      time: { fr: "heure locale", en: "local time" },
+      langs: { fr: "Langues", en: "Languages" },
+    },
     title: { fr: "Parlons-en.", en: "Let's talk." },
     sub: {
       fr: "Un stage, une question, une collaboration ? J'y réponds vite.",
@@ -644,10 +652,5 @@ export const sectionCopy = {
     },
     copy: { fr: "Copier", en: "Copy" },
     copied: { fr: "Copié", en: "Copied" },
-    footer: {
-      fr: "Site statique Next.js, Content Security Policy stricte, aucun traceur.",
-      en: "Static Next.js site, strict Content Security Policy, no trackers.",
-    },
-    source: { fr: "Code du site", en: "Site source" },
   },
 };

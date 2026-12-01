@@ -992,3 +992,11 @@ body::after {
     animation: none;
   }
 }
+
+/* A swipe strip with no visible scrollbar: the arrows and thumbnails say where you are. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
