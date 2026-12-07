@@ -143,7 +143,7 @@ export function Hero(): JSX.Element {
             />
           </picture>
         </div>
-        {/* The five tools circle the globe; each name jumps to its showcase. */}
+        {/* The tools circle the globe; each name jumps to its showcase. */}
         <ul className="orbit hidden sm:block" aria-label={tl(hero.orbitAria)}>
           {tools.map((tool) => (
             <li key={tool.id}>

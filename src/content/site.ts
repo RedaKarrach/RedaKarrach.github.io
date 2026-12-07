@@ -438,6 +438,181 @@ export const tools: Tool[] = [
       ],
     },
   },
+  {
+    id: "mcpot",
+    name: "mcpot",
+    question: {
+      fr: "Que viennent chercher les attaquants et les agents IA sur un serveur MCP ?",
+      en: "What do attackers and AI agents come looking for on an MCP server?",
+    },
+    body: {
+      fr: "mcpot est un piège MCP dont les prises deviennent des règles de détection, et un auditeur qui applique ces mêmes règles à vos serveurs MCP et aux configurations de vos clients (Claude, Cursor, VS Code, Codex, Zed...).",
+      en: "mcpot is an MCP honeypot whose catches become detection rules, and an auditor that runs the same rules against your MCP servers and your client configs (Claude, Cursor, VS Code, Codex, Zed...).",
+    },
+    points: [
+      {
+        fr: "Audit des outils : instructions cachées, fichiers sensibles, paramètres d'exfiltration",
+        en: "Tool audit: hidden instructions, sensitive files, exfiltration parameters",
+      },
+      {
+        fr: "Piège avec honeytokens propres à chaque visiteur, sessions classées et mappées sur MITRE ATLAS et ATT&CK",
+        en: "Trap with per-visitor honeytokens, sessions labelled and mapped to MITRE ATLAS and ATT&CK",
+      },
+      {
+        fr: "Action GitHub : les trouvailles arrivent dans Code scanning (SARIF)",
+        en: "GitHub Action: findings land in Code scanning (SARIF)",
+      },
+    ],
+    stack: ["Python", "MCP", "MITRE ATLAS", "SARIF", "GitHub Actions"],
+    repo: "https://github.com/RedaKarrach/mcpot",
+    walkthrough: "https://redakarrach.github.io/mcpot/",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/mcpot.webp",
+        still: "/demos/mcpot-still.webp",
+        width: 1004,
+        height: 530,
+        alt: {
+          fr: "Enregistrement de mcpot : audit d'un serveur, piège, règle candidate puis audit de configuration",
+          en: "Recording of mcpot: server audit, trap, candidate rule, then config audit",
+        },
+        caption: {
+          fr: "Un scan repère une description d'outil empoisonnée, le piège classe ses visiteurs, une charge kubectl inconnue devient une règle, puis l'audit de configuration la signale.",
+          en: "A scan flags a poisoned tool description, the trap labels its visitors, an unknown kubectl payload becomes a rule, then the config audit flags it.",
+        },
+      },
+    ],
+    companion: {
+      id: "taintline",
+      note: {
+        fr: "taintline suit une injection dans les traces d'un agent, mcpot la cherche en amont, dans les outils et les configurations.",
+        en: "taintline follows an injection through an agent's trace, mcpot looks for it upstream, in the tools and the configs.",
+      },
+    },
+    demo: {
+      cmd: "mcpot audit config app --rules rules",
+      lines: [
+        { text: "[HIGH] MCPOT-010 plaintext-secret  .vscode/mcp.json", tone: "bad" },
+        { text: "[HIGH] MCPOT-025 args-kubectl-get-secrets  .mcp.json", tone: "bad" },
+        { text: "[MEDIUM] MCPOT-011 unpinned-package  .codex/config.toml", tone: "warn" },
+        { text: "4 findings (2 high, 2 medium)", tone: "dim" },
+      ],
+    },
+  },
+  {
+    id: "soc-llm-bench",
+    name: "soc-llm-bench",
+    question: {
+      fr: "Quel petit modèle open source un SOC peut-il héberger, et pour quelle tâche ?",
+      en: "Which small open model can a SOC host, and for which job?",
+    },
+    body: {
+      fr: "soc-llm-bench fait passer plusieurs petits LLM sur les mêmes tâches SOC (classer une alerte, donner la technique ATT&CK, extraire les IOC, résister à de faux CVE), mesure qualité, coût et erreurs, puis recommande le plus petit modèle qui respecte la politique du SOC.",
+      en: "soc-llm-bench runs several small LLMs on the same SOC tasks (classify an alert, name the ATT&CK technique, extract IOCs, resist fake CVEs), measures quality, cost and failure modes, then recommends the smallest model that meets the SOC's policy.",
+    },
+    points: [
+      {
+        fr: "Compte d'abord les attaques classées « normal » et les IOC inventés",
+        en: "Counts attacks labelled normal and invented IOCs first",
+      },
+      {
+        fr: "Mode hybride : la regex extrait, le modèle qualifie seulement le rôle de chaque IOC",
+        en: "Hybrid mode: regex extracts, the model only labels each IOC's role",
+      },
+      {
+        fr: "Hugging Face (fp16 ou 4 bits) ou Ollama en local, mémoire GPU et latence mesurées",
+        en: "Hugging Face (fp16 or 4-bit) or local Ollama, GPU memory and latency measured",
+      },
+    ],
+    stack: ["Python", "transformers", "Ollama", "MITRE ATT&CK"],
+    repo: "https://github.com/RedaKarrach/soc-llm-bench",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/soc-llm-bench.webp",
+        still: "/demos/soc-llm-bench-still.webp",
+        width: 1100,
+        height: 461,
+        alt: {
+          fr: "Enregistrement de socbench iocs sur une ligne de rapport d'incident",
+          en: "Recording of socbench iocs on one line of an incident report",
+        },
+        caption: {
+          fr: "socbench iocs : les indicateurs neutralisés (91.215.85[.]17, hxxp://...) sont remis en clair et classés public ou privé avant de passer au modèle.",
+          en: "socbench iocs: defanged indicators (91.215.85[.]17, hxxp://...) are restored and tagged public or private before the model sees them.",
+        },
+      },
+    ],
+    demo: {
+      cmd: "socbench run -c configs/default.yaml",
+      lines: [],
+    },
+  },
+  {
+    id: "footprint",
+    name: "footprint",
+    question: {
+      fr: "Que peut trouver un inconnu à partir d'un nom et d'un numéro ?",
+      en: "What can a stranger find from a name and a phone number?",
+    },
+    body: {
+      fr: "footprint fait la reconnaissance passive qu'un inconnu patient ferait : à partir d'un nom, d'un numéro, d'un pseudo ou d'un domaine, il interroge les sources publiques et dit ce qu'il a trouvé et avec quelle certitude.",
+      en: "footprint does the passive recon a patient stranger would: from a name, a number, a handle or a domain, it queries public sources and says what it found and how sure it is.",
+    },
+    points: [
+      {
+        fr: "Personne : pseudos vérifiés sur 63 sites, commits GitHub, fuites de données, numéro analysé hors ligne",
+        en: "Person: handles checked on 63 sites, GitHub commits, breaches, phone number parsed offline",
+      },
+      {
+        fr: "Domaine : DNS et usurpation d'e-mail, sous-domaines, Wayback Machine, Shodan",
+        en: "Domain: DNS and mail spoofing, subdomains, Wayback Machine, Shodan",
+      },
+      {
+        fr: "Lecture seule ; la version publique refuse toute recherche de personne",
+        en: "Read-only; the public build refuses any person lookup",
+      },
+    ],
+    stack: ["Python", "OSINT", "Docker"],
+    repo: "https://github.com/RedaKarrach/footprint",
+    walkthrough: "https://redakarrach.github.io/footprint/",
+    media: [
+      {
+        kind: "recording",
+        src: "/demos/footprint.webp",
+        still: "/demos/footprint-still.webp",
+        width: 724,
+        height: 615,
+        alt: {
+          fr: "Enregistrement de footprint sur une personne fictive puis sur une entreprise",
+          en: "Recording of footprint on a made-up person, then on a company",
+        },
+        caption: {
+          fr: "Une personne fictive à partir d'un nom, d'un numéro et d'un pseudo, puis une entreprise à partir de son domaine.",
+          en: "A made-up person from a name, a number and a handle, then a company from its domain.",
+        },
+      },
+      {
+        kind: "dashboard",
+        src: "/demos/footprint-web.webp",
+        width: 1160,
+        height: 1360,
+        alt: {
+          fr: "Interface web locale de footprint",
+          en: "footprint's local web interface",
+        },
+        caption: {
+          fr: "footprint web : le même moteur dans un formulaire local, les trouvailles arrivent en direct.",
+          en: "footprint web: the same engine behind a local form, findings arrive live.",
+        },
+      },
+    ],
+    demo: {
+      cmd: 'footprint company "Halvard Logistics" -d halvardlogistics.example',
+      lines: [],
+    },
+  },
 ];
 
 export interface Lab {

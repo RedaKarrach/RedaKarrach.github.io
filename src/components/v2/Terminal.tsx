@@ -20,7 +20,7 @@ interface Line {
 const out = (text: string, tone: Tone = "out", href?: string): Line => ({ text, tone, href });
 const pick = (l: L, lang: Lang): string => l[lang];
 
-const TOOL_COL = 10;
+const TOOL_COL = 14;
 const PROJECT_COL = 20;
 
 const SUGGESTIONS = [

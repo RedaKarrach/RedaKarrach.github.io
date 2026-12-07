@@ -809,16 +809,25 @@ body::after {
   --a: -62deg;
 }
 .orbit li:nth-child(2) {
-  --a: 10deg;
+  --a: -17deg;
 }
 .orbit li:nth-child(3) {
-  --a: 82deg;
+  --a: 28deg;
 }
 .orbit li:nth-child(4) {
-  --a: 154deg;
+  --a: 73deg;
 }
 .orbit li:nth-child(5) {
-  --a: 226deg;
+  --a: 118deg;
+}
+.orbit li:nth-child(6) {
+  --a: 163deg;
+}
+.orbit li:nth-child(7) {
+  --a: 208deg;
+}
+.orbit li:nth-child(8) {
+  --a: 253deg;
 }
 .orbit a {
   position: absolute;
