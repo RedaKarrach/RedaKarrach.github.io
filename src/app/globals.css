@@ -1228,7 +1228,7 @@ code {
     grid-column: 1 / -1;
   }
   .case.mid {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     column-gap: 32px;
     align-items: start;
   }
@@ -1330,10 +1330,19 @@ code {
     margin-bottom: 14px;
   }
   .replay {
-    padding: 18px 30px 26px 28px;
+    padding: 18px 30px 20px 28px;
   }
   .first + .sec {
     border-top: 0;
+  }
+  .sec {
+    padding-top: 40px;
+  }
+  .case {
+    padding: 22px 0 26px;
+  }
+  .case.line {
+    padding: 14px 0 12px;
   }
   .cov {
     grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
@@ -1351,36 +1360,53 @@ code {
   .js .replay h2 {
     font-size: clamp(24px, 2.05vw, 32px);
   }
-  .js .replay .rhead {
+  /*
+   * One grid for the whole console, so it fits a small laptop screen: the title,
+   * the map and the current call on the left, the controls and the alert feed on the right.
+   */
+  .js .replay {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 28px;
-    align-items: end;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    grid-template-rows: auto auto repeat(5, auto) 1fr;
+    column-gap: 22px;
+    align-content: start;
+  }
+  .js .replay .rhead,
+  .js .replay .console {
+    display: contents;
+  }
+  .js .replay .rhead > div:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    align-self: start;
   }
   .js .replay .intro {
     font-size: 15.5px;
     margin-top: 6px;
   }
   .js .replay .deck {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 5px 8px;
   }
   .js .replay .play {
     min-width: 104px;
   }
   .js .replay .readout {
-    margin-left: 8px;
+    flex-basis: 100%;
     font-weight: 650;
     font-size: 15.5px;
     line-height: 1.2;
-    min-width: 11.5em;
   }
-  .js .replay .console {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 320px;
-    grid-template-rows: auto repeat(5, auto) 1fr auto;
-    column-gap: 22px;
+  .js .replay .shot,
+  .js .replay .note {
+    grid-column: 1 / -1;
+  }
+  .js .replay .note {
     margin-top: 12px;
   }
   .js .replay .steps,
@@ -1402,10 +1428,12 @@ code {
   .js .replay .feed-h {
     display: block;
     grid-column: 2;
-    grid-row: 1;
+    grid-row: 2;
+    align-self: end;
+    margin-top: 10px;
     font-size: 15.5px;
     line-height: 1.2;
-    padding-bottom: 8px;
+    padding-bottom: 7px;
     border-bottom: 1.5px solid var(--ivory);
   }
   .js .replay .feed-h b {
@@ -1413,45 +1441,56 @@ code {
   }
   .js .replay .blk.d {
     grid-column: 2;
-    padding: 9px 14px 8px;
+    padding: 8px 13px 9px;
     margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.3;
     opacity: var(--od, 0);
     transform: translateX(calc((1 - var(--od, 0)) * 18px));
   }
   .js .replay .step:nth-child(1) .blk.d {
-    grid-row: 2;
-  }
-  .js .replay .step:nth-child(2) .blk.d {
     grid-row: 3;
   }
-  .js .replay .step:nth-child(3) .blk.d {
+  .js .replay .step:nth-child(2) .blk.d {
     grid-row: 4;
   }
-  .js .replay .step:nth-child(4) .blk.d {
+  .js .replay .step:nth-child(3) .blk.d {
     grid-row: 5;
   }
-  .js .replay .step:nth-child(5) .blk.d {
+  .js .replay .step:nth-child(4) .blk.d {
     grid-row: 6;
   }
+  .js .replay .step:nth-child(5) .blk.d {
+    grid-row: 7;
+  }
   .js .replay .blk.d .say {
-    font-size: 18.5px;
+    font-size: 17.5px;
+    margin-bottom: 3px;
+    text-wrap: balance;
   }
   .js .replay .blk.d.crit .say {
-    font-size: 27px;
+    font-size: 26px;
+  }
+  /* The fact and the capture link run on as one paragraph, to keep each alert short. */
+  .js .replay .blk.d .rest,
+  .js .replay .blk.d .fact {
+    display: inline;
   }
   .js .replay .blk.d .fact {
     font-size: 13.5px;
-    margin-top: 4px;
   }
   .js .replay .blk.d .out {
-    margin-top: 4px;
+    margin: 4px 0 2px;
   }
   /* In the feed the whole alert is the link target. */
   .js .replay .blk.d .shotlink {
     position: static;
+    display: inline;
     min-height: 0;
-    margin: 4px 0 0;
-    font-size: 14.5px;
+    margin: 0 0 0 3px;
+    font-size: 13.5px;
+    line-height: 1.3;
+    text-underline-offset: 3px;
   }
   .js .replay .blk.d .shotlink::after {
     content: "";
@@ -1460,7 +1499,7 @@ code {
   }
   .js .replay .blk.i {
     grid-column: 1;
-    grid-row: 6;
+    grid-row: 7 / 9;
     align-self: start;
     margin-top: 6px;
     border: 0;
@@ -1469,8 +1508,8 @@ code {
     min-height: 92px;
     opacity: var(--cur, 0);
     display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    column-gap: 22px;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    column-gap: 20px;
     align-items: start;
   }
   .js .replay .blk.i .say {
@@ -1486,9 +1525,10 @@ code {
   .js .replay .map {
     display: block;
     grid-column: 1;
-    grid-row: 1 / 6;
+    grid-row: 3 / 7;
+    margin-top: 6px;
     position: relative;
-    min-height: 420px;
+    min-height: 400px;
     overflow: hidden;
     perspective: 1300px;
     perspective-origin: 50% 10%;
