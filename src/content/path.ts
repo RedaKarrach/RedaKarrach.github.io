@@ -66,6 +66,8 @@ export const certifications: readonly Certification[] = [
     name: "Oracle Cloud Infrastructure 2026 Certified Security Professional",
     issuer: "Oracle",
     year: "2026",
+    verify:
+      "https://catalog-education.oracle.com/ords/certview/sharebadge_m?id=8D86367A9B5D8DE228E6568C5729C84EE4A912F7A26AD05D12FCCDF4EDC096AE",
   },
 ];
 

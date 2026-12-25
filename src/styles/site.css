@@ -1706,7 +1706,7 @@ html:not(.js) .zoomhint {
 /* Phones: the page has ten screens to say everything, so each section is set tighter. */
 @media (max-width: 759.98px) {
   .sec {
-    padding-top: 22px;
+    padding-top: 18px;
     padding-bottom: 6px;
   }
   .blk {

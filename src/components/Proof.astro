@@ -3,7 +3,10 @@ import { proofCopy } from "@/content";
 import type { Lang } from "@/content/types";
 import { localHref, pickFor } from "@/lib/i18n";
 
-/** Proof as sentences, each with the links that let a reader check it. */
+/**
+ * Proof as sentences, each with the links that let a reader check it. A line
+ * with one link carries it inside the sentence, which saves a row on a phone.
+ */
 interface Props {
   lang: Lang;
 }
@@ -19,14 +22,27 @@ const t = pickFor(lang);
   <ul class="proof">
     {proofCopy.lines.map((line) => (
       <li>
-        <p>{t(line.say)}</p>
-        <p class="plinks">
-          {line.links.map((link) => (
-            <a class="more" href={localHref(lang, link.href)}>
-              {t(link.label)}
-            </a>
-          ))}
+        <p>
+          {t(line.say)}
+          {line.links.length === 1 &&
+            line.links.map((link) => (
+              <>
+                {" "}
+                <a class="inl" href={localHref(lang, link.href)}>
+                  {t(link.label)}
+                </a>
+              </>
+            ))}
         </p>
+        {line.links.length > 1 && (
+          <p class="plinks">
+            {line.links.map((link) => (
+              <a class="more" href={localHref(lang, link.href)}>
+                {t(link.label)}
+              </a>
+            ))}
+          </p>
+        )}
       </li>
     ))}
   </ul>

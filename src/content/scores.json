@@ -13,13 +13,13 @@
     "accessibility": 100,
     "bestPractices": 100,
     "seo": 100,
-    "lcp": 1.38,
+    "lcp": 1.23,
     "cls": 0,
-    "tbt": 92,
+    "tbt": 133,
     "script": 5,
     "transfer": 135,
     "idle": 0,
-    "screensDesktop": 5.56,
-    "screensPhone": 9.91
+    "screensDesktop": 5.66,
+    "screensPhone": 9.93
   }
 }
