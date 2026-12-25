@@ -6,11 +6,11 @@
     "dev": "next dev",
     "build": "next build && node scripts/postbuild.mjs",
     "images": "node scripts/optimise-images.mjs",
+    "evidence": "node scripts/evidence.mjs",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "icons": "node scripts/gen-brand-icons.mjs"
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "next": "16.4.0",
