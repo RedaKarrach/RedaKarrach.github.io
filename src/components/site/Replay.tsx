@@ -293,10 +293,20 @@ export function Replay(): JSX.Element {
     setOpenShot(number);
   };
 
-  const onClose = (event: MouseEvent<HTMLAnchorElement>): void => {
-    event.preventDefault();
+  const closeShot = (): void => {
     setOpenShot(null);
     cameFrom.current?.focus();
+  };
+
+  const onClose = (event: MouseEvent<HTMLAnchorElement>): void => {
+    event.preventDefault();
+    closeShot();
+  };
+
+  const onShotKeys = (event: KeyboardEvent<HTMLElement>): void => {
+    if (event.key !== "Escape") return;
+    event.preventDefault();
+    closeShot();
   };
 
   const onKeys = (event: KeyboardEvent<HTMLDivElement>): void => {
@@ -402,6 +412,7 @@ export function Replay(): JSX.Element {
             id={`shot-${number}`}
             key={step.answer.en}
             tabIndex={-1}
+            onKeyDown={onShotKeys}
           >
             {pic ? (
               <img

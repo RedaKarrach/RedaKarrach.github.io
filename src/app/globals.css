@@ -1035,8 +1035,11 @@ code {
   gap: 26px 28px;
   margin-top: 20px;
 }
+/* A capture is never enlarged past its own pixels. */
 .gal figure img {
-  width: 100%;
+  width: auto;
+  max-width: 100%;
+  height: auto;
   border: 1px solid var(--hair);
 }
 .gal figure.tall .crop {
@@ -1051,7 +1054,8 @@ code {
 }
 .zoom {
   display: block;
-  width: 100%;
+  width: fit-content;
+  max-width: 100%;
   padding: 0;
   border: 0;
   background: none;
@@ -1268,15 +1272,17 @@ code {
   }
   .dia {
     grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
+    grid-auto-flow: dense;
     gap: 10px 0;
   }
   .dia .atk {
     grid-column: 1;
+    grid-row: span 2;
   }
   .dia .def {
     grid-column: 3;
   }
-  .dia .def.first {
+  .dia .def.lead {
     grid-row: 1;
   }
   .dia .logs {

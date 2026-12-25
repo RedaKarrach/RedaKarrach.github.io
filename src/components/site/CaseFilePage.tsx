@@ -92,7 +92,7 @@ function Box({
     out: "def out",
   };
   return (
-    <li className={first ? `${sides[box.side]} first` : sides[box.side]}>
+    <li className={first ? `${sides[box.side]} lead` : sides[box.side]}>
       {box.marks?.map((id) => (
         <Mark key={id} id={id} />
       ))}

@@ -7,7 +7,10 @@
  *     send HTTP headers, and a meta policy cannot carry frame-ancestors or
  *     report-uri, so those are documented in the README instead.
  *  3. Write .nojekyll so the _next/ directory is served.
- *  4. Checks: no external scripts or stylesheets, no em dash in visible copy,
+ *  4. Publish each nested route's prefetch file under the dotted name the
+ *     browser asks for (the export writes __next.a/b/c.txt, the client
+ *     requests __next.a.b.c.txt), so moving between pages does not 404.
+ *  5. Checks: no external scripts or stylesheets, no em dash in visible copy,
  *     security.txt not expired, no inline style attributes or <style> tags.
  */
 import { createHash } from "node:crypto";
@@ -52,6 +55,16 @@ function cspFor(html) {
     "upgrade-insecure-requests",
   ].join("; ");
 }
+
+// 4. Prefetch files of nested routes, under the name the client requests.
+const prefetchCopies = [];
+for await (const file of walk(outDir)) {
+  const parts = path.relative(outDir, file).split(path.sep);
+  const at = parts.findIndex((part) => part.startsWith("__next."));
+  if (at === -1 || at === parts.length - 1) continue;
+  prefetchCopies.push([file, path.join(outDir, ...parts.slice(0, at), parts.slice(at).join("."))]);
+}
+for (const [from, to] of prefetchCopies) await copyFile(from, to);
 
 // 1. Open Graph image with a real extension.
 await copyFile(path.join(outDir, "opengraph-image"), path.join(outDir, "opengraph-image.png"));
