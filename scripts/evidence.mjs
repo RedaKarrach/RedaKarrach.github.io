@@ -1,12 +1,10 @@
 /**
- * Builds the evidence images shown on the case files.
- *  1. Converts the raw SkyLoop captures in .raw-shots/skyloop/ (copied from the
- *     SkyLoop repository's docs/screenshots) to WebP in public/evidence/skyloop/.
- *     Two captures still showed the last characters of an access key ID; those
- *     are covered here, in the same grey as the masks already on the images.
- *  2. Records the intrinsic size of every image the site shows (evidence,
- *     demos, lab screenshots) in src/content/evidence.json, so <img> tags can
- *     declare width and height.
+ * Builds the SkyLoop captures shown on the site.
+ * Reads the raw captures in .raw-shots/skyloop/ (copied from the SkyLoop
+ * repository's docs/screenshots, never committed here) and writes WebP files
+ * to src/assets/skyloop/. Anything still readable that should not be (the end
+ * of a key ID, a private address, a user folder name, a teammate's prompt) is covered or
+ * cropped here, in the same grey as the masks already on the images.
  * Run with `npm run evidence`.
  */
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
@@ -15,72 +13,54 @@ import sharp from "sharp";
 
 const root = process.cwd();
 const rawDir = path.join(root, ".raw-shots", "skyloop");
-const outDir = path.join(root, "public", "evidence", "skyloop");
-const manifest = path.join(root, "src", "content", "evidence.json");
+const outDir = path.join(root, "src", "assets", "skyloop");
 const MAX_WIDTH = 1600;
 const MASK_GREY = "#595959";
+const QUALITY = 86;
 
 /** Extra masks, in pixels of the raw image: [left, top, width, height]. */
-const EXTRA_MASKS = {
+const MASKS = {
   "ai-correlation": [[872, 192, 51, 32]],
   "response-proof": [
     [370, 708, 30, 32],
     [250, 668, 20, 26],
+    [145, 0, 96, 26],
+    [145, 183, 96, 26],
+    [145, 390, 96, 26],
+    [145, 873, 96, 26],
+  ],
+  "detect-rce-two-sources": [
+    [540, 476, 132, 24],
+    [540, 634, 132, 24],
   ],
 };
 
-const sizes = {};
+/** Crops, in pixels of the raw image: { left, top, width, height }. */
+const CROPS = {
+  "response-attacker-view": { left: 0, top: 36, width: 1600, height: 104 },
+};
 
-async function exists(dir) {
-  try {
-    await readdir(dir);
-    return true;
-  } catch {
-    return false;
-  }
+const stemOf = (file) => file.slice(0, file.lastIndexOf("."));
+
+await mkdir(outDir, { recursive: true });
+const files = (await readdir(rawDir)).sort();
+for (const file of files) {
+  const stem = stemOf(file);
+  const masks = (MASKS[stem] ?? []).map(([left, top, width, height]) => ({
+    input: { create: { width, height, channels: 3, background: MASK_GREY } },
+    left,
+    top,
+  }));
+  const masked = await sharp(await readFile(path.join(rawDir, file)))
+    .composite(masks)
+    .png()
+    .toBuffer();
+  const crop = CROPS[stem];
+  const cropped = crop ? await sharp(masked).extract(crop).toBuffer() : masked;
+  const out = await sharp(cropped)
+    .resize({ width: MAX_WIDTH, withoutEnlargement: true })
+    .webp({ quality: QUALITY })
+    .toBuffer();
+  await writeFile(path.join(outDir, `${stem}.webp`), out);
 }
-
-if (await exists(rawDir)) {
-  await mkdir(outDir, { recursive: true });
-  for (const file of (await readdir(rawDir)).sort()) {
-    const stem = file.replace(/\.(png|jpe?g)$/i, "");
-    let image = sharp(await readFile(path.join(rawDir, file)));
-    const masks = (EXTRA_MASKS[stem] ?? []).map(([left, top, width, height]) => ({
-      input: { create: { width, height, channels: 3, background: MASK_GREY } },
-      left,
-      top,
-    }));
-    if (masks.length) image = sharp(await image.composite(masks).png().toBuffer());
-    const out = await image
-      .resize({ width: MAX_WIDTH, withoutEnlargement: true })
-      .webp({ quality: 86 })
-      .toBuffer();
-    await writeFile(path.join(outDir, `${stem}.webp`), out);
-  }
-}
-
-/** Every image folder the pages read from, keyed the way the content files name them. */
-const FOLDERS = [
-  ["skyloop", path.join("public", "evidence", "skyloop")],
-  ["demos", path.join("public", "demos")],
-  ["soc-lab", path.join("public", "screenshots", "soc-lab")],
-];
-for (const [key, dir] of FOLDERS) {
-  const full = path.join(root, dir);
-  if (!(await exists(full))) continue;
-  for (const file of (await readdir(full)).sort()) {
-    if (!/\.(webp|gif|png|jpe?g)$/i.test(file)) continue;
-    const meta = await sharp(await readFile(path.join(full, file))).metadata();
-    const height = meta.pageHeight ?? meta.height;
-    sizes[`${key}/${file}`] = {
-      src: `/${dir.split(path.sep).slice(1).join("/")}/${file}`,
-      w: meta.width,
-      h: height,
-    };
-  }
-}
-
-await writeFile(manifest, JSON.stringify(sizes, null, 2) + "\n");
-console.log(
-  `evidence: ${Object.keys(sizes).length} images recorded in ${path.relative(root, manifest)}`,
-);
+console.log(`evidence: ${files.length} captures written to ${path.relative(root, outDir)}`);

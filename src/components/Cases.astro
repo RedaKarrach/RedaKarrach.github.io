@@ -1,0 +1,79 @@
+---
+import { caseCopy, cases, workCopy } from "@/content";
+import type { CaseFile, Lang } from "@/content/types";
+import { image } from "@/lib/images";
+import { localHref, pickFor } from "@/lib/i18n";
+import Shot from "./Shot.astro";
+import ToolsRow from "./ToolsRow.astro";
+
+/** The selected projects, filed like cases, each a different weight on the page. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const hrefOf = (file: CaseFile): string => localHref(lang, `/work/${file.slug}/`);
+const COVER_SIZES: Readonly<Record<CaseFile["weight"], string>> = {
+  big: "(min-width: 760px) 58vw, 92vw",
+  mid: "(min-width: 760px) 40vw, 92vw",
+  small: "(min-width: 760px) 30vw, 92vw",
+  line: "92vw",
+};
+
+const rows = cases.map((file) => {
+  const cover = file.cover !== undefined && image(file.cover) ? file.cover : undefined;
+  const shot = file.shots.find((item) => item.file !== undefined && item.file === file.cover);
+  return {
+    file,
+    cover,
+    caption: file.weight === "big" ? shot?.caption : undefined,
+    lanes: file.facts.filter((fact) => fact.side !== undefined),
+  };
+});
+---
+
+<section class="sec wrap cases" id="work" aria-labelledby="work-h">
+  <span class="anchor" id="labs"></span>
+  <h2 class="cond" id="work-h">
+    {t(workCopy.title)}
+  </h2>
+  <p class="sub">{t(workCopy.sub)}</p>
+  {rows.map(({ file, cover, caption, lanes }) => (
+    <article class={`case ${file.weight}`}>
+      {file.oldAnchors?.map((id) => (
+        <span class="anchor" id={id} />
+      ))}
+      <div class="top">
+        <h3>
+          <a href={hrefOf(file)}>{file.title}</a>
+        </h3>
+        <p class="kind">{t(file.kind)}</p>
+      </div>
+      {cover && (
+        <a class="fig" href={hrefOf(file)} tabindex="-1" aria-hidden="true">
+          <Shot file={cover} alt="" sizes={COVER_SIZES[file.weight]} />
+          {caption && <p class="cap">{t(caption)}</p>}
+        </a>
+      )}
+      <div class="body">
+        <p class="gist">{t(file.line)}</p>
+        {(file.weight === "big" || file.weight === "mid") && lanes.length > 0 && (
+          <dl class="facts">
+            {lanes.map((fact) => (
+              <div class={fact.side}>
+                <dt>{t(fact.k)}</dt>
+                <dd>{t(fact.v)}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <ToolsRow tools={file.tools} label={t(caseCopy.tools)} />
+        <a class="more" href={hrefOf(file)}>
+          {t(caseCopy.open)}
+          <span class="vh"> {file.title}</span>
+        </a>
+      </div>
+    </article>
+  ))}
+</section>

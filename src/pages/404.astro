@@ -1,0 +1,62 @@
+---
+import { identity } from "@/content/identity";
+import { LANGS } from "@/content/types";
+import { ui } from "@/content/ui";
+import { localHref } from "@/lib/i18n";
+import Base from "@/layouts/Base.astro";
+
+/**
+ * GitHub Pages serves this one file for every unknown address, in either
+ * language, so it answers in both: French first, then English.
+ */
+const copy = ui.notFound;
+---
+
+<Base
+  lang="fr"
+  route="/404/"
+  title={`${copy.title.fr} · ${identity.name}`}
+  description={copy.lead.fr}
+  og="home"
+  noindex
+>
+  <main id="main" tabindex="-1" class="wrap pp lost">
+    {LANGS.map((lang) => (
+      <section lang={lang} aria-labelledby={`lost-${lang}`}>
+        {lang === "fr" ? (
+          <h1 class="colo-title" id={`lost-${lang}`}>
+            {copy.title[lang]}
+          </h1>
+        ) : (
+          <h2 class="colo-title" id={`lost-${lang}`}>
+            {copy.title[lang]}
+          </h2>
+        )}
+        <p class="pp-line">{copy.lead[lang]}</p>
+        <p>{copy.hint[lang]}</p>
+        <ul class="plain">
+          <li>
+            <a class="more" href={localHref(lang, "/")}>
+              {copy.home[lang]}
+            </a>
+          </li>
+          <li>
+            <a class="more" href={localHref(lang, "/#work")}>
+              {copy.work[lang]}
+            </a>
+          </li>
+          <li>
+            <a class="more" href={identity.cvPath}>
+              {copy.cv[lang]}
+            </a>
+          </li>
+          <li>
+            <a class="more" href={localHref(lang, "/#contact")}>
+              {copy.contact[lang]}
+            </a>
+          </li>
+        </ul>
+      </section>
+    ))}
+  </main>
+</Base>

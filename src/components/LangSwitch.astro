@@ -1,0 +1,30 @@
+---
+import { LANGS, type Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { localHref, pickFor } from "@/lib/i18n";
+
+/** Two plain links to the same page in each language. */
+interface Props {
+  lang: Lang;
+  /** The page's French address. */
+  route: string;
+}
+
+const { lang, route } = Astro.props;
+const t = pickFor(lang);
+const NAMES: Readonly<Record<Lang, string>> = { fr: "Français", en: "English" };
+---
+
+<nav class="lang" aria-label={t(ui.langLabel)}>
+  {LANGS.map((code) => (
+    <a
+      href={localHref(code, route)}
+      lang={code}
+      hreflang={code}
+      aria-current={code === lang ? "true" : undefined}
+      title={NAMES[code]}
+    >
+      {code.toUpperCase()}
+    </a>
+  ))}
+</nav>

@@ -1,4 +1,4 @@
-import type { L } from "./types";
+import type { KeyState, L, ReplayStep } from "./types";
 
 /**
  * The Replay: the leaked-key scenario of the SkyLoop lab, in five ordered steps.
@@ -9,58 +9,14 @@ import type { L } from "./types";
  * No clock times, no durations.
  */
 
-export type KeyState = "active" | "flagged" | "disabled";
-
-/** A mark shown next to a block: a key of `marks` in brands.ts. */
-export type MarkKey = string;
-
-export interface ReplayShot {
-  /** Key in evidence.json ("<project>/<stem>"); missing when no capture of this step is published. */
-  readonly file?: string;
-  readonly alt: L;
-  readonly caption: L;
-}
-
-export interface ReplayStep {
-  readonly intruder: {
-    readonly say: L;
-    /** Commands exactly as the repository's docs or captures give them. */
-    readonly cmds?: string[];
-    /** Real error output, from the attacker's terminal capture. */
-    readonly err?: string;
-    /** A plain sentence when there is something to add and no command to show. */
-    readonly note?: L;
-    /** AWS services the calls touch. */
-    readonly services: MarkKey[];
-  };
-  readonly keyState: KeyState;
-  readonly defense: {
-    readonly kind: "alert" | "crit" | "act" | "report";
-    /** The tool that answers at this step. */
-    readonly marks: MarkKey[];
-    /** Named in words when no mark spells it out. */
-    readonly by?: L;
-    readonly say: L;
-    /** Plain facts about the detection or the response. */
-    readonly facts: L[];
-    /** Real output lines, when there are any. */
-    readonly out?: string[];
-  };
-  /** ATT&CK techniques, as mapped in the repository. */
-  readonly techniques: { id: string; name: string }[];
-  /** Short form of the defense for the case file's table. */
-  readonly answer: L;
-  readonly shot: ReplayShot;
-}
-
 export const replayCopy = {
   title: {
     fr: "Une vraie attaque de mon lab, rejouée.",
     en: "A real attack from my lab, replayed.",
   },
   intro: {
-    fr: "Mon coéquipier jouait l'intrus depuis une machine Kali, avec une clé cloud considérée comme fuitée. J'ai construit ce qui le voit et l'arrête. Son chemin dans notre compte AWS, et ce qui a répondu à chaque pas.",
-    en: "My teammate played the intruder from a Kali machine, with a cloud key we treated as leaked. I built what sees him and stops him. His path through our AWS account, and what answered at each step.",
+    fr: "SkyLoop, un projet purple team à deux sur AWS. Mon coéquipier jouait l'intrus avec une clé considérée comme fuitée. J'ai construit ce qui le voit et l'arrête.",
+    en: "SkyLoop, a two-person purple-team project on AWS. My teammate played the intruder with a key we treated as leaked. I built what sees him and stops him.",
   },
   feed: { fr: "Défense", en: "Defense" },
   feedMine: { fr: "· mon travail", en: "· what I built" },
@@ -90,10 +46,9 @@ export const replayCopy = {
   next: { fr: "Étape suivante", en: "Next step" },
   see: { fr: "Voir la capture", en: "See the capture" },
   close: { fr: "Fermer la capture", en: "Close the capture" },
-  missing: { fr: "Capture à fournir", en: "Capture to supply" },
   note: {
-    fr: "Les étapes 1 à 3 viennent des tours d'attaque, où la réponse automatique était coupée pour observer l'intrus plus longtemps. Les étapes 4 et 5 sont le tour de réponse. Les identifiants de compte, d'utilisateur et de clé sont masqués.",
-    en: "Steps 1 to 3 come from the attack rounds, when the automatic response was switched off so we could watch the intruder for longer. Steps 4 and 5 are the response round. Account, user and key identifiers are masked.",
+    fr: "La réponse automatique était coupée pendant les tours d'attaque, pour observer : étapes 1 à 3. Elle a été activée pour un tour de réponse séparé : étapes 4 et 5. Les identifiants de compte, d'utilisateur et de clé sont masqués.",
+    en: "The automatic response was switched off during the attack rounds so we could observe: steps 1 to 3. It was switched on for a separate response round: steps 4 and 5. Account, user and key identifiers are masked.",
   },
   map: {
     account: { fr: "Compte AWS du lab", en: "Lab AWS account" },
@@ -113,7 +68,7 @@ export const replayCopy = {
 /** How a visitor never sees a real key: the ID is drawn as dots. */
 export const MASKED_KEY = "AKIA················";
 
-export const replaySteps: ReplayStep[] = [
+export const replaySteps: readonly ReplayStep[] = [
   {
     intruder: {
       say: {
@@ -228,8 +183,8 @@ export const replaySteps: ReplayStep[] = [
     answer: { fr: "Alerte critique", en: "Critical alert" },
     shot: {
       alt: {
-        fr: "Capture de l'alerte critique : à fournir",
-        en: "Capture of the critical alert: to supply",
+        fr: "Aucune capture publiée pour l'alerte critique",
+        en: "No published capture of the critical alert",
       },
       caption: {
         fr: "Étape 3. Aucune capture de l'alerte critique n'est encore publiée dans le dépôt.",
@@ -298,8 +253,8 @@ export const replaySteps: ReplayStep[] = [
       },
       facts: [
         {
-          fr: "Les agents IA relient les alertes par clé et par adresse source. Conseil uniquement : l'analyste décide.",
-          en: "The AI agents link the alerts by key and source address. Advice only: the analyst decides.",
+          fr: "Deux agents IA, tri et corrélation, relient les alertes par clé et par adresse source. Ils conseillent seulement : ils n'ont aucun outil pour agir, l'analyste décide.",
+          en: "Two AI agents, triage and correlation, link the alerts by key and source address. Advisory only: they have no tool that can act, the analyst decides.",
         },
       ],
     },
@@ -315,8 +270,8 @@ export const replaySteps: ReplayStep[] = [
         en: "Output of the AI agents: the leaked key's alerts attached to one report",
       },
       caption: {
-        fr: "Étape 5. Les alertes des règles 100116 et 100117 sont rattachées à un même rapport, parce qu'elles partagent l'utilisateur, la clé et l'adresse source.",
-        en: "Step 5. The alerts from rules 100116 and 100117 are attached to one report, because they share the user, the key and the source address.",
+        fr: "Étape 5. Les alertes des règles 100116 et 100117 sont rattachées à un même rapport, parce qu'elles partagent l'utilisateur, la clé et l'adresse source. La ligne qui commence par x est une sortie de tri rejetée par le contrôle de format après deux essais. Les lignes qui commencent par = viennent de l'agent de décision, qui ne fonctionne pas et ne compte pas.",
+        en: "Step 5. The alerts from rules 100116 and 100117 are attached to one report, because they share the user, the key and the source address. The line starting with x is a triage output rejected by the format check after two tries. The lines starting with = come from the decision agent, which does not work and is not counted.",
       },
     },
   },

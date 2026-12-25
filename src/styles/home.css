@@ -1,0 +1,571 @@
+/*
+ * The home page under the first screen: proof, selected work, the index of
+ * the other projects, the coverage matrix and the path. Phone first, then
+ * 760 px and 1280 px.
+ */
+
+/* An old address (#labs, #tool-keyleak) still lands on the block that replaced it. */
+.anchor {
+  display: block;
+  height: 0;
+}
+
+/* Language switch: two plain links, the current one underlined. */
+.lang {
+  display: flex;
+  margin-left: -12px;
+}
+.lang a {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  font-weight: 650;
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.lang a:hover,
+.lang a[aria-current] {
+  text-decoration-color: var(--blue);
+}
+.lang a[aria-current] {
+  font-weight: 760;
+}
+
+/* Proof: sentences with links, no number cards. */
+.proof {
+  margin-top: 18px;
+  border-bottom: 1px solid var(--hair);
+}
+.proof li {
+  border-top: 1px solid var(--hair);
+  padding: 12px 0 4px;
+}
+.proof li > p:first-child {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: -0.01em;
+}
+.plinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+/* Selected work, filed like cases, heaviest first. */
+.cases .case:first-of-type {
+  margin-top: 20px;
+}
+.case {
+  display: grid;
+  gap: 8px;
+  border-top: 1px solid var(--hair);
+  padding: 12px 0 8px;
+}
+.case h3 {
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+.case h3 a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.case h3 a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.1em;
+}
+.case.big h3 {
+  font-size: clamp(56px, 8.6vw, 112px);
+}
+.case.mid h3 {
+  font-size: clamp(36px, 4.4vw, 56px);
+}
+.case.small h3,
+.case.line h3 {
+  font-size: clamp(28px, 2.8vw, 36px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.case .kind {
+  margin-top: 6px;
+}
+.case.small .kind,
+.case.line .kind {
+  font-size: 17px;
+  font-weight: 500;
+}
+.case .gist {
+  line-height: 1.38;
+}
+.case .tools {
+  margin-top: 10px;
+}
+.case .body .facts {
+  margin-top: 0;
+}
+/*
+ * On a phone a case is its name, what it is and a link. The flagship keeps
+ * its capture and one paragraph; covers, lanes and tools rows wait for room.
+ */
+.cases > .sub,
+.case.mid .fig,
+.case.small .fig,
+.case.big .fig .cap,
+.case .facts,
+.case .tools,
+.case:not(.big) .gist {
+  display: none;
+}
+
+/* Index of the other projects: one row each, with a filter. */
+.filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 20px;
+  margin-top: 10px;
+}
+.filter .lbl {
+  font-weight: 500;
+}
+.idx {
+  margin-top: 6px;
+  border-bottom: 1px solid var(--hair);
+}
+/* Phone: the name and its links share a line when they fit, the sentence goes under. */
+.idx > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  border-top: 1px solid var(--hair);
+  padding: 2px 0 9px;
+}
+.idx > li > div {
+  grid-area: name;
+}
+.idx h3 {
+  font-size: 21px;
+  font-weight: 620;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+/* The domain is what the filter acts on; a phone has no room to print it on every row. */
+.idx .kindl {
+  display: none;
+  font-size: 14.5px;
+  font-weight: 650;
+  margin-top: 2px;
+}
+.idx .q {
+  grid-area: say;
+  order: 1;
+  flex-basis: 100%;
+  font-size: 15px;
+  line-height: 1.33;
+}
+.idx .links {
+  grid-area: links;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+}
+
+/* Coverage: one row per tactic. A cell's fill says how the detection was checked. */
+.cov {
+  display: grid;
+  gap: 18px;
+  margin-top: 14px;
+}
+.covgrid {
+  border-bottom: 1px solid var(--hair);
+}
+.covrow {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  border-top: 1px solid var(--hair);
+  padding: 4px 0;
+}
+.covrow > p {
+  padding-top: 8px;
+  font-size: 13.5px;
+  font-weight: 650;
+  line-height: 1.15;
+  hyphens: auto;
+}
+.covrow ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1.5px solid var(--ivory);
+  font-size: 13px;
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.cell.is-lab {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--ground);
+}
+.cell.is-ci {
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--blue);
+}
+.cell:hover,
+.cell.picked {
+  outline: 3px solid var(--ivory);
+  outline-offset: 2px;
+}
+.covlegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.covkey {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 1.5px solid var(--ivory);
+  vertical-align: -2px;
+}
+.covkey.is-lab {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+.covkey.is-ci {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.covsel {
+  margin-top: 12px;
+  border-top: 1.5px solid var(--ivory);
+  padding-top: 10px;
+}
+.covsel .tid {
+  font-size: 34px;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+.covsel .tname {
+  font-weight: 680;
+  margin-top: 4px;
+}
+.covsel p {
+  margin-top: 6px;
+  line-height: 1.35;
+}
+/* Without JavaScript the cells are plain links and the full list is printed under them. */
+html:not(.js) .covsel,
+html:not(.js) .filter,
+.js .covlist {
+  display: none;
+}
+.covlist {
+  margin-top: 16px;
+  font-size: 15.5px;
+}
+.covlist li {
+  padding: 5px 0;
+  line-height: 1.35;
+}
+.covlist a {
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 4px;
+}
+
+/* Path */
+.pathl {
+  margin-top: 16px;
+  border-bottom: 1px solid var(--hair);
+}
+.pathl > li {
+  display: grid;
+  gap: 2px 28px;
+  border-top: 1px solid var(--hair);
+  padding: 10px 0 12px;
+}
+.pathl .place {
+  white-space: nowrap;
+}
+.pathl .when {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.pathl h3 {
+  font-size: 19px;
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+}
+.pathl .org {
+  font-weight: 500;
+  margin-top: 2px;
+}
+.pathl ul {
+  display: grid;
+  gap: 4px;
+  margin-top: 8px;
+  max-width: 50em;
+}
+.pathl ul li {
+  font-size: 15px;
+  line-height: 1.34;
+}
+.aside2 {
+  display: grid;
+  gap: 10px 28px;
+  margin-top: 14px;
+}
+.aside2 h3 {
+  font-size: 17px;
+  font-weight: 700;
+}
+.aside2 :is(p, ul) {
+  margin-top: 2px;
+  font-size: 15.5px;
+  line-height: 1.34;
+}
+.aside2 .inl {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 650;
+  text-decoration: underline;
+  text-decoration-color: var(--blue);
+  text-underline-offset: 5px;
+}
+
+@media (min-width: 760px) {
+  .proof li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 0 40px;
+    padding: 10px 0;
+  }
+  .proof li > p:first-child {
+    max-width: 44em;
+    padding: 10px 0;
+    font-size: 19px;
+  }
+  .plinks {
+    justify-content: flex-end;
+    max-width: 22em;
+  }
+
+  .case {
+    gap: 14px 36px;
+    padding: 20px 0 14px;
+  }
+  .case.big,
+  .case.mid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .case.big {
+    grid-template-areas:
+      "top top"
+      "fig body";
+  }
+  .case.mid {
+    grid-template-areas:
+      "top fig"
+      "body fig";
+    grid-template-rows: auto 1fr;
+  }
+  .case.small {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+    grid-template-areas: "top body fig";
+  }
+  .case.line {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    grid-template-areas: "top body";
+  }
+  .case .top {
+    grid-area: top;
+  }
+  .case .body {
+    grid-area: body;
+  }
+  .case.mid .fig,
+  .case.small .fig {
+    display: block;
+    grid-area: fig;
+  }
+  .case.big .fig {
+    grid-area: fig;
+  }
+  .cases > .sub,
+  .case.big .fig .cap,
+  .case:is(.small, .line) .gist {
+    display: block;
+  }
+  .case:is(.big, .mid) .tools {
+    display: flex;
+  }
+  .case .facts {
+    display: grid;
+  }
+  .case.big .gist {
+    display: none;
+  }
+
+  .idx > li {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr) auto;
+    grid-template-areas: "name say links";
+    gap: 0 28px;
+    align-items: start;
+    padding: 2px 0;
+  }
+  .idx > li > div {
+    align-self: start;
+    padding-top: 9px;
+  }
+  .idx .q {
+    padding: 10px 0;
+    font-size: 16px;
+  }
+  .idx .links {
+    justify-content: flex-end;
+  }
+  .idx .kindl {
+    display: block;
+  }
+
+  .covrow {
+    grid-template-columns: 170px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .covrow > p {
+    padding-top: 13px;
+    font-size: 14.5px;
+  }
+  .covsel {
+    min-height: 9em;
+  }
+  .covrow ul {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .cell {
+    min-width: 96px;
+    padding: 0 10px;
+    font-size: 15px;
+  }
+
+  .pathl > li {
+    grid-template-columns: 150px minmax(0, 1fr);
+  }
+  .pathl h3 {
+    font-size: 20px;
+  }
+  .pathl ul li {
+    font-size: 15.5px;
+  }
+  .aside2 :is(p, ul) {
+    font-size: 16px;
+  }
+  .aside2 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .case {
+    padding: 18px 0 12px;
+  }
+  /* A laptop has the width for the matrix as ATT&CK draws it: one column per tactic. */
+  .covgrid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0 8px;
+    border-bottom: 0;
+  }
+  .covrow {
+    display: block;
+    border-top: 1.5px solid var(--ivory);
+    padding: 0;
+  }
+  .covrow > p {
+    min-height: 3.1em;
+    padding: 8px 0 4px;
+  }
+  .covrow ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cell {
+    min-width: 0;
+    padding: 0;
+  }
+  .covside {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 0 40px;
+    align-items: start;
+    border-top: 1px solid var(--hair);
+    padding-top: 12px;
+  }
+  .covlegend {
+    display: grid;
+  }
+  .covsel {
+    margin-top: 0;
+    border-top: 0;
+    padding-top: 0;
+    min-height: 6.4em;
+  }
+  .covsel [data-for] {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    grid-template-rows: auto auto;
+    grid-auto-flow: column;
+    gap: 0 32px;
+  }
+  .covsel [data-for] > p:nth-child(3) {
+    margin-top: 0;
+  }
+  .pathl ul {
+    max-width: none;
+  }
+  .sec {
+    padding-top: 34px;
+  }
+}
+
+/* A short laptop screen (1280 x 720, 1366 x 768): tighter sections keep the home page under seven screens. */
+@media (min-width: 1280px) and (max-height: 800px) {
+  .sec {
+    padding-top: 28px;
+  }
+  #coverage {
+    contain-intrinsic-block-size: auto 637px;
+  }
+  :lang(en) #coverage {
+    contain-intrinsic-block-size: auto 613px;
+  }
+}

@@ -1,0 +1,44 @@
+---
+import { identity } from "@/content/identity";
+import type { Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { pickFor } from "@/lib/i18n";
+import LangSwitch from "./LangSwitch.astro";
+import Shot from "./Shot.astro";
+
+/** Who this is, where he is going next, and the two ways to act on it. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const copy = ui.identity;
+---
+
+<header class="rail">
+  <LangSwitch lang={lang} route="/" />
+  <h1 class="name">{identity.name}</h1>
+  <p class="lede">{t(copy.lede)}</p>
+  <div class="me">
+    <Shot
+      file="profile/reda"
+      alt={t(copy.portraitAlt)}
+      sizes="(min-width: 1280px) 124px, 88px"
+      class="portrait"
+      eager
+    />
+    <div>
+      <p class="status">{t(copy.status)}</p>
+      <p class="school">{t(copy.school)}</p>
+    </div>
+  </div>
+  <p class="acts">
+    <a class="btn solid" href={identity.cvPath}>
+      {t(copy.cv)}
+    </a>
+    <a class="btn" href="#contact">
+      {t(copy.contact)}
+    </a>
+  </p>
+</header>

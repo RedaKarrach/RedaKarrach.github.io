@@ -1,0 +1,17 @@
+---
+import type { GetStaticPaths } from "astro";
+import CasePage from "@/components/CasePage.astro";
+import { cases } from "@/content";
+import type { CaseFile } from "@/content/types";
+
+interface Props {
+  file: CaseFile;
+}
+
+export const getStaticPaths = (() =>
+  cases.map((file) => ({ params: { slug: file.slug }, props: { file } }))) satisfies GetStaticPaths;
+
+const { file } = Astro.props;
+---
+
+<CasePage lang="en" file={file} />

@@ -1,0 +1,193 @@
+/* The footer's two extras, the terminal, the colophon, the 404 page and print. */
+
+.footnav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 22px;
+}
+.termopen {
+  text-decoration-color: var(--blue);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+}
+html:not(.js) .termopen {
+  display: none;
+}
+
+/* The terminal: a dialog that exists only once a visitor asks for it. */
+.term {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(560px, calc(100dvh - 24px));
+  margin: auto;
+  padding: 0;
+  border: 1.5px solid var(--ivory);
+  background: var(--ground);
+  color: var(--ivory);
+}
+.term[open] {
+  display: flex;
+  flex-direction: column;
+}
+.term::backdrop {
+  background: rgb(6 8 12 / 0.82);
+}
+.term-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-left: 14px;
+  border-bottom: 1px solid var(--hair);
+}
+.term-title {
+  font-weight: 650;
+}
+.term-head .btn {
+  border-width: 0 0 0 1px;
+  border-color: var(--hair);
+}
+.term-log {
+  flex: 1;
+  min-height: 160px;
+  overflow-y: auto;
+  padding: 12px 14px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.term-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+  border-top: 1px solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: 16px;
+}
+.term-prompt {
+  color: var(--blue);
+}
+.term-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+/* Colophon and 404: the case-file page, with a smaller title. */
+.colo-title {
+  font-weight: 460;
+  font-size: clamp(40px, 7.4vw, 92px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  margin: 10px 0 18px -0.02em;
+}
+.code {
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--hair);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.6;
+  overflow-x: auto;
+  max-width: 100%;
+}
+.budgets th[scope="row"] {
+  background: none;
+  color: inherit;
+  font-weight: 650;
+  font-size: inherit;
+  padding: 11px 12px 12px;
+  border-bottom: 1px solid var(--hair);
+  line-height: 1.3;
+}
+.budgets td {
+  white-space: nowrap;
+}
+.lost section + section {
+  margin-top: 44px;
+  padding-top: 8px;
+  border-top: 1px solid var(--hair);
+}
+.lost h2.colo-title {
+  font-size: clamp(32px, 5vw, 60px);
+}
+.lost .plain {
+  margin-top: 8px;
+}
+@media (max-width: 759.98px) {
+  .budgets td {
+    white-space: normal;
+  }
+}
+
+/* Print: ink on paper, everything unfolded, nothing interactive. */
+@media print {
+  #coverage {
+    content-visibility: visible;
+  }
+  :root {
+    --ground: #fff;
+    --ivory: #000;
+    --hair: rgb(0 0 0 / 0.4);
+  }
+  html,
+  body {
+    background: #fff;
+    color: #000;
+    font-size: 11pt;
+  }
+  .skip,
+  .lang,
+  .controls,
+  .filter,
+  .covsel,
+  .vbtn,
+  .termopen,
+  .zoomhint,
+  .nextcase,
+  .map,
+  dialog {
+    display: none;
+  }
+  .rail {
+    position: static;
+  }
+  .step,
+  .case,
+  .psec,
+  figure,
+  tr,
+  li {
+    break-inside: avoid;
+  }
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  a {
+    text-decoration-color: #000;
+  }
+  main a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    font-weight: 400;
+    font-size: 9pt;
+    overflow-wrap: anywhere;
+  }
+  .duo .up,
+  .duo .down,
+  .path th,
+  .path td,
+  .blk,
+  .cell {
+    background: none;
+    color: #000;
+    border: 1px solid #000;
+  }
+}

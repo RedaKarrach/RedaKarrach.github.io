@@ -1,0 +1,33 @@
+---
+import { proofCopy } from "@/content";
+import type { Lang } from "@/content/types";
+import { localHref, pickFor } from "@/lib/i18n";
+
+/** Proof as sentences, each with the links that let a reader check it. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+---
+
+<section class="sec wrap" id="proof" aria-labelledby="proof-h">
+  <h2 class="cond" id="proof-h">
+    {t(proofCopy.title)}
+  </h2>
+  <ul class="proof">
+    {proofCopy.lines.map((line) => (
+      <li>
+        <p>{t(line.say)}</p>
+        <p class="plinks">
+          {line.links.map((link) => (
+            <a class="more" href={localHref(lang, link.href)}>
+              {t(link.label)}
+            </a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>

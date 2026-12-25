@@ -1,8 +1,17 @@
-import type { PathEntry } from "./types";
+import type { Certification, L, PathEntry } from "./types";
 
-export const path: PathEntry[] = [
+/** Where he is going, then where he comes from, most recent first. */
+export const path: readonly PathEntry[] = [
   {
-    kind: "internship",
+    period: "2027",
+    title: {
+      fr: "Stagiaire Cloud SecOps, projet de fin d'études (à venir)",
+      en: "Cloud SecOps intern, final-year project (incoming)",
+    },
+    org: { fr: "Chari, à partir du 1er février 2027", en: "Chari, from 1 February 2027" },
+    place: "Casablanca",
+  },
+  {
     period: "2025",
     title: {
       fr: "Stagiaire sécurité applicative (pentest web)",
@@ -26,8 +35,7 @@ export const path: PathEntry[] = [
     ],
   },
   {
-    kind: "education",
-    period: "2022–2027",
+    period: "2022 – 2027",
     title: {
       fr: "Diplôme d'ingénieur, Cybersécurité et Infrastructure Réseau",
       en: "Engineering degree, Cybersecurity and Network Infrastructure",
@@ -39,7 +47,6 @@ export const path: PathEntry[] = [
     place: "Casablanca",
   },
   {
-    kind: "education",
     period: "2022",
     title: {
       fr: "Baccalauréat Sciences Physiques, mention Bien",
@@ -50,8 +57,43 @@ export const path: PathEntry[] = [
   },
 ];
 
-export const certifications: { name: string; issuer: string; year: number }[] = [
-  { name: "Introduction to Cybersecurity", issuer: "Coursera", year: 2024 },
-  { name: "OWASP Top 10", issuer: "Coursera", year: 2024 },
-  { name: "Unix/Linux Workbench", issuer: "Coursera", year: 2023 },
+/**
+ * Listed first on the page once `verify` holds the certificate's public
+ * verification link. Without that link the entry is not printed.
+ */
+export const certifications: readonly Certification[] = [
+  {
+    name: "Oracle Cloud Infrastructure 2026 Certified Security Professional",
+    issuer: "Oracle",
+    year: "2026",
+  },
 ];
+
+export const courses: L = {
+  fr: "Coursera : Introduction to Cybersecurity (2024), OWASP Top 10 (2024), Unix/Linux Workbench (2023).",
+  en: "Coursera: Introduction to Cybersecurity (2024), OWASP Top 10 (2024), Unix/Linux Workbench (2023).",
+};
+
+export const extras: readonly L[] = [
+  { fr: "Bug bounty sur YesWeHack.", en: "Bug bounty on YesWeHack." },
+  { fr: "TryHackMe SOC Level 1, en cours.", en: "TryHackMe SOC Level 1, in progress." },
+  {
+    fr: "Exercice KASBAH : une simulation de crise ransomware de trois jours, dans l'équipe SOC.",
+    en: "Exercice KASBAH: a three-day ransomware crisis simulation, on the SOC team.",
+  },
+];
+
+export const languages: readonly L[] = [
+  { fr: "Arabe (langue maternelle)", en: "Arabic (native)" },
+  { fr: "Français (B2 certifié)", en: "French (certified B2)" },
+  { fr: "Anglais (professionnel)", en: "English (professional)" },
+];
+
+export const pathCopy = {
+  title: { fr: "Parcours", en: "Path" },
+  certs: { fr: "Certification", en: "Certification" },
+  verify: { fr: "Vérifier", en: "Verify" },
+  also: { fr: "Aussi", en: "Also" },
+  courses: { fr: "Cours", en: "Courses" },
+  langs: { fr: "Langues", en: "Languages" },
+} satisfies Record<string, L>;

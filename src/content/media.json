@@ -1,0 +1,34 @@
+{
+  "trailhound": {
+    "width": 1200,
+    "height": 900,
+    "seconds": 19,
+    "mp4": 237879,
+    "webm": 192034,
+    "gif": 642271
+  },
+  "keyleak": {
+    "width": 980,
+    "height": 692,
+    "seconds": 22,
+    "mp4": 161494,
+    "webm": 88896,
+    "gif": 833132
+  },
+  "mcpot": {
+    "width": 1004,
+    "height": 530,
+    "seconds": 40,
+    "mp4": 146408,
+    "webm": 77760,
+    "gif": 830624
+  },
+  "redbench": {
+    "width": 1240,
+    "height": 350,
+    "seconds": 14,
+    "mp4": 155766,
+    "webm": 37581,
+    "gif": 235415
+  }
+}

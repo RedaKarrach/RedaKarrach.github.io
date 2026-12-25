@@ -1,0 +1,98 @@
+[
+  {
+    "id": "performance",
+    "fr": "Performance Lighthouse, mobile",
+    "en": "Lighthouse performance, mobile",
+    "limit": 95,
+    "keep": "min",
+    "unit": ""
+  },
+  {
+    "id": "accessibility",
+    "fr": "Accessibilité Lighthouse",
+    "en": "Lighthouse accessibility",
+    "limit": 100,
+    "keep": "min",
+    "unit": ""
+  },
+  {
+    "id": "bestPractices",
+    "fr": "Bonnes pratiques Lighthouse",
+    "en": "Lighthouse best practices",
+    "limit": 100,
+    "keep": "min",
+    "unit": ""
+  },
+  {
+    "id": "seo",
+    "fr": "Référencement Lighthouse",
+    "en": "Lighthouse SEO",
+    "limit": 100,
+    "keep": "min",
+    "unit": ""
+  },
+  {
+    "id": "lcp",
+    "fr": "Affichage du plus grand élément (LCP)",
+    "en": "Largest contentful paint (LCP)",
+    "limit": 1.8,
+    "keep": "max",
+    "unit": "s"
+  },
+  {
+    "id": "cls",
+    "fr": "Décalage de mise en page (CLS)",
+    "en": "Layout shift (CLS)",
+    "limit": 0.02,
+    "keep": "max",
+    "unit": ""
+  },
+  {
+    "id": "tbt",
+    "fr": "Temps de blocage (TBT)",
+    "en": "Total blocking time (TBT)",
+    "limit": 150,
+    "keep": "max",
+    "unit": "ms"
+  },
+  {
+    "id": "script",
+    "fr": "JavaScript chargé, compressé",
+    "en": "JavaScript loaded, compressed",
+    "limit": 60,
+    "keep": "max",
+    "unit": "KB"
+  },
+  {
+    "id": "transfer",
+    "fr": "Poids transféré avant de défiler",
+    "en": "Weight transferred before scrolling",
+    "limit": 500,
+    "keep": "max",
+    "unit": "KB"
+  },
+  {
+    "id": "idle",
+    "fr": "Travail du processeur, page au repos",
+    "en": "Processor work, page at rest",
+    "limit": 5,
+    "keep": "max",
+    "unit": "%"
+  },
+  {
+    "id": "screensDesktop",
+    "fr": "Longueur de l'accueil à 1440 x 900",
+    "en": "Home length at 1440 x 900",
+    "limit": 7,
+    "keep": "max",
+    "unit": "screens"
+  },
+  {
+    "id": "screensPhone",
+    "fr": "Longueur de l'accueil à 390 x 844",
+    "en": "Home length at 390 x 844",
+    "limit": 10,
+    "keep": "max",
+    "unit": "screens"
+  }
+]

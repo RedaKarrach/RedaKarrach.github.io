@@ -1,0 +1,95 @@
+---
+import { coverageCells, coverageCopy, coverageTactics } from "@/content";
+import { COVERAGE_SOURCES } from "@/content/coverage";
+import type { Lang } from "@/content/types";
+import { pickFor } from "@/lib/i18n";
+
+/**
+ * A small matrix: one row per tactic, one cell per technique, drawn by how
+ * its proof was obtained. Each cell is a link to that proof. With JavaScript,
+ * choosing a cell first shows what it is, with the same link.
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const idOf = (tactic: string): string => `tactic-${tactic.toLowerCase().replaceAll(" ", "-")}`;
+const rows = coverageTactics
+  .map((tactic) => ({
+    tactic,
+    cells: coverageCells.filter((cell) => cell.tactics.includes(tactic)),
+  }))
+  .filter((row) => row.cells.length > 0);
+---
+
+<section class="sec wrap" id="coverage" aria-labelledby="coverage-h" data-coverage>
+  <h2 class="cond" id="coverage-h">
+    {t(coverageCopy.title)}
+  </h2>
+  <p class="sub">{t(coverageCopy.sub)}</p>
+  <div class="cov">
+    <div class="covgrid">
+      {rows.map((row) => (
+        <div class="covrow">
+          <p id={idOf(row.tactic)}>
+            {t(coverageCopy.tactics[row.tactic] ?? { fr: row.tactic, en: row.tactic })}
+          </p>
+          <ul role="list" aria-labelledby={idOf(row.tactic)}>
+            {row.cells.map((cell) => (
+              <li>
+                <a
+                  class={`cell is-${cell.source}`}
+                  href={cell.href}
+                  aria-label={`${cell.id}, ${cell.name}. ${t(coverageCopy.key[cell.source])}`}
+                  data-cell={`${cell.id}@${cell.from}`}
+                >
+                  {cell.id}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <div class="covside">
+      <ul class="covlegend">
+        {COVERAGE_SOURCES.map((source) => (
+          <li>
+            <span class={`covkey is-${source}`} />
+            {t(coverageCopy.key[source])}
+          </li>
+        ))}
+      </ul>
+      <div class="covsel" aria-live="polite">
+        <p data-empty>{t(coverageCopy.pick)}</p>
+        {coverageCells.map((cell) => (
+          <div data-for={`${cell.id}@${cell.from}`} hidden>
+            <p class="tid">{cell.id}</p>
+            <p class="tname">{cell.name}</p>
+            <p>{t(cell.evidence)}</p>
+            <p>
+              <a class="more" href={cell.href}>
+                {t(coverageCopy.open)}
+                <span class="vh"> {cell.id}</span>
+              </a>
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+  <ul class="covlist" aria-label={t(coverageCopy.all)}>
+    {coverageCells.map((cell) => (
+      <li>
+        <b>{cell.id}</b> {cell.name}. {t(cell.evidence)}{" "}
+        <a href={cell.href}>{t(coverageCopy.key[cell.source])}</a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import "@/islands/coverage";
+</script>

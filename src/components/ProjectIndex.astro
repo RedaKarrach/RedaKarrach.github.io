@@ -1,0 +1,63 @@
+---
+import { indexCopy, indexEntries } from "@/content";
+import { DOMAINS } from "@/content/home";
+import type { Lang } from "@/content/types";
+import { pickFor } from "@/lib/i18n";
+
+/**
+ * Every other project on one row each. The filter only hides rows; with
+ * JavaScript off the buttons are absent and every row shows.
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+---
+
+<section class="sec wrap" id="tools" aria-labelledby="index-h" data-index>
+  <span class="anchor" id="index"></span>
+  <h2 class="cond" id="index-h">
+    {t(indexCopy.title)}
+  </h2>
+  <div class="filter" role="group" aria-labelledby="filter-l">
+    <span class="lbl" id="filter-l">
+      {t(indexCopy.filter)}
+    </span>
+    <button class="tbtn" type="button" aria-pressed="true" data-shelf="all">
+      {t(indexCopy.all)}
+    </button>
+    {DOMAINS.map((domain) => (
+      <button class="tbtn" type="button" aria-pressed="false" data-shelf={domain}>
+        {t(indexCopy.domains[domain])}
+      </button>
+    ))}
+    <span class="vh" role="status" data-count={t(indexCopy.shown)}></span>
+  </div>
+  <ul class="idx" role="list">
+    {indexEntries.map((entry) => (
+      <li id={`tool-${entry.id}`} data-domains={entry.domains.join(" ")}>
+        <div>
+          <h3>{entry.name}</h3>
+          <p class="kindl">
+            {entry.domains.map((domain) => t(indexCopy.domains[domain])).join(" · ")}
+          </p>
+        </div>
+        <p class="q">{t(entry.say)}</p>
+        <p class="links">
+          {entry.links.map((link) => (
+            <a class="more" href={link.href}>
+              {t(link.label)}
+              <span class="vh"> {entry.name}</span>
+            </a>
+          ))}
+        </p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import "@/islands/filter";
+</script>

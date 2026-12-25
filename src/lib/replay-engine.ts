@@ -65,7 +65,7 @@ const clamp = (value: number, low = 0, high = 1): number => Math.min(high, Math.
 const fixed = (value: number): string => value.toFixed(DECIMALS);
 
 function readTimed(el: HTMLElement): Timed {
-  const [from, to] = (el.dataset.w ?? "0,1").split(",").map(Number);
+  const [from = 0, to = 1] = (el.dataset.w ?? "0,1").split(",").map(Number);
   return { el, step: Number(el.dataset.s), from, to };
 }
 
@@ -207,7 +207,7 @@ export function createReplayEngine(
     }
     playing = true;
     tell();
-    if (p >= LAST_STEP) {
+    if (Math.round(p) >= LAST_STEP) {
       move(0, REWIND_MS, () => {
         timer = window.setTimeout(leg, REWIND_REST_MS);
       });
@@ -223,7 +223,7 @@ export function createReplayEngine(
 
   const stop = (): void => {
     halt();
-    tell();
+    move(Math.round(p), SETTLE_MS);
   };
 
   const onMode = (): void => {
@@ -243,9 +243,9 @@ export function createReplayEngine(
   window.addEventListener("resize", onMode);
   // The board also changes size without the window doing so, when fonts or the feed settle.
   const watcher = new ResizeObserver(layout);
+  // Observing also lays the path out a first time, once the page has its sizes.
   if (board) watcher.observe(board);
 
-  layout();
   p = spatial ? 0 : LAST_STEP;
   render();
   tell();

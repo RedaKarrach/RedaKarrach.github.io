@@ -1,0 +1,25 @@
+{
+  "measuredOn": "2026-12-25",
+  "tool": "Lighthouse 13.9.1",
+  "runs": 3,
+  "pages": [
+    "/",
+    "/en/",
+    "/work/skyloop/",
+    "/en/work/skyloop/"
+  ],
+  "worst": {
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcp": 1.38,
+    "cls": 0,
+    "tbt": 92,
+    "script": 5,
+    "transfer": 135,
+    "idle": 0,
+    "screensDesktop": 5.56,
+    "screensPhone": 9.91
+  }
+}

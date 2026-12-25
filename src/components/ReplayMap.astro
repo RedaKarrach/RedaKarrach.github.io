@@ -1,0 +1,105 @@
+---
+import { MASKED_KEY, replayCopy } from "@/content";
+import type { Lang } from "@/content/types";
+import { pickFor } from "@/lib/i18n";
+import Mark from "./Mark.astro";
+
+/** The account drawn as a map. Decoration only: everything it shows is in the list. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const copy = replayCopy.map;
+const KEY_PREFIX_LENGTH = 4;
+---
+
+<div class="map" aria-hidden="true">
+  <div class="board">
+    <div class="acct"></div>
+    <i class="edge" data-a="K" data-b="STS" data-s="1" data-w="0,.45"></i>
+    <i class="edge in" data-a="STS" data-b="S3" data-s="2" data-w="0,.3"></i>
+    <i class="edge in" data-a="STS" data-b="IAM" data-s="2" data-w=".1,.4"></i>
+    <i class="edge in" data-a="STS" data-b="EC2" data-s="2" data-w=".2,.5"></i>
+    <i class="edge in" data-a="IAM" data-b="POL" data-s="3" data-w="0,.45"></i>
+    <i class="edge" data-a="K" data-b="STS" data-off="12" data-s="4" data-w="0,.45"></i>
+    <i class="edge" data-a="K" data-b="G" data-off="-12" data-s="5" data-w="0,.4"></i>
+    <span class="bar" data-s="4" data-w=".58,.8"></span>
+    <i class="pt at-g" data-node="G"></i>
+    <div class="tile k at-k" data-node="K">
+      <b></b>
+    </div>
+    <div class="tile at-sts" data-node="STS">
+      <b data-s="1" data-w=".35,.5"></b>
+    </div>
+    <div class="tile at-s3" data-node="S3">
+      <b data-s="2" data-w=".25,.4"></b>
+    </div>
+    <div class="tile at-iam" data-node="IAM">
+      <b data-s="2" data-w=".35,.5"></b>
+    </div>
+    <div class="tile at-ec2" data-node="EC2">
+      <b data-s="2" data-w=".45,.6"></b>
+    </div>
+    <div class="tile at-pol" data-node="POL">
+      <b data-s="3" data-w=".35,.5"></b>
+    </div>
+    <Mark id="kali" class="ico kali at-k" eager />
+    <Mark id="aws-sts" class="ico at-sts" eager />
+    <Mark id="aws-s3" class="ico at-s3" eager />
+    <Mark id="aws-iam" class="ico at-iam" eager />
+    <Mark id="aws-ec2" class="ico at-ec2" eager />
+    <Mark id="aws-iam-permissions" class="ico at-pol" eager />
+    <p class="lab acc at-acc">
+      <strong>{t(copy.account)}</strong>
+    </p>
+    <p class="lab at-k">
+      <strong>{t(replayCopy.intruder)}</strong>
+      <code>
+        {MASKED_KEY.slice(0, KEY_PREFIX_LENGTH)}
+        <span>{MASKED_KEY.slice(KEY_PREFIX_LENGTH)}</span>
+      </code>
+      <span class="kws">
+        <span class="kw a">{t(replayCopy.states.active)}</span>
+        <span class="kw f">{t(replayCopy.states.flagged)}</span>
+        <span class="kw x">{t(replayCopy.states.disabled)}</span>
+      </span>
+    </p>
+    <p class="lab at-sts">
+      <strong>STS</strong>
+      <span>{t(copy.sts)}</span>
+    </p>
+    <p class="lab side up at-s3">
+      <strong>S3</strong>
+      <span>{t(copy.s3)}</span>
+    </p>
+    <p class="lab at-iam">
+      <strong>IAM</strong>
+      <span>{t(copy.iam)}</span>
+    </p>
+    <p class="lab side at-ec2">
+      <strong>EC2</strong>
+      <span>{t(copy.ec2)}</span>
+    </p>
+    <p class="lab at-pol">
+      <strong>{t(copy.polTitle)}</strong>
+      <span>{t(copy.pol)}</span>
+    </p>
+    <span class="flag at-sts" data-s="1" data-w=".58,.78">
+      {t(copy.alert)}
+    </span>
+    <span class="flag at-iam" data-s="2" data-w=".62,.82">
+      {t(copy.alert)}
+    </span>
+    <span class="flag crit at-pol" data-s="3" data-w=".58,.78">
+      {t(copy.crit)}
+    </span>
+    <span class="flag act gt at-g" data-s="4" data-w=".62,.82">
+      {t(copy.disabled)}
+    </span>
+    <span class="flag no at-g" data-s="5" data-w=".38,.52">
+      {t(copy.refused)}
+    </span>
+  </div>
+</div>

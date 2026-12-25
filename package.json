@@ -1,39 +1,57 @@
 {
   "name": "redakarrach.github.io",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "scripts": {
-    "dev": "next dev",
-    "build": "next build && node scripts/postbuild.mjs",
-    "images": "node scripts/optimise-images.mjs",
-    "evidence": "node scripts/evidence.mjs",
-    "lint": "eslint",
-    "typecheck": "tsc --noEmit",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
-  },
-  "dependencies": {
-    "next": "16.4.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.0",
-    "prettier": "^3.9.9",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "sharp": "^0.35.5",
-    "simple-icons": "^16.34.0",
-    "tailwindcss": "^4",
-    "typescript": "^5"
-  },
-  "description": "Case RK-2027: SOC-style portfolio of Mohamed Reda Karrach",
+  "type": "module",
+  "description": "Portfolio of Mohamed Reda Karrach: cloud security, pentest and detection projects, each filed as a case.",
   "repository": {
     "type": "git",
     "url": "https://github.com/RedaKarrach/RedaKarrach.github.io"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/postbuild.mjs",
+    "preview": "astro preview",
+    "serve": "node scripts/serve.mjs",
+    "evidence": "node scripts/evidence.mjs",
+    "media": "node scripts/media.mjs",
+    "fonts": "node scripts/fonts.mjs",
+    "icons": "node scripts/icons.mjs",
+    "lint": "eslint .",
+    "typecheck": "astro check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "playwright test",
+    "links": "node scripts/check-links.mjs",
+    "budgets": "node scripts/budgets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "eslint": "^10.17.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "ffmpeg-static": "^5.3.0",
+    "fontkit": "^3.1.1",
+    "lighthouse": "^13.9.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.6",
+    "subset-font": "^2.10.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "overrides": {
+    "css-select": "^7.0.0",
+    "css-what": "^8.1.0",
+    "domutils": "^4.1.2"
   }
 }

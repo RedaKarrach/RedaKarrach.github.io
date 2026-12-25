@@ -1,0 +1,60 @@
+---
+import { getImage } from "astro:assets";
+import { recordings } from "@/content";
+import type { Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { image } from "@/lib/images";
+import { pickFor } from "@/lib/i18n";
+
+/**
+ * A screen recording. Nothing is downloaded until the visitor is about to see
+ * it, it plays only while on screen, it never starts by itself when the
+ * visitor asked for less motion, and it always has a pause button. Without
+ * JavaScript it is a plain video with the browser's own controls.
+ */
+interface Props {
+  lang: Lang;
+  /** File stem under public/media. */
+  name: string;
+  /** "<folder>/<file stem>" under src/assets: the frame that shows the result. */
+  poster: string;
+  alt: string;
+}
+
+const POSTER_WIDTH = 1200;
+const { lang, name, poster, alt } = Astro.props;
+const t = pickFor(lang);
+const meta = recordings[name];
+const frame = image(poster);
+const still = frame
+  ? await getImage({ src: frame, format: "webp", width: Math.min(frame.width, POSTER_WIDTH) })
+  : undefined;
+---
+
+{meta && (
+  <div class="vid" data-video>
+    <video
+      muted
+      loop
+      playsinline
+      controls
+      preload="none"
+      width={meta.width}
+      height={meta.height}
+      poster={still?.src}
+      aria-label={alt}
+    >
+      {meta.webm < meta.mp4 && <source src={`/media/${name}.webm`} type="video/webm" />}
+      <source src={`/media/${name}.mp4`} type="video/mp4" />
+    </video>
+    <button
+      class="btn vbtn"
+      type="button"
+      aria-pressed="false"
+      data-play={t(ui.media.play)}
+      data-pause={t(ui.media.pause)}
+    >
+      {t(ui.media.play)}
+    </button>
+  </div>
+)}

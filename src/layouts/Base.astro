@@ -1,0 +1,114 @@
+---
+import "@/styles/fonts.css";
+import "@/styles/site.css";
+import "@/styles/home.css";
+import "@/styles/extras.css";
+import { identity } from "@/content/identity";
+import { LANGS, type Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { localHref, OG_LOCALE, otherLang, pickFor } from "@/lib/i18n";
+
+interface Props {
+  lang: Lang;
+  /** The page's French address, for example "/" or "/work/skyloop/". */
+  route: string;
+  title: string;
+  description: string;
+  /** File stem of the link-preview image under /og/<lang>/. */
+  og: string;
+  ogType?: "profile" | "article" | "website";
+  /** Structured data objects, written as JSON-LD. */
+  jsonLd?: readonly object[];
+  /** Kept out of search results (the 404 page). */
+  noindex?: boolean;
+}
+
+const {
+  lang,
+  route,
+  title,
+  description,
+  og,
+  ogType = "website",
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+const t = pickFor(lang);
+const absolute = (path: string): string => new URL(path, identity.siteUrl).href;
+const canonical = absolute(localHref(lang, route));
+const image = absolute(`/og/${lang}/${og}.png`);
+const OG_WIDTH = 1200;
+const OG_HEIGHT = 630;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={identity.name} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#06080c" />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
+    {!noindex &&
+      LANGS.map((code) => (
+        <link rel="alternate" hreflang={code} href={absolute(localHref(code, route))} />
+      ))}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={absolute(route)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={identity.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    <meta property="og:locale:alternate" content={OG_LOCALE[otherLang(lang)]} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content={String(OG_WIDTH)} />
+    <meta property="og:image:height" content={String(OG_HEIGHT)} />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add("js");
+        const asked = new URLSearchParams(location.search).get("lang");
+        if (asked === "en" && root.lang !== "en") {
+          location.replace("/en" + location.pathname + location.hash);
+        }
+        // The Replay is folded by the stylesheet on a phone. If its script never came, unfold it.
+        addEventListener("load", () => {
+          if (document.querySelector("[data-replay]:not([data-live])"))
+            root.classList.add("nofold");
+        });
+      })();
+    </script>
+    {jsonLd.map((data) => (
+      <script type="application/ld+json" set:html={JSON.stringify(data)} />
+    ))}
+  </head>
+  <body>
+    <a href="#main" class="skip">
+      {t(ui.skip)}
+    </a>
+    <slot />
+    <script>
+      import "@/islands/terminal-loader";
+    </script>
+  </body>
+</html>

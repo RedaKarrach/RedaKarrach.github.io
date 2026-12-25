@@ -1,0 +1,136 @@
+---
+import { budgets, colophon, latest, policyLines, type Budget } from "@/content/colophon";
+import { identity } from "@/content/identity";
+import type { Lang } from "@/content/types";
+import { localHref } from "@/lib/i18n";
+import Base from "@/layouts/Base.astro";
+import Foot from "./Foot.astro";
+import LangSwitch from "./LangSwitch.astro";
+
+/** How the site is built. Budgets, policy and measurements are read from data files, never typed here. */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const route = "/colophon/";
+const t = (key: keyof typeof colophon): string => colophon[key][lang];
+const unitOf = (item: Budget): string => (item.unit === "screens" ? t("screens") : item.unit);
+const number = (value: number): string => new Intl.NumberFormat(lang).format(value);
+const limitOf = (item: Budget): string =>
+  `${item.keep === "min" ? t("atLeast") : t("atMost")} ${number(item.limit)} ${unitOf(item)}`.trim();
+const measuredOf = (item: Budget): string => {
+  const value = latest.worst[item.id];
+  return value === undefined ? "" : `${number(value)} ${unitOf(item)}`.trim();
+};
+const measured = latest.measuredOn !== "";
+const day = measured
+  ? new Intl.DateTimeFormat(lang, { dateStyle: "long", timeZone: "UTC" }).format(
+      new Date(latest.measuredOn),
+    )
+  : "";
+---
+
+<Base
+  lang={lang}
+  route={route}
+  title={`${t("title")} · ${identity.name}`}
+  description={t("lead")}
+  og="colophon"
+>
+  <main id="main" tabindex="-1" class="wrap pp colo">
+    <div class="topbar">
+      <a class="more" href={localHref(lang, "/")}>
+        ← {t("back")}
+      </a>
+      <LangSwitch lang={lang} route={route} />
+    </div>
+    <h1 class="colo-title">{t("title")}</h1>
+    <p class="pp-line">{t("lead")}</p>
+
+    <section class="psec" aria-labelledby="build-h">
+      <h2 class="cond" id="build-h">
+        {t("buildTitle")}
+      </h2>
+      <p>{t("build")}</p>
+      <p>{t("content")}</p>
+    </section>
+
+    <section class="psec" aria-labelledby="policy-h">
+      <h2 class="cond" id="policy-h">
+        {t("policyTitle")}
+      </h2>
+      <p>{t("policy")}</p>
+      <pre
+        class="code"
+        tabindex="0"
+        aria-labelledby="policy-h"
+      ><code>{policyLines.join(";\n")}</code></pre>
+      <p>{t("policyHashes")}</p>
+      <p>{t("policyLimit")}</p>
+    </section>
+
+    <section class="psec" aria-labelledby="third-h">
+      <h2 class="cond" id="third-h">
+        {t("thirdTitle")}
+      </h2>
+      <p>{t("third")}</p>
+    </section>
+
+    <section class="psec" aria-labelledby="budgets-h">
+      <h2 class="cond" id="budgets-h">
+        {t("budgetsTitle")}
+      </h2>
+      <p>{t("budgetsLead")}</p>
+      <table class="path budgets">
+        <thead>
+          <tr>
+            <th scope="col">{t("colBudget")}</th>
+            <th scope="col">{t("colLimit")}</th>
+            <th scope="col">{t("colMeasured")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {budgets.map((item) => (
+            <tr>
+              <th scope="row">{item[lang]}</th>
+              <td>{limitOf(item)}</td>
+              <td>{measuredOf(item)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      {measured ? (
+        <p>
+          {t("measuredOn")} {day}, {latest.tool}, {latest.runs} {t("runs")}. {t("pagesMeasured")}{" "}
+          {latest.pages.join(", ")}.
+        </p>
+      ) : (
+        <p>{t("notMeasured")}</p>
+      )}
+    </section>
+
+    <section class="psec" aria-labelledby="type-h">
+      <h2 class="cond" id="type-h">
+        {t("typeTitle")}
+      </h2>
+      <p>{t("type")}</p>
+    </section>
+
+    <section class="psec" aria-labelledby="source-h">
+      <h2 class="cond" id="source-h">
+        {t("sourceTitle")}
+      </h2>
+      <p>{t("source")}</p>
+      <p class="linkrow">
+        <a class="more" href={identity.siteRepo}>
+          {t("repo")}
+        </a>
+        <a class="more" href="/.well-known/security.txt">
+          {t("security")}
+        </a>
+      </p>
+    </section>
+  </main>
+  <Foot lang={lang} />
+</Base>

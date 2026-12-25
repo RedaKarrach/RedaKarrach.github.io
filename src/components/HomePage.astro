@@ -1,0 +1,73 @@
+---
+import { cases, indexEntries } from "@/content";
+import { identity } from "@/content/identity";
+import type { Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { pickFor } from "@/lib/i18n";
+import Base from "@/layouts/Base.astro";
+import Cases from "./Cases.astro";
+import Contact from "./Contact.astro";
+import Coverage from "./Coverage.astro";
+import Foot from "./Foot.astro";
+import Identity from "./Identity.astro";
+import PathSection from "./PathSection.astro";
+import ProjectIndex from "./ProjectIndex.astro";
+import Proof from "./Proof.astro";
+import Replay from "./Replay.astro";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: identity.name,
+  givenName: identity.givenName,
+  familyName: identity.familyName,
+  url: identity.siteUrl,
+  email: `mailto:${identity.email}`,
+  jobTitle: t(ui.identity.school),
+  description: t(ui.meta.description),
+  address: { "@type": "PostalAddress", addressLocality: "Casablanca", addressCountry: "MA" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: "EMSI Casablanca" },
+  knowsLanguage: ["ar", "fr", "en"],
+  sameAs: [identity.github, identity.linkedin],
+};
+const projectNames = [...cases.map((file) => file.title), ...indexEntries.map((item) => item.name)];
+const site = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: identity.name,
+  url: identity.siteUrl,
+  inLanguage: ["fr", "en"],
+  about: projectNames,
+};
+---
+
+<Base
+  lang={lang}
+  route="/"
+  title={t(ui.meta.title)}
+  description={t(ui.meta.description)}
+  og="home"
+  ogType="profile"
+  jsonLd={[person, site]}
+>
+  <main id="main" tabindex="-1">
+    <div class="first">
+      <Identity lang={lang} />
+      <Replay lang={lang} />
+    </div>
+    <Proof lang={lang} />
+    <Cases lang={lang} />
+    <ProjectIndex lang={lang} />
+    <Coverage lang={lang} />
+    <PathSection lang={lang} />
+    <Contact lang={lang} />
+  </main>
+  <Foot lang={lang} />
+</Base>

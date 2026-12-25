@@ -1,0 +1,35 @@
+---
+import { identity } from "@/content/identity";
+import type { Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { pickFor } from "@/lib/i18n";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const copy = ui.contact;
+---
+
+<section class="sec wrap contact" id="contact" aria-labelledby="contact-h">
+  <h2 class="cond" id="contact-h">
+    {t(copy.title)}
+  </h2>
+  <p class="sub">{t(copy.sub)}</p>
+  <a class="mail" href={`mailto:${identity.email}`}>
+    {identity.email}
+  </a>
+  <p class="row">
+    <a class="more" href={identity.github}>
+      GitHub
+    </a>
+    <a class="more" href={identity.linkedin}>
+      LinkedIn
+    </a>
+    <a class="more" href={identity.cvPath}>
+      {t(copy.cv)}
+    </a>
+  </p>
+</section>

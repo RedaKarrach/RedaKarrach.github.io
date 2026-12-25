@@ -1,0 +1,42 @@
+---
+import { brandOf } from "@/content/brands";
+
+/**
+ * The Tools row of a project: each tool's mark followed by its name, in a plain
+ * row. Libraries, formats and standards are text, and so is any tool whose
+ * owner does not allow this use of its logo.
+ */
+interface Props {
+  /** Tool names as the content files write them. */
+  tools: readonly string[];
+  label: string;
+}
+
+const { tools, label } = Astro.props;
+const rows = tools.map((tool) => {
+  const brand = brandOf(tool);
+  const mark = brand.mark && !brand.mark.diagramOnly ? brand.mark : undefined;
+  const wordmark = mark?.wordmark === true;
+  const classes = [mark?.plate && "plate", wordmark && "wordmark"].filter(Boolean).join(" ");
+  return { tool, label: brand.label, mark, wordmark, classes };
+});
+---
+
+<ul class="tools" aria-label={label}>
+  {rows.map((row) => (
+    <li class="tool">
+      {row.mark && (
+        <img
+          class={row.classes || undefined}
+          src={`/marks/${row.mark.file}`}
+          width={row.mark.w}
+          height={row.mark.h}
+          alt={row.wordmark ? row.label : ""}
+          decoding="async"
+          loading="lazy"
+        />
+      )}
+      {!row.wordmark && row.label}
+    </li>
+  ))}
+</ul>

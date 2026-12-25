@@ -1,6 +1,12 @@
 node_modules
-.next
-out
-public/screenshots
+dist
+.astro
 package-lock.json
-src/content/land.json
+public
+test-results
+playwright-report
+.lighthouse
+design
+src/styles/fonts.css
+src/content/media.json
+src/content/scores.json

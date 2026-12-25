@@ -1,0 +1,178 @@
+---
+import { marks } from "@/content/brands";
+import { replayCopy, replaySteps } from "@/content";
+import type { KeyState, Lang } from "@/content/types";
+import { image } from "@/lib/images";
+import { pickFor } from "@/lib/i18n";
+import Mark from "./Mark.astro";
+import ReplayMap from "./ReplayMap.astro";
+import Shot from "./Shot.astro";
+
+/**
+ * The leaked-key incident, in five ordered steps. The ordered list is the
+ * content: it is complete with JavaScript off, with reduced motion and in a
+ * screen reader. The map, the controls and the folding are added on top by
+ * src/islands/replay.ts.
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const KEY_CLASS: Readonly<Record<KeyState, string>> = { active: "", flagged: "f", disabled: "x" };
+const last = replaySteps.length;
+
+const steps = replaySteps.map((step, index) => {
+  const { intruder } = step;
+  const hasOutput = Boolean(intruder.cmds?.length) || Boolean(intruder.err);
+  return {
+    step,
+    number: index + 1,
+    hasOutput,
+    moveFolds: hasOutput || Boolean(intruder.note),
+    hasShot: step.shot.file !== undefined && image(step.shot.file) !== undefined,
+  };
+});
+
+/** What the controls say, for the script that keeps the readout current. */
+const copy = {
+  before: t(replayCopy.readout.before),
+  step: t(replayCopy.step),
+  of: t(replayCopy.readout.of),
+  play: t(replayCopy.play),
+  pause: t(replayCopy.pause),
+  again: t(replayCopy.again),
+  key: {
+    active: t(replayCopy.readout.key.active),
+    flagged: t(replayCopy.readout.key.flagged),
+    disabled: t(replayCopy.readout.key.disabled),
+  },
+};
+const readout = `${copy.step} ${last} ${copy.of} ${last} · ${copy.key.disabled}`;
+---
+
+<section class="replay" id="replay" aria-labelledby="replay-h" data-replay={JSON.stringify(copy)}>
+  <div class="rhead">
+    <div>
+      <h2 class="cond" id="replay-h">
+        {t(replayCopy.title)}
+      </h2>
+      <p class="intro">{t(replayCopy.intro)}</p>
+    </div>
+    <div class="deck" role="group" aria-label={t(replayCopy.controls)}>
+      <button class="btn solid play" type="button" data-act="play">
+        {t(replayCopy.again)}
+      </button>
+      <button class="btn sq" type="button" data-act="back" aria-label={t(replayCopy.prev)}>
+        ←
+      </button>
+      <button
+        class="btn sq"
+        type="button"
+        data-act="forward"
+        aria-label={t(replayCopy.next)}
+        aria-disabled="true"
+      >
+        →
+      </button>
+      <p class="readout" aria-live="polite">
+        {readout}
+      </p>
+    </div>
+  </div>
+
+  <div class="console">
+    <ReplayMap lang={lang} />
+    <p class="feed-h" aria-hidden="true">
+      <Mark id="wazuh" class="lg" eager />
+      <Mark id="aws-eventbridge" class="lg sq" eager />
+      <Mark id="aws-lambda" class="lg sq" eager />
+      <b>{t(replayCopy.feed)}</b>
+      <span>{t(replayCopy.feedMine)}</span>
+    </p>
+    <ol class="steps" role="list">
+      {steps.map(({ step, number, hasOutput, moveFolds, hasShot }) => (
+        <li class="step">
+          <h3 class="vh">
+            {t(replayCopy.step)} {number}
+          </h3>
+          <div class="blk i" data-fold={moveFolds ? `move-${number}` : undefined}>
+            <p class="who">
+              <Mark id="kali" class="lg" />
+              <span>{t(replayCopy.intruder)}</span>
+            </p>
+            <p class="svc">
+              {step.intruder.services.map((id) => (
+                <Mark id={id} alt={marks[id]?.name ?? ""} />
+              ))}
+            </p>
+            <p class="say">{t(step.intruder.say)}</p>
+            <div class="rest" id={`move-${number}`}>
+              {hasOutput && <pre class="out">{step.intruder.cmds?.map((cmd) => <span class="cmd">{`${cmd}\n`}</span>)}{step.intruder.err && <span class="err">{step.intruder.err}</span>}</pre>}
+              {step.intruder.note && <p class="fact">{t(step.intruder.note)}</p>}
+            </div>
+          </div>
+          <p class={`kst ${KEY_CLASS[step.keyState]}`}>
+            <span>{t(replayCopy.keyState)}</span>
+            <b>{t(replayCopy.states[step.keyState])}</b>
+          </p>
+          <div class={`blk d ${step.defense.kind}`} data-fold={`answer-${number}`}>
+            <p class="who">
+              {step.defense.marks.map((id) => (
+                <Mark
+                  id={id}
+                  class={marks[id]?.wordmark ? "lg" : "lg sqm"}
+                  alt={marks[id]?.wordmark ? marks[id].name : ""}
+                />
+              ))}
+              <span>
+                {t(replayCopy.defense)}
+                {step.defense.by && ` · ${t(step.defense.by)}`}
+              </span>
+            </p>
+            <p class="say">{t(step.defense.say)}</p>
+            <div class="rest" id={`answer-${number}`}>
+              {step.defense.facts.map((fact) => (
+                <p class="fact">{t(fact)}</p>
+              ))}
+              {step.defense.out && <pre class="out">{step.defense.out.join("\n")}</pre>}
+            </div>
+            {hasShot && (
+              <a class="shotlink" href={`#shot-${number}`} data-shot={number}>
+                {t(replayCopy.see)}
+                <span class="vh">
+                  , {t(replayCopy.step)} {number}
+                </span>
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  {steps
+    .filter(({ hasShot }) => hasShot)
+    .map(({ step, number }) => (
+      <figure class="shot" id={`shot-${number}`} tabindex="-1">
+        <Shot
+          file={step.shot.file ?? ""}
+          alt={t(step.shot.alt)}
+          sizes="(min-width: 1280px) 900px, 94vw"
+        />
+        <figcaption>
+          <span class="cap">{t(step.shot.caption)}</span>
+          <a class="more" href="#replay" data-close>
+            {t(replayCopy.close)}
+          </a>
+        </figcaption>
+      </figure>
+    ))}
+
+  <p class="note">{t(replayCopy.note)}</p>
+</section>
+
+<script>
+  import "@/islands/replay";
+</script>

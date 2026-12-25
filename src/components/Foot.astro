@@ -1,0 +1,58 @@
+---
+import { cases, indexEntries } from "@/content";
+import { identity } from "@/content/identity";
+import type { Lang } from "@/content/types";
+import { ui } from "@/content/ui";
+import { localHref, pickFor } from "@/lib/i18n";
+
+/**
+ * The footer carries the two extras: the page about how the site is built,
+ * and the terminal, which loads only when it is asked for.
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const copy = ui.foot;
+const projects = Object.fromEntries([
+  ...cases.map((file) => [file.slug, localHref(lang, `/work/${file.slug}/`)]),
+  ...indexEntries.map((entry) => [entry.id, entry.links[0]?.href ?? identity.github]),
+]);
+const terminal = JSON.stringify({
+  title: t(ui.terminal.title),
+  intro: t(ui.terminal.intro),
+  input: t(ui.terminal.input),
+  close: t(ui.terminal.close),
+  unknown: t(ui.terminal.unknown),
+  help: t(ui.terminal.help),
+  opening: t(ui.terminal.opening),
+  noSuch: t(ui.terminal.noSuch),
+  whoami: `${identity.name}. ${t(ui.identity.school)}`,
+  status: t(ui.identity.status),
+  contact: [identity.email, identity.linkedin, identity.github],
+  cv: identity.cvPath,
+  projects,
+});
+---
+
+<footer class="wrap foot">
+  <p>
+    {identity.name} · {t(copy.place)}
+  </p>
+  <nav class="footnav" aria-label={t(copy.nav)}>
+    <a class="more" href={localHref(lang, "/colophon/")}>
+      {t(copy.built)}
+    </a>
+    <button
+      class="tbtn termopen"
+      type="button"
+      data-terminal={terminal}
+      aria-keyshortcuts="Control+K"
+    >
+      {t(copy.terminal)}
+    </button>
+  </nav>
+  <p>{t(copy.marks)}</p>
+</footer>

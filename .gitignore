@@ -1,44 +1,23 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
 # dependencies
 /node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
 
-# testing
-/coverage
+# build output and caches
+/dist
+/.astro
+*.tsbuildinfo
 
-# next.js
-/.next/
-/out/
-
-# production
-/build
+# tests and measurements
+/test-results
+/playwright-report
+/.lighthouse
 
 # misc
 .DS_Store
 *.pem
-
-# debug
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files (can opt-in for committing if needed)
 .env*
 
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# raw screenshots pulled from the project repos (source of the optimised copies)
+# raw screenshots and recordings pulled from the project repos
+# (the sources of the optimised copies in public/)
 /.raw-shots
+/.raw-media

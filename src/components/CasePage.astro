@@ -1,0 +1,316 @@
+---
+import { getImage } from "astro:assets";
+import { caseCopy, cases } from "@/content";
+import { identity } from "@/content/identity";
+import type { CaseFile, CaseRow, DiaBox, Lang } from "@/content/types";
+import { image } from "@/lib/images";
+import { localHref, pickFor } from "@/lib/i18n";
+import Base from "@/layouts/Base.astro";
+import Foot from "./Foot.astro";
+import LangSwitch from "./LangSwitch.astro";
+import Mark from "./Mark.astro";
+import Shot from "./Shot.astro";
+import ToolsRow from "./ToolsRow.astro";
+import Video from "./Video.astro";
+
+/** One project, laid out as a case file: problem, what was built, the path, the evidence, the limits. */
+interface Props {
+  lang: Lang;
+  file: CaseFile;
+}
+
+const { lang, file } = Astro.props;
+const t = pickFor(lang);
+/** A table cell is either the same in both languages (technique IDs) or written in each. */
+const cell = (value: string | { fr: string; en: string }): string =>
+  typeof value === "string" ? value : t(value);
+const route = `/work/${file.slug}/`;
+const position = cases.findIndex((item) => item.slug === file.slug);
+const next = cases[(position + 1) % cases.length];
+
+const SIDES: Readonly<Record<DiaBox["side"], string>> = { atk: "atk", def: "def", out: "def out" };
+const attack = file.dia.boxes.filter((box) => box.side === "atk");
+const defense = file.dia.boxes.filter((box) => box.side !== "atk");
+const proofHref = (row: CaseRow): string | undefined =>
+  row.proof?.href ?? (row.proof?.shot === undefined ? undefined : `#ev-${row.proof.shot}`);
+
+const shots = await Promise.all(
+  file.shots.map(async (shot) => {
+    const meta = shot.file === undefined ? undefined : image(shot.file);
+    const full = meta ? await getImage({ src: meta, format: "webp" }) : undefined;
+    return { shot, full, width: meta?.width, height: meta?.height };
+  }),
+);
+
+const absolute = (path: string): string => new URL(path, identity.siteUrl).href;
+const jsonLd = [
+  ...file.repos.map((repo) => ({
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: repo.name,
+    description: t(file.line),
+    codeRepository: repo.url,
+    programmingLanguage: repo.language,
+    author: { "@type": "Person", name: identity.name, url: identity.siteUrl },
+    url: absolute(localHref(lang, route)),
+  })),
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: identity.name,
+        item: absolute(localHref(lang, "/")),
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: file.title,
+        item: absolute(localHref(lang, route)),
+      },
+    ],
+  },
+];
+---
+
+<Base
+  lang={lang}
+  route={route}
+  title={`${file.title} · ${t(file.kind)} · ${identity.name}`}
+  description={t(file.description)}
+  og={file.slug}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <main id="main" tabindex="-1" class="wrap pp">
+    <div class="topbar">
+      <a class="more" href={localHref(lang, "/")}>
+        ← {t(caseCopy.back)}
+      </a>
+      <LangSwitch lang={lang} route={route} />
+    </div>
+    <h1 class:list={["pp-title", { long: file.long }]}>{file.title}</h1>
+    <div class="pp-row">
+      <div>
+        <p class="kind">{t(file.kind)}</p>
+        <p class="pp-line">{t(file.line)}</p>
+        <ToolsRow tools={file.tools} label={t(caseCopy.tools)} />
+      </div>
+      <dl class="facts">
+        {file.facts.map((fact) => (
+          <div class={fact.side}>
+            <dt>{t(fact.k)}</dt>
+            <dd>{t(fact.v)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+
+    <div class="duo">
+      <div class="up">
+        <h2>{t(caseCopy.problem)}</h2>
+        <p>{t(file.problem)}</p>
+      </div>
+      <div class="down">
+        <h2>{t(caseCopy.built)}</h2>
+        <p>{t(file.built)}</p>
+      </div>
+    </div>
+
+    {file.tables.length > 0 && (
+      <section class="psec" aria-labelledby="path-h">
+        <h2 class="cond" id="path-h">
+          {t(file.pathTitle ?? caseCopy.path)}
+        </h2>
+        {file.tables.map((table) => (
+          <>
+            <h3>{t(table.title)}</h3>
+            {table.intro && <p>{t(table.intro)}</p>}
+            <table class="path">
+              <thead>
+                <tr>
+                  <th scope="col">{t(caseCopy.step)}</th>
+                  <th scope="col">{t(table.moveHead)}</th>
+                  <th scope="col">{t(table.techHead ?? caseCopy.attack)}</th>
+                  <th scope="col">{t(table.answerHead)}</th>
+                  <th scope="col">{t(caseCopy.evidenceCol)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {table.rows.map((row, index) => (
+                  <tr>
+                    <td class="n">
+                      <span class="tl">{t(caseCopy.step)} </span>
+                      {index + 1}
+                    </td>
+                    <td class="ti">
+                      <span class="tl">{t(table.moveHead)}</span>
+                      {t(row.move)}
+                    </td>
+                    <td class:list={[{ none: cell(row.techniques) === "" }]}>
+                      <span class="tl">{t(table.techHead ?? caseCopy.attack)}</span>
+                      {cell(row.techniques)}
+                    </td>
+                    <td class:list={["td", { al: row.kind === "alert" }]}>
+                      <span class="tl">{t(table.answerHead)}</span>
+                      {t(row.answer)}
+                    </td>
+                    <td class:list={[{ none: !row.proof }]}>
+                      {row.proof && <a href={proofHref(row)}>{t(row.proof.label)}</a>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </>
+        ))}
+      </section>
+    )}
+
+    <section class="psec" aria-labelledby="how-h">
+      <h2 class="cond" id="how-h">
+        {t(caseCopy.how)}
+      </h2>
+      <ul class="dia" role="list">
+        {attack.map((box) => (
+          <li class={SIDES[box.side]}>
+            {box.marks?.map((id) => (
+              <Mark id={id} />
+            ))}
+            {t(box.title)}
+            {box.sub && <span>{t(box.sub)}</span>}
+          </li>
+        ))}
+        <li class="logs">{t(file.dia.logs)}</li>
+        {defense.map((box, index) => (
+          <li class:list={[SIDES[box.side], { lead: index === 0 }]}>
+            {box.marks?.map((id) => (
+              <Mark id={id} />
+            ))}
+            {t(box.title)}
+            {box.sub && <span>{t(box.sub)}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="psec" aria-labelledby="evidence-h">
+      <h2 class="cond" id="evidence-h">
+        {t(caseCopy.evidence)}
+      </h2>
+      <p>{t(file.shotsNote)}</p>
+      <div class="gal">
+        {shots.map(({ shot, full, width, height }) => (
+          <figure class:list={[{ wide: shot.wide }]} id={`ev-${shot.id}`}>
+            {shot.video && shot.file && (
+              <Video lang={lang} name={shot.video} poster={shot.file} alt={t(shot.alt)} />
+            )}
+            {!shot.video && shot.file && full && (
+              <a
+                class="zoom"
+                href={full.src}
+                data-zoom={t(shot.alt)}
+                data-width={width}
+                data-height={height}
+              >
+                <Shot
+                  file={shot.file}
+                  alt={t(shot.alt)}
+                  sizes={
+                    shot.wide ? "(min-width: 760px) 92vw, 100vw" : "(min-width: 760px) 46vw, 100vw"
+                  }
+                />
+                <span class="vh">. {t(caseCopy.enlarge)}</span>
+              </a>
+            )}
+            <figcaption>
+              {t(shot.caption)}
+              {shot.href && (
+                <a class="more" href={shot.href}>
+                  {t(caseCopy.live)}
+                  <span class="vh">
+                    {" "}
+                    : {file.title}, {shot.id}
+                  </span>
+                </a>
+              )}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+
+    <section class="psec" aria-labelledby="results-h">
+      <h2 class="cond" id="results-h">
+        {t(caseCopy.results)}
+      </h2>
+      <ul class="plain">
+        {file.results.map((item) => (
+          <li>{t(item)}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="psec limits" aria-labelledby="limits-h">
+      <h2 class="cond" id="limits-h">
+        {t(caseCopy.limits)}
+      </h2>
+      <ul class="plain">
+        {file.limits.map((item) => (
+          <li>{t(item)}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="psec" aria-labelledby="role-h">
+      <h2 class="cond" id="role-h">
+        {t(caseCopy.role)}
+      </h2>
+      <p>{t(file.role)}</p>
+    </section>
+
+    <section class="psec" aria-labelledby="links-h">
+      <h2 class="cond" id="links-h">
+        {t(caseCopy.links)}
+      </h2>
+      <p class="linkrow">
+        {file.links.map((link) => (
+          <a class="more" href={localHref(lang, link.href)}>
+            {t(link.label)}
+          </a>
+        ))}
+      </p>
+    </section>
+
+    {next && (
+      <nav class="nextcase" aria-label={t(caseCopy.next)}>
+        <a class="more" href={localHref(lang, `/work/${next.slug}/`)}>
+          {t(caseCopy.next)} : {next.title} →
+        </a>
+        <a class="more" href={localHref(lang, "/")}>
+          {t(caseCopy.back)}
+        </a>
+      </nav>
+    )}
+  </main>
+  <Foot lang={lang} />
+
+  <dialog class="lightbox" data-lightbox>
+    <div class="lbar">
+      <p data-lightbox-title></p>
+      <button class="btn" type="button" data-lightbox-close>
+        {t(caseCopy.close)}
+      </button>
+    </div>
+    <div class="scroll">
+      <img alt="" data-lightbox-image />
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import "@/islands/lightbox";
+  import "@/islands/media";
+</script>

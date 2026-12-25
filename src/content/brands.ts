@@ -52,7 +52,7 @@ export const brands: Readonly<Record<string, Brand>> = {
 };
 
 /** The mark and the printed name for a tool as the content files name it. */
-export function brandOf(tool: string): { readonly mark?: Mark; readonly label: string } {
+export function brandOf(tool: string): { readonly mark: Mark | undefined; readonly label: string } {
   const brand = brands[tool];
   const mark = brand?.mark ? marks[brand.mark] : undefined;
   return { mark, label: brand?.label ?? mark?.name ?? tool };

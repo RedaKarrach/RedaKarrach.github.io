@@ -1,0 +1,31 @@
+---
+import { marks } from "@/content/brands";
+
+interface Props {
+  /** Key of `marks` in brands.ts. */
+  id: string;
+  class?: string;
+  /** Empty when the name is printed next to the mark. */
+  alt?: string;
+  /** On the first screen: loaded at once instead of when it scrolls near. */
+  eager?: boolean;
+}
+
+const { id, class: className, alt = "", eager = false } = Astro.props;
+const mark = marks[id];
+const classes = [className, mark?.plate && "plate", mark?.wordmark && "wordmark"]
+  .filter(Boolean)
+  .join(" ");
+---
+
+{mark && (
+  <img
+    class={classes || undefined}
+    src={`/marks/${mark.file}`}
+    width={mark.w}
+    height={mark.h}
+    alt={alt}
+    decoding="async"
+    loading={eager ? "eager" : "lazy"}
+  />
+)}

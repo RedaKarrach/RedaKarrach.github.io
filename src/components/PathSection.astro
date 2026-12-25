@@ -1,0 +1,78 @@
+---
+import { certifications, courses, extras, languages, path, pathCopy } from "@/content";
+import type { Lang } from "@/content/types";
+import { pickFor } from "@/lib/i18n";
+
+/**
+ * Where he is going and where he comes from. A certification is listed only
+ * once it has a link a reader can verify it with.
+ */
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = pickFor(lang);
+const verified = certifications.filter((cert) => cert.verify !== undefined);
+---
+
+<section class="sec wrap" id="path" aria-labelledby="path-h">
+  <h2 class="cond" id="path-h">
+    {t(pathCopy.title)}
+  </h2>
+  <ol class="pathl" role="list">
+    {path.map((entry) => (
+      <li>
+        <p class="when">{entry.period}</p>
+        <div>
+          <h3>{t(entry.title)}</h3>
+          <p class="org">
+            {t(entry.org)}
+            {entry.place && <span class="place"> · {entry.place}</span>}
+          </p>
+          {entry.bullets && (
+            <ul>
+              {entry.bullets.map((bullet) => (
+                <li>{t(bullet)}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="aside2">
+    {verified.length > 0 && (
+      <div>
+        <h3>{t(pathCopy.certs)}</h3>
+        <ul>
+          {verified.map((cert) => (
+            <li>
+              {cert.name}, {cert.year}.{" "}
+              <a class="inl" href={cert.verify}>
+                {t(pathCopy.verify)}
+                <span class="vh"> {cert.name}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+    <div>
+      <h3>{t(pathCopy.also)}</h3>
+      <ul>
+        {extras.map((item) => (
+          <li>{t(item)}</li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h3>{t(pathCopy.courses)}</h3>
+      <p>{t(courses)}</p>
+    </div>
+    <div>
+      <h3>{t(pathCopy.langs)}</h3>
+      <p>{languages.map((item) => t(item)).join(" · ")}</p>
+    </div>
+  </div>
+</section>
