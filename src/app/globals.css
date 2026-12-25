@@ -1295,7 +1295,7 @@ code {
     grid-column: 1 / -1;
   }
 }
-@media (min-width: 1200px) {
+@media (min-width: 1280px) {
   .first {
     display: grid;
     grid-template-columns: 318px minmax(0, 1fr);
@@ -1341,7 +1341,7 @@ code {
  * His path is drawn in red as he moves. What I built stands up on it: an alert
  * at each place he touches, then the bar across the door.
  */
-@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
   .js .replay h2 {
     font-size: clamp(24px, 2.05vw, 32px);
   }
@@ -1489,7 +1489,7 @@ code {
   }
 }
 /* Tablet and reduced motion: the finished map as a still figure above the list. */
-@media (max-width: 1199.98px), (prefers-reduced-motion: reduce) {
+@media (max-width: 1279.98px), (prefers-reduced-motion: reduce) {
   .js .replay .map {
     display: block;
     position: relative;
@@ -1505,15 +1505,15 @@ code {
   position: absolute;
   left: 8%;
   right: 9%;
-  top: 17%;
-  height: 72%;
+  top: 14%;
+  height: 70%;
   transform-style: preserve-3d;
   transform-origin: 50% 50%;
   transform: rotateX(44deg);
 }
 .acct {
   position: absolute;
-  left: 24%;
+  left: 26%;
   right: 0;
   top: 0;
   bottom: 0;
@@ -1570,9 +1570,10 @@ code {
   white-space: nowrap;
   line-height: 1.15;
 }
+/* A name stands up from its bottom edge, so it is in front of the path drawn on the floor. */
 .lab {
-  transform-origin: 50% 0;
-  transform: translate(-50%, 27px) rotateX(-44deg);
+  transform-origin: 50% 100%;
+  transform: translate(-50%, calc(27px + 39%)) rotateX(-44deg);
   text-align: center;
   font-size: 14px;
 }
@@ -1589,10 +1590,30 @@ code {
 .lab code span {
   letter-spacing: -0.18em;
 }
+/* S3 stands on the account's far edge, so its name goes above it, where an alert would stand. */
+.lab.up {
+  transform: translate(-50%, -100%) rotateX(-44deg) translateY(-52px);
+}
+/* The account's name sits inside its bottom-left corner, clear of every place. */
 .lab.acc {
-  transform-origin: 100% 100%;
-  transform: translate(-100%, calc(-100% - 6px)) rotateX(-44deg);
-  text-align: right;
+  transform-origin: 0 100%;
+  transform: translate(10px, calc(-100% - 8px)) rotateX(-44deg);
+  text-align: left;
+  width: 7.4em;
+  white-space: normal;
+}
+/* A name hides the stretch of path or outline that runs behind it. */
+.lab strong {
+  display: table;
+  margin-inline: auto;
+}
+.lab.acc strong {
+  margin-inline: 0;
+}
+.lab strong,
+.lab > span:not(.kws),
+.lab code {
+  background: var(--ground);
 }
 .flag {
   transform-origin: 50% 100%;
@@ -1733,6 +1754,13 @@ code {
   }
   .js .replay .lab strong {
     font-size: 14.5px;
+    margin-inline: auto 0;
+  }
+  .js .replay .lab.side strong {
+    margin-inline: auto;
+  }
+  .js .replay .lab.acc strong {
+    margin-inline: 0;
   }
   .js .replay .lab.side {
     transform: translate(-50%, 32px);
@@ -1744,6 +1772,8 @@ code {
     bottom: 6px;
     transform: none;
     text-align: left;
+    width: auto;
+    white-space: nowrap;
   }
   .js .replay .flag {
     transform-origin: 0 50%;
@@ -1779,11 +1809,11 @@ code {
 
 /* Where each place sits on the map: across on a laptop, top to bottom on a phone. */
 .at-k {
-  --x: 6;
+  --x: 8;
   --y: 50;
 }
 .at-g {
-  --x: 25;
+  --x: 26;
   --y: 50;
 }
 .at-sts {
@@ -1792,23 +1822,23 @@ code {
 }
 .at-s3 {
   --x: 57;
-  --y: 9;
+  --y: 3;
 }
 .at-iam {
-  --x: 66;
+  --x: 65;
   --y: 50;
 }
 .at-ec2 {
-  --x: 57;
-  --y: 91;
+  --x: 62;
+  --y: 100;
 }
 .at-pol {
-  --x: 90;
+  --x: 88;
   --y: 50;
 }
 .at-acc {
-  --x: 100;
-  --y: 0;
+  --x: 26;
+  --y: 100;
 }
 .pt {
   position: absolute;

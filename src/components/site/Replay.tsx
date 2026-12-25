@@ -90,7 +90,7 @@ function ReplayMap({ tl }: { readonly tl: (l: L) => string }): JSX.Element {
           <strong>STS</strong>
           <span>{tl(copy.sts)}</span>
         </p>
-        <p className="lab side at-s3">
+        <p className="lab side up at-s3">
           <strong>S3</strong>
           <span>{tl(copy.s3)}</span>
         </p>

@@ -96,7 +96,7 @@ export const replayCopy = {
     en: "Steps 1 to 3 come from the attack rounds, when the automatic response was switched off so we could watch the intruder for longer. Steps 4 and 5 are the response round. Account, user and key identifiers are masked.",
   },
   map: {
-    account: { fr: "Le compte AWS du lab", en: "The lab's AWS account" },
+    account: { fr: "Compte AWS du lab", en: "Lab AWS account" },
     sts: { fr: "qui suis-je ?", en: "who am I?" },
     s3: { fr: "stockage", en: "storage" },
     iam: { fr: "utilisateurs", en: "users" },

@@ -25,7 +25,7 @@ export interface ReplayEngine {
 
 export const LAST_STEP = 5;
 
-const SPATIAL_QUERY = "(min-width: 1200px) and (prefers-reduced-motion: no-preference)";
+const SPATIAL_QUERY = "(min-width: 1280px) and (prefers-reduced-motion: no-preference)";
 const PHONE_QUERY = "(max-width: 759.98px)";
 
 const ARRIVE_DELAY_MS = 500;
