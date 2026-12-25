@@ -1,0 +1,81 @@
+{
+  "kali": { "name": "Kali Linux", "file": "kali.svg", "w": 451, "h": 367 },
+  "wazuh": { "name": "Wazuh", "file": "wazuh-on-dark.svg", "w": 820, "h": 213, "wordmark": true },
+  "wazuh-light": {
+    "name": "Wazuh",
+    "file": "wazuh-on-light.svg",
+    "w": 305,
+    "h": 73,
+    "wordmark": true
+  },
+  "python": { "name": "Python", "file": "python.svg", "w": 111, "h": 135 },
+  "github": { "name": "GitHub Actions", "file": "github-on-dark.svg", "w": 98, "h": 96 },
+  "huggingface": { "name": "Hugging Face", "file": "huggingface.svg", "w": 256, "h": 256 },
+  "duckdb": { "name": "DuckDB", "file": "duckdb-on-dark.svg", "w": 500, "h": 500 },
+  "mcp": { "name": "MCP", "file": "mcp.svg", "w": 180, "h": 180 },
+  "shuffle": { "name": "Shuffle", "file": "shuffle.svg", "w": 22, "h": 22 },
+  "thehive": {
+    "name": "TheHive",
+    "file": "thehive-on-dark.svg",
+    "w": 100,
+    "h": 36,
+    "wordmark": true
+  },
+  "thehive-light": {
+    "name": "TheHive",
+    "file": "thehive-on-light.svg",
+    "w": 624,
+    "h": 200,
+    "wordmark": true
+  },
+  "cortex": {
+    "name": "Cortex",
+    "file": "cortex.svg",
+    "w": 232,
+    "h": 54,
+    "wordmark": true,
+    "plate": true
+  },
+  "scapy": { "name": "Scapy", "file": "scapy.png", "w": 234, "h": 256 },
+  "react": { "name": "React", "file": "react-on-dark.svg", "w": 569, "h": 512 },
+  "aws-s3": { "name": "Amazon S3", "file": "aws-s3.svg", "w": 80, "h": 80, "diagramOnly": true },
+  "aws-iam": { "name": "AWS IAM", "file": "aws-iam.svg", "w": 80, "h": 80, "diagramOnly": true },
+  "aws-ec2": { "name": "Amazon EC2", "file": "aws-ec2.svg", "w": 80, "h": 80, "diagramOnly": true },
+  "aws-cloudtrail": {
+    "name": "AWS CloudTrail",
+    "file": "aws-cloudtrail.svg",
+    "w": 80,
+    "h": 80,
+    "diagramOnly": true
+  },
+  "aws-eventbridge": {
+    "name": "Amazon EventBridge",
+    "file": "aws-eventbridge.svg",
+    "w": 80,
+    "h": 80,
+    "diagramOnly": true
+  },
+  "aws-lambda": {
+    "name": "AWS Lambda",
+    "file": "aws-lambda.svg",
+    "w": 80,
+    "h": 80,
+    "diagramOnly": true
+  },
+  "aws-sts": {
+    "name": "AWS STS",
+    "file": "aws-sts.svg",
+    "w": 48,
+    "h": 48,
+    "plate": true,
+    "diagramOnly": true
+  },
+  "aws-iam-permissions": {
+    "name": "IAM permissions",
+    "file": "aws-iam-permissions.svg",
+    "w": 48,
+    "h": 48,
+    "plate": true,
+    "diagramOnly": true
+  }
+}

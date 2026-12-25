@@ -1,0 +1,596 @@
+[
+  {
+    "slug": "aws",
+    "tool": "Amazon Web Services",
+    "files": [
+      {
+        "file": "aws-on-dark.svg",
+        "variant": "on-dark",
+        "width": 40,
+        "height": 40,
+        "format": "svg",
+        "bytes": 6369,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Group-Icons_07312026/AWS-Cloud-logo_32_Dark.svg"
+      },
+      {
+        "file": "aws-on-light.svg",
+        "variant": "on-light",
+        "width": 40,
+        "height": 40,
+        "format": "svg",
+        "bytes": 6364,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Group-Icons_07312026/AWS-Cloud-logo_32_Dark.svg | https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg",
+    "usageUrl": "https://aws.amazon.com/trademark-guidelines/",
+    "usageSummary": "AWS Trademark Guidelines section 13: third-party fair use must be \"plain text only (no logos)\", and logo licences are limited to customers/partners for specific logos (e.g. Powered by AWS), so showing the AWS logo beside the name as a \"uses it\" badge appears NOT permitted; the same artwork inside an architecture diagram is permitted by the Architecture Icons page.",
+    "allowed": false,
+    "notes": "This is the \"AWS Cloud logo\" group icon from the official Architecture Icons package (40x40, logo inside its own square). on-dark = AWS-Cloud-logo_32_Dark.svg (white square, squid-ink logo, AWS dark-theme diagram variant); on-light = AWS-Cloud-logo_32.svg (squid-ink #242F3E square, white logo). Both carry their own background square, so no plate needed. No bare transparent smile logo is shipped in the package. awslabs/aws-icons-for-plantuml source/official now only holds a .gitignore, so the package zip linked from aws.amazon.com/architecture/icons was used."
+  },
+  {
+    "slug": "aws-s3",
+    "tool": "Amazon Simple Storage Service (S3)",
+    "files": [
+      {
+        "file": "aws-s3.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 2010,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Storage/64/Arch_Amazon-Simple-Storage-Service_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-iam",
+    "tool": "AWS Identity and Access Management (IAM)",
+    "files": [
+      {
+        "file": "aws-iam.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 2027,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Security-Identity/64/Arch_AWS-Identity-and-Access-Management_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-ec2",
+    "tool": "Amazon EC2",
+    "files": [
+      {
+        "file": "aws-ec2.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 1969,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_Amazon-EC2_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-cloudtrail",
+    "tool": "AWS CloudTrail",
+    "files": [
+      {
+        "file": "aws-cloudtrail.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 2294,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudTrail_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Management-Tools/64/Arch_AWS-CloudTrail_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-eventbridge",
+    "tool": "Amazon EventBridge",
+    "files": [
+      {
+        "file": "aws-eventbridge.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 4013,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-EventBridge_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Application-Integration/64/Arch_Amazon-EventBridge_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-lambda",
+    "tool": "AWS Lambda",
+    "files": [
+      {
+        "file": "aws-lambda.svg",
+        "variant": "default",
+        "width": 80,
+        "height": 80,
+        "format": "svg",
+        "bytes": 1810,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Architecture-Service-Icons_07312026/Arch_Compute/64/Arch_AWS-Lambda_64.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 64 px service icon (coloured square with white glyph, own background; works on dark and light). Only one variant exists."
+  },
+  {
+    "slug": "aws-sts",
+    "tool": "AWS STS (IAM resource icon)",
+    "files": [
+      {
+        "file": "aws-sts.svg",
+        "variant": "default",
+        "width": 48,
+        "height": 48,
+        "format": "svg",
+        "bytes": 2374,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_AWS-STS_48.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_AWS-STS_48.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 48 px resource icon, red #DD344C line art on transparent. The current package (07312026) ships a single variant per resource icon (no separate light/dark sets). Readable on near-black (about 4:1) and on near-white, but it disappears on the red #ff4757 fill; use a white plate there."
+  },
+  {
+    "slug": "aws-iam-permissions",
+    "tool": "IAM Permissions (IAM resource icon)",
+    "files": [
+      {
+        "file": "aws-iam-permissions.svg",
+        "variant": "default",
+        "width": 48,
+        "height": 48,
+        "format": "svg",
+        "bytes": 1689,
+        "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_Permissions_48.svg"
+      }
+    ],
+    "plate": true,
+    "source": "https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip :: Resource-Icons_07312026/Res_Security-Identity/Res_AWS-Identity-Access-Management_Permissions_48.svg",
+    "usageUrl": "https://aws.amazon.com/architecture/icons/",
+    "usageSummary": "AWS lets customers and partners use these icon assets to build architecture diagrams (and in whitepapers, presentations, data sheets, posters); the AWS Trademark Guidelines otherwise require the images unaltered and say third-party fair use is plain text only, so use inside an architecture diagram is covered but a standalone \"uses it\" badge is not clearly covered.",
+    "allowed": "unclear",
+    "notes": "Official 48 px resource icon, red #DD344C line art on transparent; this is the only variant in the current package (it is the one AWS draws for light diagram backgrounds), plate set true as requested. Same artwork style as aws-sts."
+  },
+  {
+    "slug": "kali",
+    "tool": "Kali Linux",
+    "files": [
+      {
+        "file": "kali.svg",
+        "variant": "default",
+        "width": 451.14,
+        "height": 367.25,
+        "format": "svg",
+        "bytes": 14840,
+        "source": "https://www.kali.org/images/kali-dragon-icon.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://www.kali.org/images/kali-dragon-icon.svg",
+    "usageUrl": "https://www.kali.org/docs/policy/trademark/",
+    "usageSummary": "OffSec encourages use of the marks when they identify OffSec/Kali products, unmodified and not combined with other marks, with a \"KALI LINUX is a trademark of OffSec\" statement; no domain-name or commercial merchandise use.",
+    "allowed": true,
+    "notes": "Blue gradient dragon with built-in glow filter; viewBox only (no width/height attributes)."
+  },
+  {
+    "slug": "wazuh",
+    "tool": "Wazuh",
+    "files": [
+      {
+        "file": "wazuh-on-dark.svg",
+        "variant": "on-dark",
+        "width": 820.1,
+        "height": 212.9,
+        "format": "svg",
+        "bytes": 1973,
+        "source": "https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/plugins/main/public/assets/images/themes/dark/logo.svg"
+      },
+      {
+        "file": "wazuh-on-light.svg",
+        "variant": "on-light",
+        "width": 305,
+        "height": 72.7,
+        "format": "svg",
+        "bytes": 1668,
+        "source": "https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/plugins/main/public/assets/images/themes/light/logo.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/plugins/main/public/assets/images/themes/dark/logo.svg | https://raw.githubusercontent.com/wazuh/wazuh-dashboard-plugins/main/plugins/main/public/assets/images/themes/light/logo.svg",
+    "usageUrl": "https://wazuh.com/legal-resources/trademark-policy/",
+    "usageSummary": "Wazuh Trademark and Brand Policy 2.2: you may use the branding material without consent to identify Wazuh on your website, blog or presentations if unmodified, not deceptive and not confusing; not in your own logo and not in advertising/promotional material without approval.",
+    "allowed": true,
+    "notes": "Wordmark. on-dark = dashboard dark-theme logo (white letters, blue dot); on-light = light-theme logo (black letters, blue dot). Policy PDF: https://wazuh.com/docs/legal-resources/Trademark_and_Brand_Policy_December_2026.pdf The two files are separate exports with different viewBoxes (820.1x212.9 vs 305x72.7)."
+  },
+  {
+    "slug": "python",
+    "tool": "Python",
+    "files": [
+      {
+        "file": "python.svg",
+        "variant": "default",
+        "width": 83.371017,
+        "height": 101.00108,
+        "format": "svg",
+        "bytes": 9605,
+        "source": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://s3.dualstack.us-east-2.amazonaws.com/pythondotorg-assets/media/files/python-logo-only.svg",
+    "usageUrl": "https://www.python.org/psf/trademarks/",
+    "usageSummary": "PSF policy allows the unaltered PSF-provided logos on websites without prior permission to state truthfully that something is written in or uses Python; no altered logos and no implied PSF endorsement.",
+    "allowed": true,
+    "notes": "The hinted /static/community_logos/python-logo-only.svg now returns 404; this is the \"logo only\" SVG currently linked from https://www.python.org/community/logos/ (PSF-owned asset bucket). Size is declared in pt (83.371017pt x 101.00108pt, about 111 x 135 px), no viewBox attribute."
+  },
+  {
+    "slug": "claude",
+    "tool": "Claude (Anthropic)",
+    "files": [
+      {
+        "file": "claude.svg",
+        "variant": "default",
+        "width": 94,
+        "height": 94,
+        "format": "svg",
+        "bytes": 2580,
+        "source": "https://assets.claude.com/ae59ca4ca194dac9c9dc3bc78c5829468cb0e8af.zip :: Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://assets.claude.com/ae59ca4ca194dac9c9dc3bc78c5829468cb0e8af.zip :: Anthropic media resources/Anthropic logos/Claude logos/3 Claude Spark/SVG/Claude Spark - Clay.svg",
+    "usageUrl": "https://www.anthropic.com/legal/trademark-guidelines",
+    "usageSummary": "Anthropic trademark guidelines: its logos may be used \"only as specifically permitted by us and only in materials we approve beforehand\", and never to imply affiliation or endorsement; so an unapproved \"uses it\" logo appears NOT permitted (plain-text name is the safe option).",
+    "allowed": false,
+    "notes": "\"Claude Spark - Clay\" from the official press kit zip (https://www.anthropic.com/press-kit redirects to the zip). Clay #D97757, transparent; single colourway, works on dark and light. Same spark mark as https://claude.ai/favicon.svg (that one is a 248x248 export; the press-kit file was preferred)."
+  },
+  {
+    "slug": "duckdb",
+    "tool": "DuckDB",
+    "files": [
+      {
+        "file": "duckdb-on-dark.svg",
+        "variant": "on-dark",
+        "width": 500,
+        "height": 500,
+        "format": "svg",
+        "bytes": 1111,
+        "source": "https://duckdb.org/design/duckdb.zip :: duckdb/DuckDB_icon-darkmode.svg"
+      },
+      {
+        "file": "duckdb-on-light.svg",
+        "variant": "on-light",
+        "width": 500,
+        "height": 500,
+        "format": "svg",
+        "bytes": 1111,
+        "source": "https://duckdb.org/design/duckdb.zip :: duckdb/DuckDB_icon-lightmode.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://duckdb.org/design/duckdb.zip :: duckdb/DuckDB_icon-darkmode.svg | https://duckdb.org/design/duckdb.zip :: duckdb/DuckDB_icon-lightmode.svg",
+    "usageUrl": "https://duckdb.org/trademark_guidelines",
+    "usageSummary": "DuckDB Foundation: plain-text factual references need no permission, but that exemption excludes logos; logos may not be altered, combined with other logos, or placed to suggest partnership/endorsement, and promotional uses need written approval.",
+    "allowed": "unclear",
+    "notes": "Icon-only mark from the official logo package on https://duckdb.org/design/ (\"use only the provided assets without modifications\"). on-dark = DuckDB_icon-darkmode.svg (yellow disc), on-light = DuckDB_icon-lightmode.svg (black disc). A row of tool logos could be read as \"combined with other logos\"; ask the Foundation or use text if strict."
+  },
+  {
+    "slug": "github",
+    "tool": "GitHub (label: GitHub Actions)",
+    "files": [
+      {
+        "file": "github-on-dark.svg",
+        "variant": "on-dark",
+        "width": 98,
+        "height": 96,
+        "format": "svg",
+        "bytes": 1559,
+        "source": "https://brand.github.com/GitHub_Logos.zip :: GitHub Logos/SVG/GitHub_Invertocat_White.svg"
+      },
+      {
+        "file": "github-on-light.svg",
+        "variant": "on-light",
+        "width": 98,
+        "height": 96,
+        "format": "svg",
+        "bytes": 1559,
+        "source": "https://brand.github.com/GitHub_Logos.zip :: GitHub Logos/SVG/GitHub_Invertocat_Black.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://brand.github.com/GitHub_Logos.zip :: GitHub Logos/SVG/GitHub_Invertocat_White.svg | https://brand.github.com/GitHub_Logos.zip :: GitHub Logos/SVG/GitHub_Invertocat_Black.svg",
+    "usageUrl": "https://brand.github.com/foundations/logo",
+    "usageSummary": "GitHub allows a permitted logo (Invertocat) to link to GitHub or to show that your project integrates with GitHub, unmodified, only in black or white, and less prominent than your own name/logo; no implied endorsement and not as your own logo.",
+    "allowed": true,
+    "notes": "Invertocat from the official GitHub_Logos.zip. on-dark = White, on-light = Black (non-clearspace 98x96 versions; clearspace 128x128 versions also exist in the zip). It is the GitHub mark, not a dedicated GitHub Actions logo. Policy pointer: https://docs.github.com/en/site-policy/other-site-policies/github-logo-policy"
+  },
+  {
+    "slug": "mcp",
+    "tool": "Model Context Protocol",
+    "files": [
+      {
+        "file": "mcp-on-dark.svg",
+        "variant": "on-dark",
+        "width": 1338,
+        "height": 195,
+        "format": "svg",
+        "bytes": 16772,
+        "source": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/logo/dark.svg"
+      },
+      {
+        "file": "mcp-on-light.svg",
+        "variant": "on-light",
+        "width": 1338,
+        "height": 195,
+        "format": "svg",
+        "bytes": 16772,
+        "source": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/logo/light.svg"
+      },
+      {
+        "file": "mcp.svg",
+        "variant": "default",
+        "width": 180,
+        "height": 180,
+        "format": "svg",
+        "bytes": 1095,
+        "source": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/favicon.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/logo/dark.svg | https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/logo/light.svg | https://raw.githubusercontent.com/modelcontextprotocol/modelcontextprotocol/main/docs/favicon.svg",
+    "usageUrl": "https://lfprojects.org/policies/trademark-policy/",
+    "usageSummary": "LF Projects policy: logos must be the official unaltered versions and may be used as a link to the project home page; using a project logo on websites or marketing material to promote your own product or service needs written permission.",
+    "allowed": "unclear",
+    "notes": "MCP is \"a Series of LF Projects, LLC\"; its site footer points to lfprojects.org for trademark policy. on-dark / on-light are the official wide wordmarks (mark + \"Model Context Protocol\" text, 1338x195: white for dark grounds, black for light grounds). mcp.svg (variant default) is the docs favicon: white mark on a black rounded square (180x180), usable as a compact icon on any ground. Safest use: make the logo a link to https://modelcontextprotocol.io."
+  },
+  {
+    "slug": "huggingface",
+    "tool": "Hugging Face",
+    "files": [
+      {
+        "file": "huggingface.svg",
+        "variant": "default",
+        "width": 256,
+        "height": 256,
+        "format": "svg",
+        "bytes": 35286,
+        "source": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://huggingface.co/datasets/huggingface/brand-assets/resolve/main/hf-logo.svg",
+    "usageUrl": "https://huggingface.co/brand",
+    "usageSummary": "The brand page offers the official assets \"to use in your projects\" and publishes no further restrictions on that page; use unmodified.",
+    "allowed": true,
+    "notes": "hf-logo.svg linked from the brand page (256x256, full colour, transparent). Single colour variant; reads on dark and light."
+  },
+  {
+    "slug": "ollama",
+    "tool": "Ollama",
+    "files": [
+      {
+        "file": "ollama-on-dark.svg",
+        "variant": "on-dark",
+        "width": 10,
+        "height": 12,
+        "format": "svg",
+        "bytes": 6672,
+        "source": "https://raw.githubusercontent.com/ollama/ollama/main/docs/favicon.svg"
+      },
+      {
+        "file": "ollama-on-light.svg",
+        "variant": "on-light",
+        "width": 28,
+        "height": 28,
+        "format": "svg",
+        "bytes": 6820,
+        "source": "https://raw.githubusercontent.com/ollama/ollama/main/docs/favicon-dark.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/ollama/ollama/main/docs/favicon.svg | https://raw.githubusercontent.com/ollama/ollama/main/docs/favicon-dark.svg",
+    "usageUrl": "https://ollama.com/terms",
+    "usageSummary": "No logo/brand guideline page found; the Terms of Service say Ollama keeps all rights in its trademarks and \"These Terms do not grant you any rights to use our branding without permission\", so logo use appears to need permission.",
+    "allowed": false,
+    "notes": "Vector llama mark from the owner repo docs (Mintlify favicons). on-dark = docs/favicon.svg (white fill, viewBox 10x12); on-light = docs/favicon-dark.svg (black fill, viewBox 28x28). ollama.com/public/ollama.png (181x256, black only) also exists but was not needed."
+  },
+  {
+    "slug": "docker",
+    "tool": "Docker",
+    "files": [
+      {
+        "file": "docker-on-dark.svg",
+        "variant": "on-dark",
+        "width": 1251.74,
+        "height": 754.66,
+        "format": "svg",
+        "bytes": 639,
+        "source": "https://www.docker.com/static/docker-logos-26.zip :: symbol-zero.svg"
+      },
+      {
+        "file": "docker-on-light.svg",
+        "variant": "on-light",
+        "width": 1251.74,
+        "height": 754.67,
+        "format": "svg",
+        "bytes": 633,
+        "source": "https://www.docker.com/static/docker-logos-26.zip :: symbol-ether.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://www.docker.com/static/docker-logos-26.zip :: symbol-zero.svg | https://www.docker.com/static/docker-logos-26.zip :: symbol-ether.svg",
+    "usageUrl": "https://www.docker.com/legal/trademark-guidelines/",
+    "usageSummary": "Docker Trademark Guidelines: only the word marks (explicitly \"not logo marks\") may be used informationally to refer to Docker; logos including the whale need authorization/prior written approval, so a \"uses it\" logo appears NOT permitted without asking.",
+    "allowed": false,
+    "notes": "Current official symbol (whale/container mark of the 2026 brand) from the logo kit on https://www.docker.com/company/newsroom/media-resources/. on-dark = symbol-zero.svg (#FFFDFA, approved \"Zero on Ether/Ink\" colourway); on-light = symbol-ether.svg (#101010). A third near-white colourway symbol-canvas.svg (#F5F2EE) exists. The older blue Moby whale is no longer in the official kit. viewBox only, no width/height. Brand page: minimum 24 px tall, clear space 0.5x symbol width, colours exactly as provided."
+  },
+  {
+    "slug": "shuffle",
+    "tool": "Shuffle (SOAR)",
+    "files": [
+      {
+        "file": "shuffle.svg",
+        "variant": "default",
+        "width": 22,
+        "height": 22,
+        "format": "svg",
+        "bytes": 459,
+        "source": "https://raw.githubusercontent.com/Shuffle/Shuffle/main/frontend/public/images/icons/shuffleLogo.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/Shuffle/Shuffle/main/frontend/public/images/icons/shuffleLogo.svg",
+    "usageUrl": null,
+    "usageSummary": "No logo or trademark usage page found on shuffler.io or in the Shuffle/Shuffle repo (terms of service at https://shuffler.io/docs/terms_of_service do not address logo use).",
+    "allowed": "unclear",
+    "notes": "Orange #FF8444 mark from the owner repo frontend (22x22, transparent, full-bleed). The repo also has frontend/public/images/Shuffle_logo.png (540x540, white mark on orange rounded square) if a tile is preferred."
+  },
+  {
+    "slug": "thehive",
+    "tool": "TheHive",
+    "files": [
+      {
+        "file": "thehive-on-dark.svg",
+        "variant": "on-dark",
+        "width": 100,
+        "height": 36,
+        "format": "svg",
+        "bytes": 2802,
+        "source": "https://raw.githubusercontent.com/TheHive-Project/TheHive/main/frontend/app/images/logo.white.svg"
+      },
+      {
+        "file": "thehive-on-light.svg",
+        "variant": "on-light",
+        "width": 624,
+        "height": 200,
+        "format": "svg",
+        "bytes": 3074,
+        "source": "https://raw.githubusercontent.com/TheHive-Project/TheHive/main/frontend/app/images/logo.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/TheHive-Project/TheHive/main/frontend/app/images/logo.white.svg | https://raw.githubusercontent.com/TheHive-Project/TheHive/main/frontend/app/images/logo.svg",
+    "usageUrl": null,
+    "usageSummary": "No logo or trademark usage page found (checked strangebee.com legal page and the TheHive-Project/TheHive repo; AGPL licence does not cover the logo).",
+    "allowed": "unclear",
+    "notes": "Wordmark with bee from the owner repo frontend. on-dark = logo.white.svg (white + yellow), on-light = logo.svg (navy + yellow). This is the TheHive-Project (TheHive 4) artwork; TheHive 5 is now a StrangeBee product. The two files are separate exports with different viewBoxes (100x36 vs 624x200, different padding), so they do not overlay pixel-for-pixel."
+  },
+  {
+    "slug": "cortex",
+    "tool": "Cortex",
+    "files": [
+      {
+        "file": "cortex.svg",
+        "variant": "default",
+        "width": 231.96,
+        "height": 54.09,
+        "format": "svg",
+        "bytes": 1671,
+        "source": "https://raw.githubusercontent.com/TheHive-Project/Cortex/master/www/src/assets/images/logo-dark.svg"
+      }
+    ],
+    "plate": true,
+    "source": "https://raw.githubusercontent.com/TheHive-Project/Cortex/master/www/src/assets/images/logo-dark.svg",
+    "usageUrl": null,
+    "usageSummary": "No logo or trademark usage page found (TheHive-Project/Cortex repo and strangebee.com checked).",
+    "allowed": "unclear",
+    "notes": "Wordmark from the owner repo (www/src/assets/images/logo-dark.svg): navy #151532 letters with a teal \"o\", unreadable on near-black, so plate true. No for-dark-background variant is published (images/cortex-logo.png and logo-small.svg also use navy text). viewBox only."
+  },
+  {
+    "slug": "scapy",
+    "tool": "Scapy",
+    "files": [
+      {
+        "file": "scapy.png",
+        "variant": "default",
+        "width": 234,
+        "height": 256,
+        "format": "png",
+        "bytes": 19130,
+        "source": "https://raw.githubusercontent.com/secdev/scapy/master/doc/scapy_logo.png"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/secdev/scapy/master/doc/scapy_logo.png",
+    "usageUrl": null,
+    "usageSummary": "No logo or trademark usage page found (scapy.net and secdev/scapy checked; the repo is GPL-2.0 and says nothing specific about the logo).",
+    "allowed": "unclear",
+    "notes": "Only a PNG is published. Original doc/scapy_logo.png is 595x651 RGBA; resized proportionally with sharp to 256 px high (234x256), transparency kept, artwork unchanged. Green mark and green \"scapy\" text; reads on dark and light."
+  },
+  {
+    "slug": "react",
+    "tool": "React",
+    "files": [
+      {
+        "file": "react-on-dark.svg",
+        "variant": "on-dark",
+        "width": 569,
+        "height": 512,
+        "format": "svg",
+        "bytes": 6772,
+        "source": "https://raw.githubusercontent.com/reactjs/react.dev/main/public/images/brand/logo_dark.svg"
+      },
+      {
+        "file": "react-on-light.svg",
+        "variant": "on-light",
+        "width": 569,
+        "height": 512,
+        "format": "svg",
+        "bytes": 6644,
+        "source": "https://raw.githubusercontent.com/reactjs/react.dev/main/public/images/brand/logo_light.svg"
+      }
+    ],
+    "plate": false,
+    "source": "https://raw.githubusercontent.com/reactjs/react.dev/main/public/images/brand/logo_dark.svg | https://raw.githubusercontent.com/reactjs/react.dev/main/public/images/brand/logo_light.svg",
+    "usageUrl": "https://lfprojects.org/policies/trademark-policy/",
+    "usageSummary": "LF Projects policy: logos must be the official unaltered versions and may be used as a link to the project home page; using a project logo on websites or marketing material to promote your own product or service needs written permission.",
+    "allowed": "unclear",
+    "notes": "React is now \"a Series of LF Projects, LLC\" (react.dev footer), so the LF Projects trademark policy applies. on-dark = logo_dark.svg (#58C4DC), on-light = logo_light.svg (#087EA4), both from react.dev public/images/brand. Safest use: make the logo a link to https://react.dev."
+  }
+]
