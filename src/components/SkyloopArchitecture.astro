@@ -1,0 +1,389 @@
+---
+import { marks } from "@/content/brands";
+import type { Lang } from "@/content/types";
+
+/**
+ * SkyLoop's architecture, drawn for wide screens: the intruder on the left,
+ * the lab's AWS account in the middle, the defense on the right. Red lines
+ * are what the intruder does, blue lines are what the defense reads and does.
+ *
+ * The drawing is hidden from screen readers and from narrow screens. The list
+ * that follows it on the case page says the same thing in words and is what
+ * those readers get.
+ */
+interface Props {
+  lang: Lang;
+}
+
+/** Lines of text, already cut to fit their box in each language. */
+interface Lines {
+  readonly fr: readonly string[];
+  readonly en: readonly string[];
+}
+
+interface Node {
+  readonly mark: string;
+  readonly title: string;
+  readonly sub: Lines;
+}
+
+const { lang } = Astro.props;
+const pick = (lines: Lines): readonly string[] => lines[lang];
+const file = (id: string): string => `/marks/${marks[id]?.file ?? ""}`;
+
+const ZONE = {
+  intruder: { fr: ["L'intrus : mon coéquipier"], en: ["The intruder: my teammate"] },
+  account: { fr: ["Compte AWS du lab"], en: ["The lab's AWS account"] },
+  defense: { fr: ["La défense : mon travail"], en: ["The defense: my work"] },
+  soc: { fr: ["Poste SOC, en local"], en: ["SOC laptop, local"] },
+} satisfies Record<string, Lines>;
+
+const KALI = {
+  title: { fr: ["L'intrus, depuis Kali"], en: ["The intruder, from Kali"] },
+  sub: {
+    fr: ["À la main, sur notre", "compte uniquement."],
+    en: ["By hand, against our", "own account only."],
+  },
+} satisfies Record<string, Lines>;
+
+const KEY = {
+  title: { fr: ["Une clé IAM fuitée"], en: ["A leaked IAM key"] },
+  sub: {
+    fr: ["Brèche supposée : la clé", "est remise à l'intrus."],
+    en: ["Assumed breach: the key", "is handed to the intruder."],
+  },
+} satisfies Record<string, Lines>;
+
+/** The account's four parts, top to bottom. */
+const ACCOUNT: readonly Node[] = [
+  {
+    mark: "aws-ec2",
+    title: "EC2 · PacketNest",
+    sub: {
+      fr: ["L'application visée.", "IMDSv2 exigé, pas de SSH."],
+      en: ["The target app.", "IMDSv2 required, no SSH."],
+    },
+  },
+  {
+    mark: "aws-s3",
+    title: "S3",
+    sub: {
+      fr: ["Les captures des clients.", "Accès public bloqué."],
+      en: ["The clients' captures.", "Public access blocked."],
+    },
+  },
+  {
+    mark: "aws-cloudtrail",
+    title: "CloudTrail",
+    sub: {
+      fr: ["Chaque appel à l'API AWS", "est journalisé."],
+      en: ["Every call to the AWS API", "is logged."],
+    },
+  },
+  {
+    mark: "aws-iam",
+    title: "IAM · Secrets Manager",
+    sub: {
+      fr: ["Utilisateurs, clés, rôle du", "serveur, secret de la base."],
+      en: ["Users, keys, the server's", "role, the database secret."],
+    },
+  },
+];
+
+const WAZUH = {
+  fr: ["Mes règles, mappées sur ATT&CK."],
+  en: ["My rules, mapped to ATT&CK."],
+} satisfies Lines;
+
+const AGENTS = {
+  title: { fr: ["Deux agents IA (API Claude)"], en: ["Two AI agents (Claude API)"] },
+  sub: {
+    fr: ["Tri et corrélation.", "Conseil uniquement :", "aucun outil pour agir."],
+    en: ["Triage and correlation.", "Advisory only:", "no tool that can act."],
+  },
+} satisfies Record<string, Lines>;
+
+const ANALYST = {
+  title: { fr: ["L'analyste"], en: ["The analyst"] },
+  sub: { fr: ["Lit le rapport et décide."], en: ["Reads the report and decides."] },
+} satisfies Record<string, Lines>;
+
+const RESPONSE = {
+  title: { fr: ["Réponse automatique"], en: ["Automatic response"] },
+  sub: {
+    fr: [
+      "Dans le compte AWS : EventBridge",
+      "déclenche une Lambda qui désactive",
+      "les clés de l'utilisateur surveillé.",
+    ],
+    en: [
+      "In the AWS account: EventBridge",
+      "triggers a Lambda that disables",
+      "every key of the watched user.",
+    ],
+  },
+} satisfies Record<string, Lines>;
+
+/** What each line carries. */
+const FLOW = {
+  web: { fr: ["failles web"], en: ["web flaws"] },
+  creds: { fr: ["identifiants", "du rôle"], en: ["role", "credentials"] },
+  api: { fr: ["appels à", "l'API AWS"], en: ["calls to", "the AWS API"] },
+  logs: { fr: ["journaux du serveur"], en: ["server logs"] },
+  trail: { fr: ["lu depuis S3"], en: ["read from S3"] },
+  live: { fr: ["en temps réel"], en: ["in real time"] },
+  cut: { fr: ["clés désactivées"], en: ["keys disabled"] },
+} satisfies Record<string, Lines>;
+
+/** Geometry, in the drawing's own units (the viewBox is 1200 wide). */
+const NODE_X = 360;
+const NODE_W = 340;
+const NODE_H = 88;
+const NODE_TOP = 56;
+const NODE_STEP = 104;
+const LINE_H = 19;
+const nodeY = (index: number): number => NODE_TOP + index * NODE_STEP;
+---
+
+<svg
+  class="arch"
+  viewBox="0 0 1200 510"
+  width="1200"
+  height="510"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <marker
+      id="arch-red"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path class="hr" d="M0 0 10 5 0 10z"></path>
+    </marker>
+    <marker
+      id="arch-blue"
+      viewBox="0 0 10 10"
+      refX="9"
+      refY="5"
+      markerWidth="7"
+      markerHeight="7"
+      orient="auto-start-reverse"
+    >
+      <path class="hb" d="M0 0 10 5 0 10z"></path>
+    </marker>
+  </defs>
+
+  <text class="zt r" x="0" y="26">
+    {pick(ZONE.intruder)[0]}
+  </text>
+  <text class="zt" x="344" y="26">
+    {pick(ZONE.account)[0]}
+  </text>
+  <text class="zt b" x="896" y="26">
+    {pick(ZONE.defense)[0]}
+  </text>
+
+  <!-- The intruder -->
+  <rect class="fr" x="0" y="56" width="220" height="140"></rect>
+  <image href={file("kali")} x="16" y="70" width="54" height="44" />
+  <text class="t d" x="16" y="142">
+    {pick(KALI.title)[0]}
+  </text>
+  {pick(KALI.sub).map((line, index) => (
+    <text class="s d" x="16" y={164 + index * LINE_H}>
+      {line}
+    </text>
+  ))}
+
+  <rect class="fr" x="0" y="368" width="220" height="88"></rect>
+  <text class="t d" x="16" y="398">
+    {pick(KEY.title)[0]}
+  </text>
+  {pick(KEY.sub).map((line, index) => (
+    <text class="s d" x="16" y={420 + index * LINE_H}>
+      {line}
+    </text>
+  ))}
+
+  <!-- The lab's AWS account -->
+  <rect class="frame" x="344" y="40" width="372" height="432"></rect>
+  {ACCOUNT.map((node, index) => (
+    <g>
+      <rect class="box" x={NODE_X} y={nodeY(index)} width={NODE_W} height={NODE_H} />
+      <image href={file(node.mark)} x={NODE_X + 16} y={nodeY(index) + 22} width="44" height="44" />
+      <text class="t" x={NODE_X + 74} y={nodeY(index) + 34}>
+        {node.title}
+      </text>
+      {pick(node.sub).map((line, row) => (
+        <text class="s" x={NODE_X + 74} y={nodeY(index) + 56 + row * LINE_H}>
+          {line}
+        </text>
+      ))}
+    </g>
+  ))}
+
+  <!-- The defense -->
+  <rect class="frame soc" x="896" y="40" width="304" height="328"></rect>
+  <text class="zs b" x="912" y="66">
+    {pick(ZONE.soc)[0]}
+  </text>
+
+  <rect class="fb" x="910" y="80" width="276" height="74"></rect>
+  <image href={file("wazuh-light")} x="926" y="93" width="84" height="20" />
+  <text class="t d" x="1018" y="110">
+    4.14
+  </text>
+  <text class="s d" x="926" y="138">
+    {pick(WAZUH)[0]}
+  </text>
+
+  <rect class="fb" x="910" y="174" width="276" height="104"></rect>
+  <text class="t d" x="926" y="202">
+    {pick(AGENTS.title)[0]}
+  </text>
+  {pick(AGENTS.sub).map((line, index) => (
+    <text class="s d" x="926" y={224 + index * LINE_H}>
+      {line}
+    </text>
+  ))}
+
+  <rect class="fi" x="910" y="298" width="276" height="56"></rect>
+  <text class="t d" x="926" y="321">
+    {pick(ANALYST.title)[0]}
+  </text>
+  <text class="s d" x="926" y="342">
+    {pick(ANALYST.sub)[0]}
+  </text>
+
+  <rect class="fb" x="896" y="384" width="304" height="112"></rect>
+  <image href={file("aws-eventbridge")} x="912" y="397" width="30" height="30" />
+  <image href={file("aws-lambda")} x="948" y="397" width="30" height="30" />
+  <text class="t d" x="990" y="419">
+    {pick(RESPONSE.title)[0]}
+  </text>
+  {pick(RESPONSE.sub).map((line, index) => (
+    <text class="s d" x="912" y={448 + index * LINE_H}>
+      {line}
+    </text>
+  ))}
+
+  <!-- What the intruder does -->
+  <path class="lr" d="M220 84H358" marker-end="url(#arch-red)"></path>
+  <text class="l r" x="289" y="74">
+    {pick(FLOW.web)[0]}
+  </text>
+  <path class="lr" d="M360 118H222" marker-end="url(#arch-red)"></path>
+  {pick(FLOW.creds).map((line, index) => (
+    <text class="l r" x="289" y={138 + index * 17}>
+      {line}
+    </text>
+  ))}
+  <path class="lr" d="M220 432H358" marker-end="url(#arch-red)"></path>
+  {pick(FLOW.api).map((line, index) => (
+    <text class="l r" x="289" y={405 + index * 17}>
+      {line}
+    </text>
+  ))}
+
+  <!-- What the defense reads and does -->
+  <path class="lb" d="M700 96H908" marker-end="url(#arch-blue)"></path>
+  <text class="l b" x="808" y="86">
+    {pick(FLOW.logs)[0]}
+  </text>
+  <path class="lb" d="M700 308H760V134H908" marker-end="url(#arch-blue)"></path>
+  <text class="l b" x="834" y="153">
+    {pick(FLOW.trail)[0]}
+  </text>
+  <path class="lb" d="M760 308V410H894" marker-end="url(#arch-blue)"></path>
+  <text class="l b" x="828" y="400">
+    {pick(FLOW.live)[0]}
+  </text>
+  <path class="lb" d="M896 444H702" marker-end="url(#arch-blue)"></path>
+  <text class="l b" x="800" y="463">
+    {pick(FLOW.cut)[0]}
+  </text>
+  <path class="lb" d="M1048 154V172" marker-end="url(#arch-blue)"></path>
+  <path class="lb" d="M1048 278V296" marker-end="url(#arch-blue)"></path>
+</svg>
+
+<style>
+  .arch {
+    display: none;
+    width: 100%;
+    height: auto;
+    margin-top: 22px;
+    font-family: var(--font-sans);
+    fill: var(--ivory);
+  }
+  .arch .frame,
+  .arch .box {
+    fill: none;
+    stroke: var(--ivory);
+    stroke-width: 1.5;
+  }
+  .arch .frame.soc {
+    stroke: var(--blue);
+  }
+  .arch .fr,
+  .arch .hr {
+    fill: var(--red);
+  }
+  .arch .fb,
+  .arch .hb {
+    fill: var(--blue);
+  }
+  .arch .fi {
+    fill: var(--ivory);
+  }
+  .arch .lr,
+  .arch .lb {
+    fill: none;
+    stroke: var(--red);
+    stroke-width: 3;
+  }
+  .arch .lb {
+    stroke: var(--blue);
+    stroke-width: 2.5;
+  }
+  .arch .zt {
+    font-size: 18px;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+  .arch .zs {
+    font-size: 15px;
+    font-weight: 650;
+  }
+  .arch .t {
+    font-size: 18px;
+    font-weight: 680;
+    letter-spacing: -0.01em;
+  }
+  .arch .s {
+    font-size: 15px;
+  }
+  .arch .l {
+    font-size: 15px;
+    font-weight: 650;
+    text-anchor: middle;
+  }
+  .arch .r {
+    fill: var(--red);
+  }
+  .arch .b {
+    fill: var(--blue);
+  }
+  .arch .d {
+    fill: var(--ground);
+  }
+  @media (min-width: 1100px) {
+    .arch {
+      display: block;
+    }
+  }
+</style>

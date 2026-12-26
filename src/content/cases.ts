@@ -258,6 +258,7 @@ const skyloop: CaseFile = {
       },
     ],
   },
+  drawing: "skyloop",
   shots: [
     ...stepShot(keyUsed, "step-1", true),
     ...stepShot(discovery, "step-2", false),

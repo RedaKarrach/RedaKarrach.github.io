@@ -124,6 +124,8 @@ export const caseFile = z.strictObject({
   pathTitle: l.optional(),
   tables: z.array(caseTable),
   dia: z.strictObject({ logs: l, boxes: z.array(diaBox).min(1) }),
+  /** A drawing shown on wide screens, above the list that says the same in words. */
+  drawing: z.enum(["skyloop"]).optional(),
   shots: z.array(caseShot),
   shotsNote: l,
   results: z.array(l).min(1),

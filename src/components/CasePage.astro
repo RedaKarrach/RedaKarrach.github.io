@@ -10,6 +10,7 @@ import Foot from "./Foot.astro";
 import LangSwitch from "./LangSwitch.astro";
 import Mark from "./Mark.astro";
 import Shot from "./Shot.astro";
+import SkyloopArchitecture from "./SkyloopArchitecture.astro";
 import ToolsRow from "./ToolsRow.astro";
 import Video from "./Video.astro";
 
@@ -28,7 +29,7 @@ const route = `/work/${file.slug}/`;
 const position = cases.findIndex((item) => item.slug === file.slug);
 const next = cases[(position + 1) % cases.length];
 
-const SIDES: Readonly<Record<DiaBox["side"], string>> = { atk: "atk", def: "def", out: "def out" };
+const SIDES: Readonly<Record<DiaBox["side"], string>> = { atk: "atk", def: "def", out: "def res" };
 const attack = file.dia.boxes.filter((box) => box.side === "atk");
 const defense = file.dia.boxes.filter((box) => box.side !== "atk");
 const proofHref = (row: CaseRow): string | undefined =>
@@ -173,27 +174,25 @@ const jsonLd = [
       <h2 class="cond" id="how-h">
         {t(caseCopy.how)}
       </h2>
-      <ul class="dia" role="list">
-        {attack.map((box) => (
-          <li class={SIDES[box.side]}>
-            {box.marks?.map((id) => (
-              <Mark id={id} />
-            ))}
-            {t(box.title)}
-            {box.sub && <span>{t(box.sub)}</span>}
-          </li>
+      {file.drawing === "skyloop" && <SkyloopArchitecture lang={lang} />}
+      <div class:list={["dia", { drawn: file.drawing !== undefined }]}>
+        {[attack, defense].map((side, column) => (
+          <>
+            {column === 1 && <p class="logs">{t(file.dia.logs)}</p>}
+            <ul class="col" role="list">
+              {side.map((box) => (
+                <li class={SIDES[box.side]}>
+                  {box.marks?.map((id) => (
+                    <Mark id={id} />
+                  ))}
+                  {t(box.title)}
+                  {box.sub && <span>{t(box.sub)}</span>}
+                </li>
+              ))}
+            </ul>
+          </>
         ))}
-        <li class="logs">{t(file.dia.logs)}</li>
-        {defense.map((box, index) => (
-          <li class:list={[SIDES[box.side], { lead: index === 0 }]}>
-            {box.marks?.map((id) => (
-              <Mark id={id} />
-            ))}
-            {t(box.title)}
-            {box.sub && <span>{t(box.sub)}</span>}
-          </li>
-        ))}
-      </ul>
+      </div>
     </section>
 
     <section class="psec" aria-labelledby="evidence-h">

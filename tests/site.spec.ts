@@ -3,8 +3,28 @@ import type { Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
 import { addressOf, EVERY_PAGE, LANGS, ROUTES } from "./pages";
 
-const WIDTHS = [320, 360, 390, 768, 1024, 1280, 1440, 1920] as const;
+const NARROWEST_PHONE = 320;
+const SMALL_PHONE = 360;
+const PHONE = 390;
+const TABLET = 768;
+const WIDE_TABLET = 1024;
+const SMALL_LAPTOP = 1280;
+const LAPTOP = 1440;
+const DESKTOP = 1920;
+const WIDTHS = [
+  NARROWEST_PHONE,
+  SMALL_PHONE,
+  PHONE,
+  TABLET,
+  WIDE_TABLET,
+  SMALL_LAPTOP,
+  LAPTOP,
+  DESKTOP,
+] as const;
 const TALL = 900;
+const PHONE_HEIGHT = 844;
+const SMALL_LAPTOP_HEIGHT = 720;
+const PDF_SIGNATURE = "%PDF";
 const OLD_ANCHORS = [
   "tools",
   "labs",
@@ -24,8 +44,8 @@ const MEDIA = "/media/";
 const SETTLE_MS = 15000;
 const SCROLL_SLACK = 80;
 const VIEWS = [
-  { width: 390, height: 844 },
-  { width: 1280, height: 720 },
+  { width: PHONE, height: PHONE_HEIGHT },
+  { width: SMALL_LAPTOP, height: SMALL_LAPTOP_HEIGHT },
 ] as const;
 const OK = 200;
 
@@ -95,6 +115,8 @@ EVERY_PAGE.forEach(({ lang, route, address }) => {
     });
 
     test("has no horizontal overflow at any width", async ({ page }) => {
+      // The page is loaded once per width, which takes WebKit most of the usual time limit.
+      test.slow();
       await WIDTHS.reduce(async (before, width) => {
         await before;
         await page.setViewportSize({ width, height: TALL });
@@ -124,7 +146,8 @@ test.describe("addresses that must keep working", () => {
     const response = await request.get("/cv/Karrach_CV.pdf");
     expect(response.status()).toBe(OK);
     expect(response.headers()["content-type"]).toContain("pdf");
-    expect((await response.body()).subarray(0, 4).toString()).toBe("%PDF");
+    const start = (await response.body()).subarray(0, PDF_SIGNATURE.length);
+    expect(start.toString()).toBe(PDF_SIGNATURE);
   });
 
   test("security.txt is served and not expired", async ({ request }) => {
