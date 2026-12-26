@@ -36,6 +36,9 @@ jobs:
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: dist
+          # The upload leaves out folders that start with a dot unless told
+          # otherwise, and /.well-known/security.txt is one of them.
+          include-hidden-files: true
 
   deploy:
     needs: build
@@ -50,3 +53,14 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      # These addresses are on CVs and applications already sent. The run goes
+      # red if one of them stops answering after a release.
+      - name: Check the addresses that must keep working
+        env:
+          SITE: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          for path in "" "en/" "cv/Karrach_CV.pdf" ".well-known/security.txt" "robots.txt"; do
+            curl --fail --silent --show-error --location --retry 6 --retry-delay 10 --retry-all-errors \
+              --output /dev/null "${SITE%/}/${path}"
+            echo "ok /${path}"
+          done

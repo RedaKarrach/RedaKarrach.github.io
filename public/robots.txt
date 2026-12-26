@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://redakarrach.github.io/sitemap-index.xml
